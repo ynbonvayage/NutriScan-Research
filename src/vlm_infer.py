@@ -86,7 +86,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        MODEL, torch_dtype=torch.bfloat16, device_map="auto").eval()
+        MODEL, torch_dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16,
+        device_map="auto").eval()
     proc = AutoProcessor.from_pretrained(MODEL, min_pixels=256 * 28 * 28, max_pixels=640 * 28 * 28)
     P = prompts(vocabulary())
 

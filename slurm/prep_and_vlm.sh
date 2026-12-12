@@ -2,8 +2,8 @@
 # Inputs that some runs need, and the VLM answers. Submit after setup_vlm_env.sh finished.
 #
 #   sbatch -p short --gres= --cpus-per-task=16 --mem=32G --time=02:00:00 slurm/prep_and_vlm.sh height
-#   sbatch slurm/prep_and_vlm.sh da                       # Depth Anything depth (before the "da" runs)
-#   sbatch --array=0-3 slurm/prep_and_vlm.sh vlm          # Qwen2.5-VL, 4 shards
+#   sbatch -p gpu-short --gres=gpu:h200:1 --time=02:00:00 slurm/prep_and_vlm.sh da      # before the "da" runs
+#   sbatch -p gpu-short --gres=gpu:h200:1 --time=02:00:00 --array=0-6 slurm/prep_and_vlm.sh vlm
 #
 #SBATCH --job-name=nutri-prep
 #SBATCH --partition=gpu

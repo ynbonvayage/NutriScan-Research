@@ -13,6 +13,10 @@
 #   bash slurm/worker.sh --status core ablation ...       # progress, on a login node
 #   bash slurm/worker.sh --release core ...               # drop claims of unfinished runs
 #
+# A worker that stops because its time is up submits a copy of itself (same partition,
+# memory, array index and groups), at most MAX_RESUB times, so the queue drains without
+# anyone watching. A worker that runs out of work does not resubmit.
+#
 #SBATCH --job-name=nutri-res
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
@@ -69,11 +73,22 @@ nvidia-smi -L
 end=$(( $(date +%s) + $(squeue -h -j "${SLURM_JOB_ID}" -o %L | head -1 | awk -F'[-:]' '{
     if (NF==4) s=$1*86400+$2*3600+$3*60+$4; else if (NF==3) s=$1*3600+$2*60+$3; else s=$1*60+$2; print s}') ))
 
+RESUB=${RESUB:-0}
+MAX_RESUB=${MAX_RESUB:-20}
+resubmit() {
+    if (( RESUB < MAX_RESUB )); then
+        sbatch -p "$SLURM_JOB_PARTITION" --mem="${SLURM_MEM_PER_NODE}M" --array="${SLURM_ARRAY_TASK_ID:-0}" \
+            --export=ALL,RESUB=$((RESUB + 1)) slurm/worker.sh "$@"
+    fi
+}
+
 for g in "$@"; do
     while IFS= read -r line; do
         [[ -z "$line" ]] && continue
         if (( end - $(date +%s) < STOP_MIN * 60 )); then
-            echo "time budget used up; stopping"; exit 0
+            echo "time budget used up; resubmitting (round $((RESUB + 1)))"
+            resubmit "$@"
+            exit 0
         fi
         d=$(run_dir "$line")
         [[ -f "$d/result.json" ]] && continue
