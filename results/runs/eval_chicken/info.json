@@ -1,0 +1,37 @@
+{
+ "runs": {
+  "A_seen": [
+   0,
+   1,
+   2
+  ],
+  "A_unseen": [
+   0,
+   1,
+   2
+  ],
+  "B_seen": [
+   0,
+   1,
+   2
+  ],
+  "B_unseen": [
+   0,
+   1,
+   2
+  ],
+  "Bplus_seen": [
+   0,
+   1,
+   2
+  ],
+  "Bplus_unseen": [
+   0,
+   1,
+   2
+  ]
+ },
+ "n_test_scans": 139,
+ "n_test_plates": 68,
+ "n_boot": 1000
+}

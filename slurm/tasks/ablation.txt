@@ -1,0 +1,480 @@
+--model B0 --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 0 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 1 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 2 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 3 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 4 --split splits/research/fruit_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 0 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 1 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 2 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 3 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 4 --split splits/research/fruit_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 0 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 1 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 2 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 3 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 4 --split splits/research/egg_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 0 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 1 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 2 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 3 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 4 --split splits/research/egg_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 0 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 1 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 2 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 3 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 4 --split splits/research/chicken_p0.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting unseen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 0 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 1 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 2 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 3 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model B0 --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusGray --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model AplusZero --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model A --tag A_S --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model Bplus --tag Bplus_S --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --label-transform structured
+--model BplusH --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation
+--model DinoFT --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1
+--model DinoFTplus --setting seen --seed 4 --split splits/research/chicken_p1.json --data $DATA --out $OUT/ablation --lr 1e-4 --backbone-lr-mult 0.1

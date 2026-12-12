@@ -74,7 +74,7 @@ def read_bad_scans(path):
     return {line.split("#")[0].strip() for line in p.read_text().splitlines()} - {""}
 
 
-def build_split(df, category, threshold, val_frac, seed, bad_scans=()):
+def build_split(df, category, threshold, val_frac, seed, bad_scans=(), swap=False):
     rng = np.random.default_rng(seed)
     frac = df[f"frac_{category}"]
     sizes = df.groupby("plate_group").size()
@@ -101,6 +101,8 @@ def build_split(df, category, threshold, val_frac, seed, bad_scans=()):
     held_plates = rng.permutation(sorted(held.plate_group.unique()))
     half1_plates = held_plates[: len(held_plates) // 2]
     half2_plates = held_plates[len(held_plates) // 2:]
+    if swap:                                     # the other half becomes the test set
+        half1_plates, half2_plates = half2_plates, half1_plates
 
     # 4. Base pool plates -> base train and validation (validation has no category food).
     base_plates = rng.permutation(sorted(base.plate_group.unique()))
@@ -124,6 +126,7 @@ def build_split(df, category, threshold, val_frac, seed, bad_scans=()):
             "threshold": threshold,
             "val_frac": val_frac,
             "seed": seed,
+            "swap": swap,
             "unit": "dish_id (one overhead scan); all splits are made by plate_group",
             "plate_group_fix": "repeat scans (mass within 2 g, cal within 1%, same n_ingr, < 600 s apart) merged",
             "label_filter": "scans with cal <= 0 excluded (all cafe2 scans have zero labels)",

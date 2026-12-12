@@ -1,0 +1,63 @@
+{
+ "run": "chicken_Bplus_unseen_s2",
+ "args": {
+  "model": "Bplus",
+  "setting": "unseen",
+  "seed": 2,
+  "split": "splits/chicken.json",
+  "data": "/courses/CS7150.202710/students/yin.na1/nutriscan/processed",
+  "out": "/courses/CS7150.202710/students/yin.na1/nutriscan/runs",
+  "epochs": 40,
+  "batch_size": 32,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "crop": 224,
+  "no_amp": false,
+  "no_pretrained": false,
+  "max_batches": null
+ },
+ "best_epoch": 39,
+ "best_val_loss": 0.27524155378341675,
+ "n_train": 1951,
+ "n_val": 460,
+ "n_test": 139,
+ "test_mae": {
+  "cal": 108.50800323486328,
+  "mass": 49.84600067138672,
+  "fat": 7.303999900817871,
+  "carb": 12.364999771118164,
+  "protein": 23.663999557495117
+ },
+ "val_mae": {
+  "cal": 51.720001220703125,
+  "mass": 31.30900001525879,
+  "fat": 3.3389999866485596,
+  "carb": 6.704999923706055,
+  "protein": 3.2839999198913574
+ },
+ "stats": {
+  "label_mean": [
+   229.6868133544922,
+   199.99539184570312,
+   12.058694839477539,
+   18.825727462768555,
+   14.344832420349121
+  ],
+  "label_std": [
+   188.62930297851562,
+   146.75274658203125,
+   13.234854698181152,
+   15.835135459899902,
+   15.419525146484375
+  ],
+  "depth_mean": 0.36615270376205444,
+  "depth_std": 0.028488099575042725,
+  "labels": [
+   "cal",
+   "mass",
+   "fat",
+   "carb",
+   "protein"
+  ]
+ }
+}

@@ -15,6 +15,19 @@ Experiment 3 (frozen backbones, RGB only, only the MLP head is trained):
                                              features = [CLS token, mean patch token]
 Comparing Dino with Afrozen asks whether broader pretraining (not fine-tuning)
 helps on unseen food. Only the head is saved in checkpoints (see head_only_state).
+
+Research additions (see RESEARCH_PLAN.md):
+  B0          as B, but the depth filter of conv1 starts at zero, so training starts
+              exactly from model A (control for B's initialisation, P0.5)
+  AplusGray   B+ architecture, the second branch sees the grayscale photo instead of depth
+  AplusZero   B+ architecture, the second branch sees zeros (capacity controls, P0.4)
+  BplusH      B+ on a height map (table plane removed) plus a log-volume scalar (P1.2)
+  BplusDA     B+ on depth estimated from the photo by Depth Anything V2 (P2.3)
+              (same network as Bplus; only the depth file differs)
+  DinoFT      DINOv2 ViT-B/14, fine-tuned, RGB only (P1.3)
+  DinoFTplus  DINOv2 ViT-B/14 on RGB + ResNet-18 on depth, late fusion, fine-tuned (P1.3)
+Extra scalar inputs (the volume) travel as a constant extra image channel, so every
+crop/flip/rotation leaves them unchanged; models read them from pixel (0, 0).
 """
 import torch
 import torch.nn as nn
@@ -29,8 +42,9 @@ def _resnet18(pretrained):
     return tvm.resnet18(weights="IMAGENET1K_V1" if pretrained else None)
 
 
-def _widen_conv1(net, in_ch):
-    """Replace conv1 to take `in_ch` channels, reusing the RGB filters."""
+def _widen_conv1(net, in_ch, zero_extra=False):
+    """Replace conv1 to take `in_ch` channels, reusing the RGB filters.
+    Extra channels start as the mean RGB filter, or at zero if `zero_extra`."""
     old = net.conv1
     new = nn.Conv2d(in_ch, old.out_channels, old.kernel_size, old.stride, old.padding, bias=False)
     with torch.no_grad():
@@ -40,18 +54,18 @@ def _widen_conv1(net, in_ch):
             new.weight.copy_(mean)
         else:
             new.weight[:, :3] = w
-            new.weight[:, 3:] = mean.repeat(1, in_ch - 3, 1, 1)
+            new.weight[:, 3:] = 0.0 if zero_extra else mean.repeat(1, in_ch - 3, 1, 1)
     net.conv1 = new
 
 
 class EarlyFusion(nn.Module):
     """Models A (3 channels) and B (4 channels)."""
 
-    def __init__(self, in_ch, n_out, pretrained):
+    def __init__(self, in_ch, n_out, pretrained, zero_extra=False):
         super().__init__()
         self.net = _resnet50(pretrained)
         if in_ch != 3:
-            _widen_conv1(self.net, in_ch)
+            _widen_conv1(self.net, in_ch, zero_extra)
         self.net.fc = nn.Linear(self.net.fc.in_features, n_out)
 
     def forward(self, x):
@@ -59,21 +73,68 @@ class EarlyFusion(nn.Module):
 
 
 class LateFusion(nn.Module):
-    """Model B+: separate RGB and depth branches, fused before the head."""
+    """Model B+ and its variants: separate RGB and second branches, fused before the head.
 
-    def __init__(self, n_out, pretrained):
+    second = "depth" (channel 3), "gray" (grayscale photo) or "zero" (all zeros).
+    rgb = "resnet50" or "dinov2" (fine-tuned ViT-B/14).
+    n_scalar extra scalar inputs are read from channels 4.. at pixel (0, 0).
+    """
+
+    def __init__(self, n_out, pretrained, second="depth", rgb="resnet50", n_scalar=0):
         super().__init__()
-        self.rgb = _resnet50(pretrained)
-        self.rgb.fc = nn.Identity()                     # 2048-d
+        self.second, self.rgb_kind, self.n_scalar = second, rgb, n_scalar
+        if rgb == "dinov2":
+            self.rgb = _Dino(pretrained)
+            dim = self.rgb.dim
+        else:
+            self.rgb = _resnet50(pretrained)
+            self.rgb.fc = nn.Identity()                 # 2048-d
+            dim = 2048
         self.dep = _resnet18(pretrained)
         _widen_conv1(self.dep, 1)
         self.dep.fc = nn.Identity()                     # 512-d
         self.head = nn.Sequential(
-            nn.Linear(2048 + 512, 512), nn.ReLU(inplace=True), nn.Dropout(0.2),
+            nn.Linear(dim + 512 + n_scalar, 512), nn.ReLU(inplace=True), nn.Dropout(0.2),
             nn.Linear(512, n_out))
 
     def forward(self, x):
-        return self.head(torch.cat([self.rgb(x[:, :3]), self.dep(x[:, 3:4])], dim=1))
+        rgb = x[:, :3]
+        if self.second == "depth":
+            d = x[:, 3:4]
+        elif self.second == "gray":
+            d = rgb.mean(1, keepdim=True)
+        else:
+            d = torch.zeros_like(rgb[:, :1])
+        feats = [self.rgb(rgb), self.dep(d)]
+        if self.n_scalar:
+            feats.append(x[:, 4:4 + self.n_scalar, 0, 0])
+        return self.head(torch.cat(feats, dim=1))
+
+
+class _Dino(nn.Module):
+    """DINOv2 ViT-B/14 feature extractor: [CLS token, mean patch token]."""
+
+    def __init__(self, pretrained):
+        super().__init__()
+        self.net = torch.hub.load("facebookresearch/dinov2", "dinov2_vitb14", pretrained=pretrained)
+        self.dim = 2 * self.net.embed_dim
+
+    def forward(self, x):
+        f = self.net.forward_features(x)
+        return torch.cat([f["x_norm_clstoken"], f["x_norm_patchtokens"].mean(1)], dim=1)
+
+
+class DinoFT(nn.Module):
+    """DINOv2 fine-tuned end to end, RGB only, MLP head."""
+
+    def __init__(self, n_out, pretrained):
+        super().__init__()
+        self.rgb = _Dino(pretrained)
+        self.head = nn.Sequential(nn.Linear(self.rgb.dim, 512), nn.ReLU(inplace=True), nn.Dropout(0.2),
+                                  nn.Linear(512, n_out))
+
+    def forward(self, x):
+        return self.head(self.rgb(x[:, :3]))
 
 
 class FrozenBackbone(nn.Module):
@@ -120,19 +181,57 @@ def head_only_state(model):
     return {k: v for k, v in sd.items() if not (prefix and k.startswith(prefix))}
 
 
+# name -> (in_channels needed from the data: "rgb", "depth"; n_scalar)
+SPECS = {
+    "A": ("rgb", 0), "B": ("depth", 0), "B0": ("depth", 0), "Bplus": ("depth", 0),
+    "Afrozen": ("rgb", 0), "Dino": ("rgb", 0),
+    "AplusGray": ("rgb", 0), "AplusZero": ("rgb", 0),
+    "BplusH": ("depth", 1), "BplusDA": ("depth", 0),
+    "DinoFT": ("rgb", 0), "DinoFTplus": ("depth", 0),
+}
+
+
 def build_model(name, n_out=5, pretrained=True):
     if name == "A":
         return EarlyFusion(3, n_out, pretrained)
     if name == "B":
         return EarlyFusion(4, n_out, pretrained)
-    if name == "Bplus":
+    if name == "B0":
+        return EarlyFusion(4, n_out, pretrained, zero_extra=True)
+    if name in ("Bplus", "BplusDA"):
         return LateFusion(n_out, pretrained)
+    if name == "AplusGray":
+        return LateFusion(n_out, pretrained, second="gray")
+    if name == "AplusZero":
+        return LateFusion(n_out, pretrained, second="zero")
+    if name == "BplusH":
+        return LateFusion(n_out, pretrained, n_scalar=1)
+    if name == "DinoFT":
+        return DinoFT(n_out, pretrained)
+    if name == "DinoFTplus":
+        return LateFusion(n_out, pretrained, rgb="dinov2")
     if name == "Afrozen":
         return FrozenBackbone("resnet50", n_out, pretrained)
     if name == "Dino":
         return FrozenBackbone("dinov2", n_out, pretrained)
-    raise ValueError(f"unknown model {name!r}; use A, B, Bplus, Afrozen or Dino")
+    raise ValueError(f"unknown model {name!r}; use one of {sorted(SPECS)}")
 
 
 def uses_depth(name):
-    return name in ("B", "Bplus")
+    return SPECS[name][0] == "depth"
+
+
+def n_scalar(name):
+    return SPECS[name][1]
+
+
+def head_module(model):
+    """The final trainable head (used by --head-only fine-tuning)."""
+    if isinstance(model, EarlyFusion):
+        return model.net.fc
+    return model.head
+
+
+def backbone_params(model):
+    """Parameters of a DINOv2 backbone being fine-tuned (they get a lower learning rate)."""
+    return [p for n, p in model.named_parameters() if n.startswith("rgb.net.")]
