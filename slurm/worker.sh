@@ -66,7 +66,7 @@ source activate "$ENV"
 echo "worker ${SLURM_ARRAY_TASK_ID:-0} on $(hostname), groups: $*"
 nvidia-smi -L
 
-end=$(( $(date +%s) + $(squeue -h -j "${SLURM_JOB_ID}" -o %L | awk -F'[-:]' '{
+end=$(( $(date +%s) + $(squeue -h -j "${SLURM_JOB_ID}" -o %L | head -1 | awk -F'[-:]' '{
     if (NF==4) s=$1*86400+$2*3600+$3*60+$4; else if (NF==3) s=$1*3600+$2*60+$3; else s=$1*60+$2; print s}') ))
 
 for g in "$@"; do
