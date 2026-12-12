@@ -38,10 +38,10 @@ writes back to that repo or to its HPC output folders.
 ## Experiments
 
 ### P0 — must have (mostly re-analysis)
-- [ ] **P0.1** Split kcal/g error into signed bias and spread; add a constant-bias
+- [x] **P0.1** (course runs done; Half-1 calibration needs the new runs) Split kcal/g error into signed bias and spread; add a constant-bias
       calibration baseline from k labelled examples; few-shot with a frozen backbone (head only). *(1)*
-- [ ] **P0.2** Dose–response: gap and depth effect against held-out mass fraction. *(10)*
-- [ ] **P0.3** Hierarchical bootstrap (seed × plate); TOST equivalence test with the 2-pt margin;
+- [x] **P0.2** Dose–response: gap and depth effect against held-out mass fraction. *(10)*
+- [x] **P0.3** (course runs; repeat on the 5-seed research runs) Hierarchical bootstrap (seed × plate); TOST equivalence test with the 2-pt margin;
       Holm correction across metrics. *(6, 7, 8)*
 - [ ] **P0.4** Depth shuffled across test dishes at test time; A+ control (B+ architecture,
       depth branch fed grayscale or zeros). *(3)*
@@ -73,3 +73,49 @@ main venue or journal with P1 + P2.1.
   before the re-analysis.
 - The course storage under `/courses/CS7150.202710` may be removed after the semester;
   move the processed data and runs to personal storage before then.
+
+## Results so far (course predictions, `results/analysis/course/`)
+
+**P0.1: the food-type error is mostly dish-specific, not a constant shift.**
+- On unseen food, kcal/g is biased in a direction set by the food: fruit is over-estimated
+  (mean log error +0.26 for A), egg under-estimated (−0.20), chicken under (−0.14). This is
+  the pull toward the training mean; seen models have almost no bias.
+- The bias explains only 15–33% of the squared log error; the rest is spread across dishes.
+- Removing the bias with the true test mean (an upper bound for any constant calibration)
+  removes 15% (fruit), 38% (egg) and 63% (chicken) of A's calorie gap. So for fruit and egg
+  most of the gap is not a prior shift; for chicken much of it is.
+- Unseen models also under-estimate mass (log bias −0.07 to −0.14).
+
+**P0.2: the gap grows with the share of held-out food in the dish** (A, calorie % gap):
+fruit 3.8 → 11.1 → 15.0, egg 9.7 → 13.8 → 31.5, chicken 1.6 → 10.3 → 25.8
+for 30–50%, 50–80%, 80–100% held-out mass. On nearly pure fruit dishes, B+ has a
+*larger* gap than A (depth effect −6.0 [−10.3, −1.1]).
+
+**P0.3: with seed variance included, the intervals are about twice as wide.**
+Fruit A − B+: −0.9 [−4.5, 4.1] (plate-only bootstrap gave [−3.3, 1.8]). With 3 seeds no
+depth effect is shown equivalent to zero within ±2 points, and nothing survives Holm.
+More seeds and partitions (queued) are needed before a null claim.
+
+**P1.2 note: depth tracks portion within a plate but not across tableware.**
+Within one plate (repeated scans as food is added), mean depth correlates −0.9 with mass.
+Across plates, hand-made volumes (above the table, plate or a fitted plate plane) do not
+track mass (r between −0.34 and +0.19): bowls, boards and plate sizes dominate.
+The height model therefore gets the full height map above the table plus its total volume.
+
+## Second dataset (P2.4) survey, 2026-12-11
+- **NutritionVerse-Synth**: about 85k rendered images, rendered depth, calories/mass/macros,
+  45 food types. It is synthetic, the depth parts list their license as "Unknown" on Kaggle,
+  and the full set is about 370 GB. This is the best match.
+- **MetaFood3D**: real data, 743 single food items, sensor depth and meshes, weights.
+  Single items rather than dishes; access unconfirmed (the site's TLS certificate had expired).
+- **NutritionVerse-Real**: real images but no depth; usable only as an RGB test set.
+- No other public real-dish dataset has sensor depth and weighed labels.
+Decision pending: NV-Synth as a controlled second domain (confirm the depth license with
+the authors first), or MetaFood3D for per-item portion only.
+
+## HPC runs
+- Code: `$BASE/NutriScan-research` (rsync from this repo). Data: `$BASE/nutriscan-research/processed`
+  (links to the course data + height.npy, volume.csv, da.npy). Runs: `$BASE/nutriscan-research/<group>/`.
+- Workers: `sbatch --array=0-3 slurm/worker.sh core ablation fewshot groups headonly da`;
+  progress: `bash slurm/worker.sh --status core ablation fewshot groups headonly da`.
+- The Explorer account is the course account (cs7150.202710); it and `/courses` end with the course.
