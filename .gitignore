@@ -37,3 +37,10 @@ logs/
 !results/runs/
 !results/**/*.png
 report/*_ZH.docx
+
+# Office lock files
+~$*
+
+# Paper figures are kept despite the image rule above
+!report/paper/figs/
+!report/paper/figs/**

@@ -26,7 +26,7 @@ set -euo pipefail
 BASE=/courses/CS7150.202710/students/yin.na1
 ENV=$BASE/envs/nutri
 DATA=$BASE/nutriscan/processed
-OUT=$BASE/nutriscan/runs
+OUT=$BASE/nutriscan-research/runs
 CATEGORY=${CATEGORY:-fruit}
 SPLIT=splits/$CATEGORY.json
 export TORCH_HOME=$BASE/.cache/torch          # pretrained weights, kept out of /home

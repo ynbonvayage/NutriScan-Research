@@ -1,3 +1,7 @@
+> **Research fork.** This repo continues the CS7150 project toward a paper. It was cloned from the
+> course repo at commit `fa091bb` and has no remote, so nothing here changes the course submission.
+> HPC runs write to `nutriscan-research/`, not `nutriscan/`. See [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
+
 # NutriScan: Does Depth Help Nutrition Estimation Generalize to Unseen Foods?
 
 CS7150 Deep Learning term project · Na Yin, Xing Zhou

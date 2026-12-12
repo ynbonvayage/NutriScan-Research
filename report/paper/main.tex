@@ -1,0 +1,418 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{adjustbox}
+\usepackage{url}
+\usepackage{xcolor}
+
+\graphicspath{{figs/}}
+\newcommand{\Bp}{B$+$}
+\newcommand{\pts}{\,pts}
+
+\begin{document}
+
+\title{Does Depth Help Nutrition Estimation\\Generalize to Unseen Foods?}
+
+\author{\IEEEauthorblockN{Na Yin, Xing Zhou}
+\IEEEauthorblockA{\textit{Khoury College of Computer Sciences}\\
+\textit{Northeastern University}\\
+Boston, MA, USA}}
+
+\maketitle
+
+\begin{abstract}
+Depth cameras improve image-based nutrition estimation on standard benchmark splits, where the test dishes contain the same foods as the training dishes. We ask whether this benefit carries over to foods the model has never seen. On Nutrition5k we hold out one food at a time (fruit, egg or chicken), rebuild plate groups to remove near-duplicate scans, and train a photo-only ResNet-50 (A), an early-fusion RGB-D model (B) and a two-branch late-fusion model (\Bp{}) in a seen and an unseen setting of equal size, testing both on the same held-out dishes. Unseen food raises the calorie error of model A by 8.9, 14.4 and 5.8 percentage points. Depth does not shrink this gap: the change for \Bp{} is $-0.9$, $+1.1$ and $-0.6$ points, and every 95\% confidence interval includes zero. \Bp{} does estimate mass more accurately for all three foods, in both settings. Splitting calorie error into a portion term and a calories-per-gram term shows that the unseen-food gap comes mainly from food type: swapping in the true calories per gram removes 40--58\% of model A's gap, while swapping in the true mass never shrinks it. In contrast, adding 10\% of the held-out food's training dishes closes 55\% (fruit) and 39\% (egg) of the gap, and a photo-only model with this data beats \Bp{} without it. In short, depth helps a model estimate how much food there is, but not what the food is, and on a new food the error comes from what it is.
+\end{abstract}
+
+\begin{IEEEkeywords}
+nutrition estimation, RGB-D fusion, depth, generalization, unseen categories, Nutrition5k
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Estimating the calories and macronutrients of a meal from a photo would make dietary tracking far less tedious than manual logging. A single overhead photo, however, hides one dimension: a thin layer and a tall pile of the same food can look identical from above while differing several times in calories. Depth sensors measure this missing height, and adding depth has been shown to improve nutrition estimates on the Nutrition5k benchmark~\cite{thames2021nutrition5k} and in later RGB-D fusion networks~\cite{shao2023rgbd,kuang2026rdinet}.
+
+These results come from evaluations in which the training and test dishes contain the same kinds of food. A deployed app will constantly meet dishes it never saw in training. This raises the question we study: \emph{does the benefit of depth survive when the food itself is new?} There is a plausible reason to expect it might. A photo-only model has to recognize the food to estimate it, so it should struggle on a new food; depth describes size regardless of what the food is, so it might help most exactly where the photo model is weakest.
+
+We test this hypothesis with a controlled seen/unseen design on Nutrition5k. For each of three held-out foods (fruit, egg and chicken) we train every model twice, once without the food and once with half of its dishes, keeping the training-set size fixed, and we test both versions on the same remaining dishes. The difference in error between the two settings, the \emph{gap}, measures how much a model suffers from novelty; comparing gaps between photo-only and depth models measures whether depth helps more on unseen food.
+
+Our contributions are:
+\begin{itemize}
+\item A leakage-free seen/unseen protocol for Nutrition5k that splits by physical plate rather than by scan, after we found that repeated scans of the same plate are stored as separate dishes.
+\item Evidence, consistent across three held-out foods and two fusion designs, that depth does not narrow the unseen-food gap, although two-branch fusion does improve mass estimates.
+\item An error decomposition and oracle test showing that the gap comes from food type (calories per gram), which depth cannot observe, rather than from portion size.
+\item Experiments showing what does help: a small share of labeled dishes of the new food closes much of the gap, more than depth or a broader pretrained backbone.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Nutrition Estimation from Images}
+
+Im2Calories~\cite{meyers2015im2calories} combined food recognition with depth predicted from a single image to estimate portion volume. Thames et al.~\cite{thames2021nutrition5k} released Nutrition5k, about 5,000 cafeteria dishes with overhead RGB-D images and weighed ingredient-level labels, and reported that adding depth to the overhead image improves calorie and mass estimates. More recently, multimodal large language models have been fine-tuned for calorie estimation, e.g., CalorieLLaVA~\cite{tanabe2025caloriellava}, without using depth.
+
+\subsection{RGB-D Fusion for Nutrition}
+
+Shao et al.~\cite{shao2023rgbd} proposed an RGB-D fusion network with multimodal feature fusion and multi-scale fusion, reporting 15.0\% percentage mean absolute error (PMAE) for calories and 10.8\% for mass on Nutrition5k. RDINet~\cite{kuang2026rdinet} adds the dish's ingredient list as a third input and fuses it with RGB-D features through attention. Our model \Bp{} follows the two-branch idea of these networks but omits the ingredient input, which would reveal the identity of the unseen food.
+
+\subsection{Estimated Depth}
+
+DPF-Nutrition~\cite{han2023dpf} removes the need for a depth sensor by predicting a depth map from the photo and fusing it with RGB features. Modern monocular depth models such as Depth Anything V2~\cite{yang2024depthv2} make this increasingly practical. Our original plan included estimated depth as a second phase, conditional on real depth helping first (Section~\ref{sec:phase2}).
+
+\subsection{The Gap We Address}
+
+To our knowledge, all of the above evaluate on splits in which the test dishes contain the same food types as the training dishes. Whether depth still helps when the food type is new has not been tested. The reported PMAE values are also not comparable to ours, because we use a different, plate-level split and a single cafeteria's data (Section~\ref{sec:data}).
+
+\section{Methods}
+
+\subsection{Data and Preprocessing}
+\label{sec:data}
+
+We use the overhead scans of Nutrition5k~\cite{thames2021nutrition5k}: 3,490 scans, each with an RGB image, a depth image and five weighed labels (calories, mass, fat, carbohydrate and protein). All 230 scans from the second cafeteria have zero labels and one scan has a broken image file; we exclude these, so all experiments use the first cafeteria's data.
+
+\emph{Plate groups.} Nutrition5k rescans a plate each time an ingredient is added and stores every scan as a separate dish, so one plate can appear several times with nearly identical images. Splitting by dish would place near-copies of training images in the test set. We rebuild plate groups: within a cafeteria, a scan taken less than 600\,s after the previous one that contains all of its ingredients and weighs more is treated as the next scan of the same plate. We then merge repeat scans with nothing added (mass within 2\,g, calories within 1\%, same number of ingredients, less than 600\,s apart). This yields 1,368 plates, 1,240 of them from the first cafeteria. All splits are made by plate.
+
+\emph{Depth.} Depth units are inconsistent in the raw data: some early scans are stored ten times smaller than the rest. Because the camera is always 36--41\,cm above the table, we rescale any scan whose median valid depth is below 10\,cm. Readings of 0, saturated readings and readings outside 10--50\,cm are marked invalid and filled from the nearest valid pixel.
+
+\emph{Inputs.} RGB and depth images are center-cropped from $640\times480$ to $480\times480$ and resized to $256\times256$. During training we take random $224\times224$ crops with horizontal and vertical flips, and apply brightness and contrast jitter to RGB only; at test time we use the center crop. RGB is normalized with ImageNet statistics and depth with training-set statistics.
+
+\subsection{Seen and Unseen Settings}
+
+Nutrition5k records the grams of each of its 241 ingredients in every dish, so held-out foods can be defined by code. Each held-out food is a set of ingredient names: fruit covers apple, berries, blueberries, cantaloupe, grapes, honeydew melon, pears, pineapple, strawberries and watermelon; egg covers eggs, egg whites, poached and scrambled eggs; chicken covers chicken, chicken breast, chicken thighs, grilled chicken and chicken salad. A scan counts as containing the held-out food when these ingredients together make up at least 30\% of its mass, so the food is the main part of the plate rather than a garnish. Any plate that contains the food in any of its scans leaves the pool of ``other dishes'' entirely.
+
+Fig.~\ref{fig:split} shows the design. Plates of the held-out food are split into two halves. The \emph{unseen} model trains only on other dishes. The \emph{seen} model trains on the same pool with whole plates removed at random so that their scans exactly equal Half~1, plus Half~1 itself; both training sets therefore have the same size. Both models are tested on Half~2. The only difference between the settings is whether the model has seen the food, not how much data it had. Validation uses 20\% of the other-dish plates and contains no held-out food. Table~\ref{tab:split} lists the sizes. Before a split is saved, 14 automatic checks verify, among other things, that the test set shares no plate with any training or validation set and that every scan is used exactly once.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{split_design.pdf}
+\caption{Seen/unseen design. Both settings train on the same number of scans and are tested on the same held-out dishes (Half~2).}
+\label{fig:split}
+\end{figure}
+
+\begin{table}[t]
+\caption{Split Sizes (Scans) per Held-Out Food}
+\label{tab:split}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrr}
+\toprule
+ & Fruit & Egg & Chicken \\
+\midrule
+Training set (each setting) & 1,474 & 2,123 & 1,951 \\
+\quad of which Half~1 (seen only) & 276 & 162 & 134 \\
+Validation & 375 & 519 & 460 \\
+Test (Half~2), scans / plates & 286 / 165 & 160 / 73 & 139 / 68 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Models}
+
+All models predict the five labels and start from ImageNet-pretrained~\cite{deng2009imagenet} ResNets~\cite{he2016resnet} (Table~\ref{tab:models}).
+\begin{itemize}
+\item \textbf{A} (photo only): ResNet-50 with a linear head.
+\item \textbf{B} (early fusion): the same ResNet-50 with depth as a fourth input channel. The first convolution keeps the pretrained RGB filters, and the new depth weights start as their mean.
+\item \textbf{\Bp{}} (late fusion): an untouched ResNet-50 on RGB and a ResNet-18 on depth; the 2048- and 512-dimensional features are concatenated and passed to an MLP head (512 hidden units, ReLU, dropout 0.2).
+\end{itemize}
+B changes every first-layer response of the pretrained network, whereas \Bp{} leaves the photo branch intact. \Bp{} also has more parameters, which we return to in Section~\ref{sec:limits}.
+
+\begin{table}[t]
+\caption{Models}
+\label{tab:models}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llll}
+\toprule
+Model & Input & Depth fusion & Params \\
+\midrule
+A & RGB & none & 23.5M \\
+B & RGB + depth & 4th input channel & 23.5M \\
+\Bp{} & RGB + depth & separate ResNet-18 branch & 36.0M \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Training}
+
+Labels are standardized per column with training-set statistics, and all models minimize the L1 loss on the standardized labels. We use AdamW~\cite{loshchilov2019adamw} (learning rate $10^{-4}$, weight decay $10^{-4}$) with cosine annealing, batch size 32, mixed precision and 40 epochs, and keep the epoch with the lowest validation loss. Validation loss levels off well before 40 epochs with no sign of overfitting. Each model is trained in both settings with three seeds, giving 18 runs per held-out food, on single GPUs of Northeastern's Explorer cluster.
+
+\subsection{Evaluation}
+
+For each model and setting, the predictions of the three seeds are averaged per dish. We report percentage error, the mean absolute error divided by the mean true value (PMAE).
+
+\emph{Gap and depth effect (RQ1).} The gap of a model is its error in the unseen setting minus its error in the seen setting, on the same test dishes. The depth effect is $\mathrm{gap}(\mathrm{A}) - \mathrm{gap}(\mathrm{B})$ or $\mathrm{gap}(\mathrm{A}) - \mathrm{gap}(\mathrm{B{+}})$; a positive value means depth shrinks the gap, i.e., helps more on unseen food.
+
+\emph{Error decomposition (RQ2).} Since calories equal mass times calories per gram,
+\begin{equation}
+\log \hat{c} - \log c = (\log \hat{m} - \log m) + (\log \hat{k} - \log k),
+\end{equation}
+where $c$, $m$ and $k = c/m$ are calories, mass and calories per gram. We call the mean absolute log error of mass the \emph{portion} error and that of $k$ the \emph{food-type} error, and compute the gap of each.
+
+\emph{Oracle test.} Without retraining, we replace one predicted quantity by its true value: the true mass (only $k$ remains predicted) or the true calories per gram (only mass remains predicted), and recompute the calorie error and gap.
+
+\emph{Confidence intervals.} We use a paired bootstrap~\cite{efron1993bootstrap} over test plates with 1,000 resamples. Each resample draws whole plates with replacement, keeping all scans of a drawn plate, and the same resample is used for every model and setting, so gaps and depth effects are computed inside each resample. We call an effect significant when its 95\% interval excludes zero.
+
+\emph{Pre-registered decision rule.} Our proposal fixed in advance that estimated depth (Phase~2) would be tested only if, on unseen fruit, a depth model beat model A by at least 2 points of calorie error with a 95\% interval excluding zero.
+
+\section{Experiments and Results}
+
+We present fruit in detail and then show that egg and chicken lead to the same conclusions.
+
+\subsection{Unseen Food Is Harder}
+
+Fig.~\ref{fig:error} and Table~\ref{tab:fruit} show that every model is clearly worse on fruit it has never seen. Model A's calorie error rises from 18.4\% to 27.4\%, a gap of 8.9 points, and the gaps of B and \Bp{} are similar (10.7 and 9.8). Mass error rises as well. All gaps are significant, which confirms that the unseen setting creates a real difficulty for depth to address. \Bp{} is the most accurate model in both settings, especially in mass.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{error_seen_unseen_fruit.png}
+\caption{Calorie and mass error on the same held-out fruit dishes, seen vs.\ unseen setting. Whiskers: 95\% CI.}
+\label{fig:error}
+\end{figure}
+
+\begin{table}[t]
+\caption{Fruit: Percentage Error on the Same Test Dishes}
+\label{tab:fruit}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Calories (\%)} & \multicolumn{3}{c}{Mass (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & Seen & Unseen & Gap & Seen & Unseen & Gap \\
+\midrule
+A & 18.4 & 27.4 & 8.9 & 12.0 & 18.2 & 6.2 \\
+B & 18.3 & 28.9 & 10.7 & 10.7 & 17.8 & 7.1 \\
+\Bp{} & 16.6 & 26.3 & 9.8 & 8.8 & 15.9 & 7.1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{RQ1: Depth Does Not Shrink the Gap}
+
+The depth effect on the calorie gap is $-1.8$ points for B (95\% CI $[-3.8, 0.6]$) and $-0.9$ for \Bp{} ($[-3.3, 1.8]$). Both values are slightly below zero and both intervals include zero: models with depth lose about as much accuracy on unseen fruit as the photo-only model. The same holds for early and late fusion, so the result is not tied to a single fusion design.
+
+\subsection{Where Depth Does Help: Portion Size}
+
+Fig.~\ref{fig:comp} compares models within the same setting. \Bp{} lowers mass error relative to A by 3.1 points on seen and 2.2 points on unseen fruit, and both intervals exclude zero. Because the improvement is about the same in both settings, the gap does not change. On calories, \Bp{} is 1.9 and 1.0 points better than A, neither significant. Early fusion behaves differently: B is significantly worse than A at calories per gram in both settings (seen $-0.03$ $[-0.06, -0.00]$, unseen $-0.04$ $[-0.08, -0.01]$ in log error), consistent with the widened first layer disturbing the pretrained photo features, while \Bp{} keeps them intact and beats B on unseen fruit in calories, mass and calories per gram.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{comparisons_fruit.png}
+\caption{Error of the first model minus the second, in the same setting, for seen and unseen fruit (above 0: the second model is more accurate). Whiskers: 95\% CI.}
+\label{fig:comp}
+\end{figure}
+
+We checked all five labels. One exception appears: \Bp{} shrinks the fruit protein gap by 11.4 points ($[5.1, 19.2]$). In absolute terms this is only 0.66\,g ($[0.32, 0.99]$); fruit dishes hold little protein, mostly from nuts, so percentage error inflates small misses. The effect does not replicate on egg ($+0.1$, $[-3.0, 2.6]$) or chicken ($-0.6$, $[-2.7, 1.9]$), so we read it as better nut-portion estimates rather than better generalization.
+
+\subsection{RQ2: The Gap Comes from Food Type}
+
+Fig.~\ref{fig:decomp} splits each model's gap into its portion and food-type parts. For model A the food-type gap is 0.16 in mean absolute log error, about twice the portion gap of 0.07, and the pattern is the same for B and \Bp{}. Adding depth through \Bp{} changes neither part (food type $-0.00$ $[-0.03, 0.03]$, portion $-0.01$ $[-0.03, 0.00]$); B slightly widens the portion gap ($-0.015$ $[-0.030, -0.002]$). The main difficulty with a new food is not its size but its calorie density. Depth provides volume, and even converting volume into mass requires the density of the food, which is equally unknown.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{decomposition_fruit.png}
+\caption{Gap of the portion (mass) and food-type (calories per gram) parts of the error on held-out fruit, in mean absolute log error. Whiskers: 95\% CI.}
+\label{fig:decomp}
+\end{figure}
+
+The oracle test confirms this directly (Fig.~\ref{fig:oracle}, Table~\ref{tab:oracle}). Giving model A the true calories per gram lowers its unseen-fruit calorie error from 27.4\% to 16.9\% and its gap from 8.9 to 5.4 points; across the three foods it removes 40--58\% of A's gap. Giving it the true mass never shrinks the gap, for any model or food. On fruit the gap even grows, from 8.9 to 20.0 points: on unseen fruit, model A overestimates calories per gram (mean log ratio $+0.23$) and underestimates mass ($-0.11$), so the two errors partly cancel, and correcting only the mass removes that cancellation. The one model for which the food-type oracle does not help is B on chicken, whose own gap is small and not significant.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{oracle_fruit.png}
+\caption{Oracle test on held-out fruit. Left: unseen calorie error as predicted, with the true portion swapped in, and with the true calories per gram swapped in. Right: the resulting gap. Whiskers: 95\% CI.}
+\label{fig:oracle}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Oracle Test: Calorie Gap (pts) as Predicted, with True Portion, and with True Food Type (Share of Gap Removed)}
+\label{tab:oracle}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llrrr}
+\toprule
+Food & Model & Predicted & True portion & True food type \\
+\midrule
+\multirow{3}{*}{Fruit} & A & 8.9 & 20.0 & 5.4 (40\%) \\
+ & B & 10.7 & 21.7 & 6.1 (43\%) \\
+ & \Bp{} & 9.8 & 18.5 & 6.7 (32\%) \\
+\midrule
+\multirow{3}{*}{Egg} & A & 14.4 & 17.1 & 7.4 (48\%) \\
+ & B & 15.4 & 18.8 & 7.5 (52\%) \\
+ & \Bp{} & 13.3 & 18.3 & 7.5 (43\%) \\
+\midrule
+\multirow{3}{*}{Chicken} & A & 5.8 & 6.3 & 2.5 (58\%) \\
+ & B & 4.5 & 5.0 & 4.6 ($-3$\%) \\
+ & \Bp{} & 6.4 & 7.8 & 3.5 (46\%) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Examples and Label Noise}
+
+Fig.~\ref{fig:cases} shows three unseen-fruit test dishes. On the plate with an apple, grapes and almonds (true 294\,kcal), depth helps: A predicts 459 and \Bp{} 361. The bowl of cantaloupe is the typical failure. Its true value is 88\,kcal (0.34\,kcal/g), but every model guesses far higher (A 238, \Bp{} 298). The orange cubes resemble sweet potato or squash seen in training, and the models apply that calorie density; depth cannot correct this, and \Bp{}, which also overestimates the mass, is further off. The bowl of almonds is likely a label error: 59\,g of almonds should contain about 340\,kcal, not the labeled 41. Only 5 of the 286 test dishes are missed by more than a factor of two by every model in both settings, and removing them changes none of our conclusions.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{case_examples.png}
+\caption{Three unseen-fruit test dishes, each shown as RGB image and depth map (cm from camera). True / A / \Bp{} calories: (a) 294 / 459 / 361, depth helps; (b) 88 / 238 / 298, food-type error; (c) 41 / 298 / 310, likely label error.}
+\label{fig:cases}
+\end{figure*}
+
+\subsection{Egg and Chicken Give the Same Answer}
+
+We repeated the whole experiment with egg and with chicken as the held-out food, using the same code and analysis (Table~\ref{tab:foods}). Unseen food is harder for both: model A's calorie gap is 14.4 points on egg and 5.8 on chicken, both significant. Depth again does not shrink the gap; the effect of \Bp{} is $+1.1$ ($[-0.9, 3.0]$) on egg and $-0.6$ ($[-2.3, 1.2]$) on chicken, and that of B is $-1.1$ ($[-3.1, 0.8]$) and $+1.3$ ($[-1.2, 4.1]$). The gap again comes mainly from food type, 2.0--2.5 times the portion part. \Bp{} again improves mass on unseen food, by 4.2 points on egg and 3.5 on chicken, with significant gains on seen food as well.
+
+Two differences are informative. Egg is harder: most egg dishes are breakfast plates, so holding out egg also removes bacon, sausage and similar foods from training. On egg, both depth models are also significantly worse than A at calories per gram on unseen food (\Bp{}: $-0.04$ $[-0.07, -0.02]$), and \Bp{} widens the food-type gap by $0.04$ ($[0.01, 0.07]$), which cancels its portion gain. Chicken is the only food on which \Bp{} significantly lowers calorie error, by 3.6 points on unseen chicken ($[1.9, 5.3]$). It gains just as much on seen chicken (4.3, $[2.3, 6.2]$), however, so this reflects better portion estimates rather than better generalization, and the gap is unchanged.
+
+\begin{table}[t]
+\caption{Summary across Held-Out Foods (A vs.\ \Bp{})}
+\label{tab:foods}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccc}
+\toprule
+ & Fruit & Egg & Chicken \\
+\midrule
+Calorie gap, A (pts) & $+8.9$ & $+14.4$ & $+5.8$ \\
+Depth effect on gap & $-0.9$ & $+1.1$ & $-0.6$ \\
+\quad 95\% CI & $[-3.3, 1.8]$ & $[-0.9, 3.0]$ & $[-2.3, 1.2]$ \\
+Food-type / portion gap, A & 0.16 / 0.07 & 0.22 / 0.09 & 0.09 / 0.04 \\
+Depth effect on food-type gap & $0.00$ & $-0.04$ & $-0.02$ \\
+\quad 95\% CI & $[-0.03, 0.03]$ & $[-0.07, -0.01]$ & $[-0.05, 0.00]$ \\
+\Bp{} better than A, unseen mass & 2.2$^*$ & 4.2$^*$ & 3.5$^*$ \\
+\Bp{} better than A, unseen calories & 1.0 & 2.0 & 3.6$^*$ \\
+\Bp{} better than A, seen calories & 1.9 & 0.9 & 4.3$^*$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}\\[2pt]
+{\footnotesize $^*$95\% CI excludes 0. The gaps of A are significant for all three foods.}
+\end{table}
+
+\subsection{Phase 2 Is Not Run}
+\label{sec:phase2}
+
+By the pre-registered rule, estimated depth would be tested only if a depth model beat A on unseen fruit by at least 2 points with an interval excluding zero. The best depth model, \Bp{}, is 1.0 point better ($[-1.0, 3.1]$), so Phase~2 was not run. On chicken the same rule would fire, but \Bp{} gains as much on seen chicken, so the gap, which is what our question is about, does not change. Estimated depth~\cite{han2023dpf,yang2024depthv2} is a noisier version of real depth; if real depth does not narrow the gap, an estimate of it is unlikely to.
+
+\subsection{What Helps Instead: A Few Examples of the New Food}
+
+If depth does not help with a new food, what does? We gave the seen model only 10, 25 or 50\% of the Half~1 plates (0\% is the unseen setting and 100\% the seen setting), refilling with other dishes so that the training size and test set stay fixed. Fig.~\ref{fig:fewshot} and Table~\ref{tab:fewshot} show that the error drops steeply at first. With 10\%, only 28 fruit or 16 egg scans, model A's unseen calorie error falls from 27.4\% to 22.4\% on fruit, closing 55\% of the gap, and from 29.2\% to 23.5\% on egg, closing 39\%. The right panel of Fig.~\ref{fig:fewshot} shows why: the food-type error falls sharply, while the mass advantage of \Bp{} stays roughly constant at every share. The photo-only model with 10\% of the new food is significantly better than \Bp{} with depth and none of it, by 3.9 points on fruit ($[1.5, 6.6]$; 22.4\% vs.\ 26.3\%) and 3.7 on egg ($[1.4, 6.0]$; 23.5\% vs.\ 27.2\%). These few-shot runs were done for fruit and egg only.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fewshot_fruit.png}
+\caption{Held-out fruit: calorie, mass and food-type error as the share of Half~1 fruit plates in training grows from 0\% (unseen setting) to 100\% (seen setting), with training size and test set fixed. Whiskers: 95\% CI.}
+\label{fig:fewshot}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Calorie Error (\%) vs.\ Share of Half~1 in Training}
+\label{tab:fewshot}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Food & Model & 0\% & 10\% & 25\% & 50\% & 100\% \\
+\midrule
+\multirow{2}{*}{Fruit} & A & 27.4 & 22.4 & 20.3 & 19.3 & 18.4 \\
+ & \Bp{} & 26.3 & 21.2 & 19.8 & 18.1 & 16.6 \\
+\midrule
+\multirow{2}{*}{Egg} & A & 29.2 & 23.5 & 20.3 & 17.1 & 14.8 \\
+ & \Bp{} & 27.2 & 21.5 & 17.4 & 15.5 & 13.9 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{Does Broader Pretraining Help?}
+
+A model pretrained on far more varied images might recognize new foods better. We froze two backbones and trained only an MLP head on photos: the ImageNet ResNet-50 and DINOv2 ViT-B/14~\cite{oquab2024dinov2}, using its class token and mean patch token (Table~\ref{tab:frozen}). The frozen ResNet-50 is much worse than fine-tuned A on fruit, so fine-tuning matters there. Frozen DINOv2 matches fine-tuned A on unseen fruit (26.5\% vs.\ 27.4\%, not significant) and is better on unseen egg (26.1\% vs.\ 29.2\%, significant). Its gap is smaller, significantly so only on egg, partly because it fits seen food less well. On egg, even the frozen ResNet-50 reaches 24.6\% on unseen food, so part of DINOv2's egg advantage may come from freezing rather than from broader pretraining. Either way, broader pretraining helps less than 10\% of labeled dishes of the new food.
+
+\begin{table}[t]
+\caption{Frozen Backbones, Photo Only: Calorie Error (\%)}
+\label{tab:frozen}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Fruit} & \multicolumn{3}{c}{Egg} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Backbone & Seen & Unseen & Gap & Seen & Unseen & Gap \\
+\midrule
+ResNet-50, fine-tuned (A) & 18.4 & 27.4 & 8.9 & 14.8 & 29.2 & 14.4 \\
+ResNet-50, frozen & 28.7 & 38.9 & 10.2 & 20.1 & 24.6 & 4.5 \\
+DINOv2, frozen & 19.9 & 26.5 & 6.6 & 18.0 & 26.1 & 8.1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Discussion and Summary}
+
+\subsection{Discussion}
+
+\emph{How much versus what.} Across three foods and two fusion designs, depth makes portion estimates more accurate but does not make the model more robust to a new food. The reason is visible in the decomposition and the oracle test: the extra error on a new food lies almost entirely in calories per gram, a property of the food's identity and composition, which a depth map does not encode. We therefore find no evidence that depth narrows the unseen-food gap. This is not the same as depth being useless: it improves mass everywhere, and on chicken it lowers calorie error significantly in both settings.
+
+\emph{Fusion design matters.} Feeding depth as a fourth channel of a pretrained network (B) brings no benefit and hurts calories-per-gram estimates, whereas a separate depth branch (\Bp{}) keeps the photo features intact and gains in mass. Practitioners adding depth to a pretrained photo model should keep the photo pathway unchanged.
+
+\emph{Implications for applications.} For an app that must handle new dishes, collecting a small number of labeled photos of each new food is far more effective than adding a depth sensor or switching to a broader backbone. The division of labor also suggests a simple interface: the model estimates the portion, which it does well, while the user names the food and the app looks up its calories per gram. The oracle result bounds what this could achieve on unseen fruit (27.4\% to 16.9\% for model A); a real food database gives average values, and mixed plates would need a portion per food, so this remains future work.
+
+\subsection{Limitations}
+\label{sec:limits}
+
+We tested three held-out foods from a single cafeteria, so other foods and cuisines may behave differently. The test sets have 165, 73 and 68 plates and each model has three seeds, so effects smaller than about two points cannot be resolved; a non-significant result is not evidence of a zero effect. We used one test half per food; swapping the two halves would double the test set. Fruit dishes often also contain seen foods such as nuts, which dilutes the unseen effect, and holding out egg also removes other breakfast foods. \Bp{} has more parameters than A and B, so part of its gain may come from capacity. We tested only two fusion designs and no ingredient-aware model. Finally, the RGB and depth images come from different sensors and are slightly misaligned.
+
+\subsection{Summary}
+
+We asked whether depth helps nutrition estimation generalize to foods a model has never seen. With a leakage-free, size-matched seen/unseen design on Nutrition5k and three held-out foods, unseen food raises calorie error by 6 to 14 points. Depth, fused well, improves portion estimates but does not shrink this gap, because the gap comes from food type, which depth cannot observe. A small share of labeled examples of the new food closes 39--55\% of the gap and outperforms depth. Our code, splits and results are available at \url{https://github.com/xing-z10/NutriScan}.
+
+\begin{thebibliography}{99}
+
+\bibitem{thames2021nutrition5k}
+Q.~Thames, A.~Karpur, W.~Norris, F.~Xia, L.~Panait, T.~Weyand, and J.~Sim, ``Nutrition5k: Towards automatic nutritional understanding of generic food,'' in \emph{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2021, pp. 8903--8911.
+
+\bibitem{shao2023rgbd}
+W.~Shao, W.~Min, S.~Hou, M.~Luo, T.~Li, Y.~Zheng, and S.~Jiang, ``Vision-based food nutrition estimation via RGB-D fusion network,'' \emph{Food Chemistry}, vol. 424, Art. no. 136309, 2023.
+
+\bibitem{kuang2026rdinet}
+Z.~Kuang, H.~Gao, J.~Yu, D.~Sun, J.~Zhao, and L.~Sun, ``RDINet: A deep learning model integrating RGB-D and ingredient features for food nutrition estimation,'' \emph{Applied Sciences}, vol. 16, no. 1, Art. no. 454, 2026.
+
+\bibitem{meyers2015im2calories}
+A.~Meyers, N.~Johnston, V.~Rathod, A.~Korattikara, A.~Gorban, N.~Silberman, S.~Guadarrama, G.~Papandreou, J.~Huang, and K.~Murphy, ``Im2Calories: Towards an automated mobile vision food diary,'' in \emph{Proc. IEEE Int. Conf. Computer Vision (ICCV)}, 2015, pp. 1233--1241.
+
+\bibitem{tanabe2025caloriellava}
+H.~Tanabe and K.~Yanai, ``CalorieLLaVA: Image-based calorie estimation with multimodal large language models,'' in \emph{Pattern Recognition. ICPR 2024 International Workshops and Challenges}, Lecture Notes in Computer Science. Cham: Springer, 2025, pp. 63--75.
+
+\bibitem{han2023dpf}
+Y.~Han, Q.~Cheng, W.~Wu, and Z.~Huang, ``DPF-Nutrition: Food nutrition estimation via depth prediction and fusion,'' \emph{Foods}, vol. 12, no. 23, Art. no. 4293, 2023.
+
+\bibitem{yang2024depthv2}
+L.~Yang, B.~Kang, Z.~Huang, Z.~Zhao, X.~Xu, J.~Feng, and H.~Zhao, ``Depth Anything V2,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{deng2009imagenet}
+J.~Deng, W.~Dong, R.~Socher, L.-J.~Li, K.~Li, and L.~Fei-Fei, ``ImageNet: A large-scale hierarchical image database,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2009, pp. 248--255.
+
+\bibitem{he2016resnet}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 770--778.
+
+\bibitem{loshchilov2019adamw}
+I.~Loshchilov and F.~Hutter, ``Decoupled weight decay regularization,'' in \emph{Proc. Int. Conf. Learning Representations (ICLR)}, 2019.
+
+\bibitem{efron1993bootstrap}
+B.~Efron and R.~J.~Tibshirani, \emph{An Introduction to the Bootstrap}. New York: Chapman \& Hall, 1993.
+
+\bibitem{oquab2024dinov2}
+M.~Oquab, T.~Darcet, T.~Moutakanni, H.~Vo, M.~Szafraniec, V.~Khalidov, P.~Fernandez, D.~Haziza, F.~Massa, A.~El-Nouby \emph{et al.}, ``DINOv2: Learning robust visual features without supervision,'' \emph{Transactions on Machine Learning Research}, 2024.
+
+\end{thebibliography}
+
+\end{document}

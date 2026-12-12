@@ -26,7 +26,7 @@ set -euo pipefail
 BASE=/courses/CS7150.202710/students/yin.na1
 ENV=$BASE/envs/nutri
 DATA=$BASE/nutriscan/processed
-OUT=$BASE/nutriscan/runs_fewshot
+OUT=$BASE/nutriscan-research/runs_fewshot
 CATEGORY=${CATEGORY:-fruit}
 export TORCH_HOME=$BASE/.cache/torch
 
