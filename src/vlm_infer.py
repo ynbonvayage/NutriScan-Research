@@ -31,7 +31,7 @@ SKIP = {"deprecated", "plate only", "water", "salt", "pepper"}
 
 def vocabulary(meta="meta/dish_ingredients.csv"):
     ing = pd.read_csv(meta)
-    names = sorted(set(ing.name) - SKIP)
+    names = sorted(set(ing.name.dropna().astype(str).str.strip()) - SKIP - {""})
     return names
 
 
