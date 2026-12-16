@@ -177,9 +177,17 @@ sushi, bread; 2 partitions x 3 seeds x A / B / B+ (144 runs). Bootstrap resample
 3. **B+ uses depth, B mostly ignores it.** Shuffling depth raises B+'s seen calorie error (fruit 5.6 -> 9.5,
    sushi 10.7 -> 16.7) but barely moves B (5.3 -> 5.6). Either way the unseen error stays put.
 4. **Here the gap is partly portion too.** Unseen fruit and bread have a large mass % gap (30 / 30-37)
-   with perfect depth, so a model trained without a food also misjudges how its geometry maps to grams.
-   (Fruit's small calorie gap next to a 30-point mass gap means mass and kcal/g errors cancel; check
-   the fruit labels before reporting this.)
+   even with perfect depth.
+5. **Fruit labels checked (2026-12-16): correct, but the fruit group is a weak test.** Recomputing every
+   scene's kcal from its model IDs reproduces labels.csv exactly. NV has only 3 fruit models (red apple
+   145 g, 0.59 kcal/g; asian pear 217 g, 0.42; red-yellow apple 84 g, 0.57), each with one fixed weight.
+   In fruit test scenes fruit is 50% of the mass but only 23% of the kcal. The unseen-fruit A model
+   misses most of the fruit grams (mass error -34% signed, correlation with fruit grams -0.95; seen
+   -0.6 to -2.3%), but its calorie head stays right (+0.6 to +1.2% signed), so its implied kcal/g
+   rises to 1.9 vs true 1.2. Missing a low-energy item costs little in kcal: the small calorie gap is
+   real, not a label error. In the paper, report NV fruit with its mass gap, and lean on pork, sushi
+   and bread for the calorie claim. Note also that NV portions vary only by item count (every 3D model
+   has one weight).
 
 Net: the main claim (depth does not close the unseen-food gap) holds on a second dataset with ideal
 depth. The "it is only energy density" explanation is Nutrition5k-specific and should be stated that way.
