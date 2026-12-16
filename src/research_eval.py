@@ -13,6 +13,8 @@ Tables (CSV in --out, summary printed):
                       and constant calibration from k Half-1 plates
   groups              gap and depth effect for the six new held-out groups
   vlm                 open-vocabulary pipeline and direct VLM answers on each food's test set
+  nv_by_partition     NutritionVerse-Synth (perfect synthetic depth): gap and depth effects per group x partition
+  nv_pooled           NutritionVerse-Synth: depth effect averaged over partitions, hierarchical CI, TOST
 """
 import argparse
 import json
@@ -26,6 +28,7 @@ from evaluate import LABELS, merged_plates
 
 FOODS = ["fruit", "egg", "chicken"]
 GROUPS = ["potato", "crucifer", "pizza", "meat", "greens", "grains"]
+NV_GROUPS = ["fruit", "pork", "sushi", "bread"]
 
 
 def common(runs):
@@ -64,20 +67,28 @@ def summarise(name, pt, draws):
             f"{name}_p": 2 * min((draws <= 0).mean(), (draws >= 0).mean())}
 
 
-def core(root, plate_of, n_boot, rng):
+def core(root, plate_of, n_boot, rng, grp="core", foods=FOODS, parts=("p0", "p1", "p2", "p3")):
     by_part, pooled = [], []
-    for food in FOODS:
+    for food in foods:
         eff = {}
-        for p in ("p0", "p1", "p2", "p3"):
-            runs = load(root / "core", f"{food}_{p}")
+        for p in parts:
+            runs = load(root / grp, f"{food}_{p}")
             if not all((m, s) in runs for m in ("A", "B", "Bplus") for s in ("seen", "unseen")):
                 continue
             dishes = common(runs)
-            W = plate_weights(plate_of.loc[dishes].to_numpy(), n_boot, rng)
+            plates = (plate_of.loc[dishes] if plate_of is not None
+                      else runs[("A", "seen")][0].loc[dishes, "plate_group"])
+            W = plate_weights(plates.to_numpy(), n_boot, rng)
             g = {m: gap_boot(runs, m, dishes, W, rng) for m in ("A", "B", "Bplus")}
             row = dict(food=food, partition=p, n_test=len(dishes), n_seeds=len(runs[("A", "seen")]))
             for m in g:
                 row.update(summarise(f"gap_{m}", *g[m]))
+            for m in ("A", "Bplus"):
+                for st in ("seen", "unseen"):
+                    row[f"{st}_{m}"] = metric(avg(runs[(m, st)], dishes))
+            for k in ("mass_pct", "kpg_log"):             # point values only: keep the rng stream unchanged
+                row[f"gap_A_{k}"] = (metric(avg(runs[("A", "unseen")], dishes), kind=k)
+                                     - metric(avg(runs[("A", "seen")], dishes), kind=k))
             for m in ("B", "Bplus"):
                 d = g["A"][1] - g[m][1]
                 row.update(summarise(f"effect_A-{m}", g["A"][0] - g[m][0], d))
@@ -117,12 +128,14 @@ def ablation(root, plate_of, n_boot, rng):
 
 def depth_probe(root):
     rows = []
-    for grp in ("core", "ablation", "da"):
+    for grp in ("core", "ablation", "da", "nv"):
         for d in sorted((root / grp).glob("*")):
             if not (d / "pred_test_depthshuf.csv").exists():
                 continue
             r = json.loads((d / "result.json").read_text())
-            row = dict(run=d.name, model=r["tag"], split=Path(r["split"]).stem, setting=r["setting"])
+            split = Path(r["split"]).stem
+            row = dict(run=d.name, model=r["tag"], split=("nv-" + split) if grp == "nv" else split,
+                       setting=r["setting"])
             for name, f in [("real", "pred_test.csv"), ("shuffled", "pred_test_depthshuf.csv"),
                             ("mean", "pred_test_depthmean.csv")]:
                 df = pd.read_csv(d / f)
@@ -281,6 +294,7 @@ def main():
     tables["fewshot"] = fewshot(root)
     tables["groups"] = groups(root, plate_of, args.n_boot, rng)
     tables["vlm"] = vlm(root)
+    tables["nv_by_partition"], tables["nv_pooled"] = core(root, None, args.n_boot, rng, "nv", NV_GROUPS, ("p0", "p1"))
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 40)
     for name, df in tables.items():

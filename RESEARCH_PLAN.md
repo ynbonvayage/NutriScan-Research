@@ -124,7 +124,7 @@ the authors first), or MetaFood3D for per-item portion only.
 
 All 1,167 Nutrition5k runs finished (core 360, ablation 480, few-shot 120, head-only 75,
 six new groups 72, Depth Anything 60). Tables made on the HPC by `slurm/research_eval.sh`.
-VLM rows are preliminary (35-64% of test dishes answered when the table was made).
+VLM rows now cover 97-100% of test dishes (all 7 shards finished 2026-12-16).
 Numbers are calorie % error; gap = unseen - seen; effect = gap(A) - gap(model), positive = smaller gap.
 
 1. **The gap is real but depends on the partition.** A's gap is above zero in all 12
@@ -154,11 +154,33 @@ Numbers are calorie % error; gap = unseen - seen; effect = gap(A) - gap(model), 
    gap (fruit A 28.1 -> 20.6 / 19.4, seen 17.8). Training only the head on all of Half 1 recovers
    less (20.6 fruit, 18.1 egg, 24.7 chicken), and a constant kcal/g shift from 10 Half-1 plates
    barely helps (fruit 26.7, egg 25.6, chicken 26.0) and hurts with 1-2 plates.
-10. **VLM (preliminary).** Qwen2.5-VL kcal/g, combined with B+ mass, is worse than B+ alone on the same
-    dishes (fruit 30.9 vs 23.3, egg 51.4 vs 26.5), and direct VLM kcal is worse still. The oracle row
-    shows the headroom is large (about 10 points) if kcal/g were right.
+10. **VLM does not supply the missing kcal/g.** With full coverage, Qwen2.5-VL kcal/g times B+ mass is
+    worse than B+ alone on 8 of 9 groups (fruit 42.9 vs 25.7, egg 34.7 vs 25.8, chicken 31.3 vs 25.7);
+    the ingredient route (VLM names -> USDA kcal/g) only wins on greens (48.9 vs 59.0), and direct VLM
+    kcal is worse everywhere but meat (31.0 vs 31.2). The oracle (true kcal/g) shows the headroom.
 
 Paper storyline these support: *depth is used and improves accuracy, but it does not narrow the
 gap to unseen foods, because that gap is an energy-density (food identity) error, which geometry
-cannot see; only data from the new food closes it.* NutritionVerse (running) tests point 2 on a
+cannot see; only data from the new food closes it.* NutritionVerse (below) confirms point 2 on a
 second dataset with perfect synthetic depth.
+
+## Results, NutritionVerse-Synth (2026-12-16, `nv_by_partition.csv`, `nv_pooled.csv`)
+
+2,196 scenes x 4 near-overhead views, rendered (noise-free) depth; held-out groups fruit, pork,
+sushi, bread; 2 partitions x 3 seeds x A / B / B+ (144 runs). Bootstrap resamples scenes.
+
+1. **The gap replicates.** A's gap is > 0 in all 8 group x partition cells: fruit 1.2 / 3.0,
+   pork 9.8 / 9.4, sushi 9.2 / 8.1, bread 49.4 / 39.0 (seen error 3-11%).
+2. **Perfect depth still does not narrow it.** Pooled effect on the gap (positive = depth helps):
+   fruit A-B -0.6 [-1.4, 0.3], A-B+ -0.6 [-1.6, 0.3] (both equivalent within +-2); pork -0.0 / -1.3;
+   sushi +1.1 / +0.0; bread -0.9 / +1.3 (wide CIs). No effect is significant.
+3. **B+ uses depth, B mostly ignores it.** Shuffling depth raises B+'s seen calorie error (fruit 5.6 -> 9.5,
+   sushi 10.7 -> 16.7) but barely moves B (5.3 -> 5.6). Either way the unseen error stays put.
+4. **Here the gap is partly portion too.** Unseen fruit and bread have a large mass % gap (30 / 30-37)
+   with perfect depth, so a model trained without a food also misjudges how its geometry maps to grams.
+   (Fruit's small calorie gap next to a 30-point mass gap means mass and kcal/g errors cancel; check
+   the fruit labels before reporting this.)
+
+Net: the main claim (depth does not close the unseen-food gap) holds on a second dataset with ideal
+depth. The "it is only energy density" explanation is Nutrition5k-specific and should be stated that way.
+
