@@ -75,6 +75,13 @@ def fig_effects(png_dir):
         "group": "food", "effect_A-Bplus": "effect",
         "effect_A-Bplus_lo": "effect_lo", "effect_A-Bplus_hi": "effect_hi"})
     grp["compare"] = "A-Bplus"
+    # multi-level fusion: pooled over four partitions, from robustness.csv
+    rob = pd.read_csv(DATA / "robustness.csv")
+    mlf = rob[(rob["dataset"] == "n5k") & (rob["model"] == "MLF")
+              & (rob["pool"] == "all")][["food", "effect", "effect_lo",
+                                          "effect_hi"]].copy()
+    mlf["compare"] = "A-MLF"
+    core = pd.concat([core, mlf], ignore_index=True)
 
     blocks = [
         ("Nutrition5k: core foods", core),
@@ -85,6 +92,8 @@ def fig_effects(png_dir):
         "A-B": dict(color=OI["blue"], marker="s", label="A$-$B (early fusion)"),
         "A-Bplus": dict(color=OI["vermillion"], marker="o",
                         label="A$-$B+ (late fusion)"),
+        "A-MLF": dict(color=OI["green"], marker="D",
+                      label="A$-$MLF (multi-level fusion)"),
     }
     lo = min(d["effect_lo"].min() for _, d in blocks)
     hi = max(d["effect_hi"].max() for _, d in blocks)
@@ -93,9 +102,11 @@ def fig_effects(png_dir):
     fig, axes = plt.subplots(1, 3, figsize=(FULL_W, 2.6), sharex=True)
     for ax, (title, d) in zip(axes, blocks):
         foods = list(dict.fromkeys(d["food"]))
-        comps = [c for c in ("A-B", "A-Bplus") if c in set(d["compare"])]
-        off = {c: (0.0 if len(comps) == 1 else (-0.15 if c == "A-B" else 0.15))
-               for c in comps}
+        comps = [c for c in ("A-B", "A-Bplus", "A-MLF")
+                 if c in set(d["compare"])]
+        step = 0.0 if len(comps) == 1 else 0.44 / (len(comps) - 1)
+        off = {c: -0.22 * (len(comps) > 1) + i * step
+               for i, c in enumerate(comps)}
         ax.axvspan(-EQUIV, EQUIV, color=OI["grey"], alpha=0.18, lw=0, zorder=0)
         ax.axvline(0, color="black", lw=0.6, zorder=1)
         for c in comps:
@@ -119,7 +130,7 @@ def fig_effects(png_dir):
                           ms=3.5, label=v["label"]) for v in style.values()]
     handles.append(plt.Rectangle((0, 0), 1, 1, color=OI["grey"], alpha=0.3,
                                  label=f"$\\pm${EQUIV:g} pp equivalence"))
-    fig.legend(handles=handles, loc="lower center", ncol=3,
+    fig.legend(handles=handles, loc="lower center", ncol=4,
                bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=1.5)
     save(fig, "fig_effects", png_dir)
@@ -306,6 +317,40 @@ def fig_fewshot(png_dir):
     save(fig, "fig_fewshot", png_dir)
 
 
+# --------------------------------------------------------------------------
+# 6. NutritionVerse few-shot curves
+# --------------------------------------------------------------------------
+def fig_nv_fewshot(png_dir):
+    d = pd.read_csv(DATA / "nv_fewshot.csv")
+    models = [("A", "A (RGB)", OI["blue"], "o"),
+              ("Bplus", "B+ (late fusion, rendered depth)", OI["vermillion"],
+               "^")]
+    groups = [g for g in ("fruit", "pork", "sushi", "bread")
+              if g in set(d["group"])]
+    shares = sorted(d["share"].unique())
+    pos = {s: i for i, s in enumerate(shares)}
+    fig, axes = plt.subplots(1, len(groups), figsize=(COL_W, 1.9))
+    for ax, g in zip(axes, groups):
+        for m, lab, col, mk in models:
+            s = d[(d["group"] == g) & (d["model"] == m)].sort_values("share")
+            ax.plot([pos[v] for v in s["share"]], s["cal_pct"], color=col,
+                    marker=mk, ms=2.6, lw=0.9, label=lab)
+        ax.set_xticks(range(len(shares)))
+        ax.set_xticklabels([f"{v:g}" if v in (0, 10, 50, 100) else ""
+                            for v in shares], fontsize=6)
+        ax.set_ylim(bottom=0)
+        ax.set_title(g, fontsize=8, pad=2)
+        ax.tick_params(axis="y", labelsize=6.5)
+    axes[0].set_ylabel("calorie error (%)")
+    fig.text(0.5, 0.17, "share of Half 1 in training (%)", ha="center",
+             fontsize=8)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0),
+               handlelength=2.0, columnspacing=1.0)
+    fig.tight_layout(rect=(0, 0.2, 1, 1), w_pad=0.3)
+    save(fig, "fig_nv_fewshot", png_dir)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--png-dir", default=None,
@@ -316,6 +361,7 @@ def main():
     fig_depth_probe(a.png_dir)
     fig_oracle(a.png_dir)
     fig_fewshot(a.png_dir)
+    fig_nv_fewshot(a.png_dir)
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ Boston, MA, USA}}
 \maketitle
 
 \begin{abstract}
-Depth sensing improves image-based nutrition estimation on standard benchmark splits, where test dishes contain the same foods as training dishes. We ask whether depth also helps when the food is new. On Nutrition5k we hold out a food, build size-matched \emph{seen} and \emph{unseen} training sets that are tested on the same dishes, and measure the extra error caused by novelty (the \emph{gap}). Across more than 1,500 training runs, four random partitions, five seeds, nine held-out food groups and a second, synthetic dataset with noise-free depth (NutritionVerse-Synth), the gap is real (4--14 percentage points of calorie error on Nutrition5k), but no way of adding depth narrows it: early fusion, late fusion, zero-initialized fusion, multi-level fusion, a table-referenced height map and monocular depth from Depth Anything V2 all leave the gap unchanged, and for fruit and chicken the effect is statistically equivalent to zero within $\pm2$ points. Depth is not ignored: shuffling it across test dishes raises error sharply, and it lowers error in both settings, so it improves accuracy without improving generalization. Swapping in the true calories per gram cuts unseen-food error from 26\% to 15--17\%, while the true mass does not shrink the gap: on Nutrition5k the gap is an energy-density error that geometry cannot observe. Labeled dishes of the new food close most of the gap; a frozen-feature head, a constant calibration and calories per gram from a vision-language model do not do so reliably. Depth tells a model how much food there is, not what it is.
+Depth sensing improves image-based nutrition estimation on standard benchmark splits, where test dishes contain the same foods as training dishes. We ask whether depth also helps when the food is new. On Nutrition5k we hold out a food, build size-matched \emph{seen} and \emph{unseen} training sets that are tested on the same dishes, and measure the extra error caused by novelty (the \emph{gap}). Across more than 1,500 training runs, four random partitions, five seeds, nine held-out food groups and a second, synthetic dataset with noise-free depth (NutritionVerse-Synth), the gap is real (4--14 percentage points of calorie error on Nutrition5k), but no way of adding depth narrows it: early fusion, late fusion, zero-initialized fusion, multi-level fusion, a table-referenced height map and monocular depth from Depth Anything V2 all fail to narrow the gap (multi-level fusion even widens it on egg, the only effect that survives Holm correction), and for fruit and chicken the effect is statistically equivalent to zero within $\pm2$ points. Depth is not ignored: shuffling it across test dishes raises error sharply, and it lowers error in both settings, so it improves accuracy without improving generalization. Swapping in the true calories per gram cuts unseen-food error from 26\% to 15--17\%, while the true mass does not shrink the gap: on Nutrition5k the gap is an energy-density error that geometry cannot observe. Labeled dishes of the new food close most of the gap; a frozen-feature head, a constant calibration and calories per gram from a vision-language model do not do so reliably. Depth tells a model how much food there is, not what it is.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -171,12 +171,12 @@ Model A's gap is positive in all 12 food$\times$partition cells on Nutrition5k (
 
 \subsection{No Way of Adding Depth Narrows the Gap}
 
-Fig.~\ref{fig:effects} shows the depth effect for every food and dataset. Pooled over four partitions, late fusion changes A's gap by $+0.3$ $[-1.3, 2.2]$ points on fruit, $-0.8$ $[-2.5, 1.0]$ on egg and $-0.2$ $[-1.5, 1.1]$ on chicken. For fruit and chicken the effect is \emph{equivalent} to zero within $\pm2$ points. Early fusion is no better: $-1.0$, $-1.8$ $[-3.5, -0.02]$ and $+0.7$; on egg it slightly widens the gap. \TODO{MLF pooled effects per food, from robustness.csv; equivalence and Holm.} On the six further groups no effect is significant ($-4.6$ to $+1.8$ points), though with one partition and three seeds their intervals are too wide for equivalence.
+Fig.~\ref{fig:effects} shows the depth effect for every food and dataset. Pooled over four partitions, late fusion changes A's gap by $+0.3$ $[-1.3, 2.2]$ points on fruit, $-0.8$ $[-2.5, 1.0]$ on egg and $-0.2$ $[-1.5, 1.1]$ on chicken. For fruit and chicken the effect is \emph{equivalent} to zero within $\pm2$ points. Early fusion is no better: $-1.0$, $-1.8$ $[-3.5, -0.02]$ and $+0.7$; on egg it slightly widens the gap. Multi-level fusion, which injects depth into every ResNet stage, does no better: $+1.1$ $[-0.5, 2.9]$ on fruit, $+0.2$ $[-1.2, 1.6]$ on chicken (equivalent to zero) and $-4.4$ $[-6.3, -2.4]$ on egg, where it \emph{widens} the gap: it lowers seen egg error by 1.6 $[0.8, 2.5]$ points but raises unseen egg error by 2.7 $[0.9, 4.4]$. On the six further groups no effect is significant ($-4.6$ to $+1.8$ points), though with one partition and three seeds their intervals are too wide for equivalence.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_effects.pdf}
-\caption{Depth effect on the calorie gap, $\mathrm{gap}(\mathrm{A})-\mathrm{gap}(\text{depth model})$; positive means depth narrows the gap. Left: Nutrition5k fruit, egg and chicken, pooled over four partitions. Middle: six further Nutrition5k groups (p0). Right: NutritionVerse-Synth with noise-free rendered depth, pooled over two partitions. Shaded: $\pm2$-point equivalence margin. Whiskers: 95\% CI.}
+\caption{Depth effect on the calorie gap, $\mathrm{gap}(\mathrm{A})-\mathrm{gap}(\text{depth model})$; positive means depth narrows the gap. Left: Nutrition5k fruit, egg and chicken, pooled over four partitions, for early (B), late (\Bp{}) and multi-level (MLF) fusion. Middle: six further Nutrition5k groups (p0). Right: NutritionVerse-Synth with noise-free rendered depth, pooled over two partitions. Shaded: $\pm2$-point equivalence margin. Whiskers: 95\% CI.}
 \label{fig:effects}
 \end{figure*}
 
@@ -184,7 +184,7 @@ The null holds for every variant we tried (Table~\ref{tab:ablation}). Zero-initi
 
 The strongest test is NutritionVerse, whose depth is rendered without noise or misalignment. Pooled over two partitions, the effect of early and late fusion is $-0.6$ and $-0.6$ on fruit (both equivalent to zero), $0.0$ and $-1.3$ on pork, $+1.1$ and $0.0$ on sushi and $-0.9$ and $+1.3$ on bread (wide intervals); none is significant. Perfect depth does not narrow the gap either.
 
-\TODO{Holm: number of pooled tests in the family and whether egg A$-$B survives (raw $p=0.046$).}
+Across all 23 pooled effect tests (three fusion models on three Nutrition5k foods, \Bp{} on six further groups, B and \Bp{} on four NutritionVerse groups), Holm's correction~\cite{holm1979} leaves a single significant effect: MLF on egg ($p<0.001$), which widens the gap. Early fusion on egg (raw $p=0.046$) does not survive. No test in the family shows depth narrowing the gap.
 
 \begin{table}[t]
 \caption{Effect on A's Calorie Gap (pp) for Each Variant, Mean of p0 and p1 (Five Seeds Each). Positive: Smaller Gap than A.}
@@ -198,7 +198,7 @@ Variant & Fruit & Egg & Chicken \\
 B (early fusion) & $-0.7$ & $-1.7$ & $+0.7$ \\
 B0 (zero-init depth) & $-1.0$ & $-0.6$ & $+0.3$ \\
 \Bp{} (late fusion) & $+0.8$ & $+0.2$ & $-0.2$ \\
-MLF (multi-level fusion) & \TODO{} & \TODO{} & \TODO{} \\
+MLF (multi-level fusion) & $+1.5$ & $-4.5^\dagger$ & $+0.8$ \\
 \Bp{}H (height map + volume) & $+1.6$ & $-2.4$ & $+0.7$ \\
 \Bp{}DA (Depth Anything V2) & $+1.9$ & $+1.0$ & $-0.4$ \\
 \midrule
@@ -212,12 +212,12 @@ A\_S (structured head) & $+3.1$ & $-4.1$ & $-3.5$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}\\[2pt]
-{\footnotesize $^*$95\% CI excludes 0 in both partitions. Per-partition CIs are in the supplementary tables.}
+{\footnotesize $^*$95\% CI excludes 0 in both partitions. $^\dagger$95\% CI of the p0+p1 pooled effect excludes 0 ($[-7.1, -1.6]$). Per-partition CIs are in the supplementary tables.}
 \end{table}
 
 \subsection{Depth Is Used: It Improves Accuracy, Not Generalization}
 
-A null effect on the gap could simply mean that the models ignore depth. They do not. When each test scan receives the depth map of a different scan, \Bp{}'s calorie error rises from 18.5 to 34.7\% on seen fruit and from 26.4 to 37.8\% on unseen fruit, with similar jumps for egg and chicken; a constant mean depth is worse still (Fig.~\ref{fig:probe}). Depth also lowers error in absolute terms: averaged over partitions, \Bp{} beats A by 2.2 and 2.5 points on seen and unseen fruit, 2.0 and 1.2 on egg, and 3.4 and 3.2 on chicken. \TODO{CIs for these accuracy gains from robustness.csv.} Because the gain is about the same in both settings, the gap does not move.
+A null effect on the gap could simply mean that the models ignore depth. They do not. When each test scan receives the depth map of a different scan, \Bp{}'s calorie error rises from 18.5 to 34.7\% on seen fruit and from 26.4 to 37.8\% on unseen fruit, with similar jumps for egg and chicken; a constant mean depth is worse still (Fig.~\ref{fig:probe}). Depth also lowers error in absolute terms: pooled over partitions, \Bp{} beats A by 2.2 $[1.4, 3.3]$ and 2.5 $[1.2, 4.3]$ points on seen and unseen fruit, 2.0 $[1.1, 2.8]$ and 1.2 $[-0.4, 2.8]$ on egg, and 3.4 $[2.4, 4.4]$ and 3.2 $[2.2, 4.3]$ on chicken. MLF likewise lowers seen error on all three foods (by 1.4, 1.6 and 3.5 points, every interval excluding zero). Because the gain is about the same in both settings, the gap does not move.
 
 Capacity does not explain the pattern either. A+gray and A+zero, which have \Bp{}'s two-branch architecture but no depth, have the same gaps as A, B and \Bp{} (Table~\ref{tab:ablation}). On NutritionVerse, shuffling rendered depth raises \Bp{}'s seen error (fruit 5.6 to 9.5\%, sushi 10.7 to 16.7\%), while early fusion barely reacts (5.3 to 5.6\%), consistent with a widened first layer learning to rely on the pretrained RGB filters.
 
@@ -245,7 +245,7 @@ NutritionVerse is different in one respect. There, unseen fruit and bread also h
 
 \subsection{What Closes the Gap}
 
-If not depth, what helps? Fig.~\ref{fig:fewshot} adds 5--50\% of the Half~1 plates to the seen model's training set (0\% is the unseen and 100\% the seen setting; training size and test set fixed). With 25\% of Half~1 (about 70 fruit, 40 egg or 34 chicken scans) model A recovers 73\%, 65\% and 71\% of its gap, and with 10\% it already beats \Bp{} without the new food on fruit (22.9 vs.\ 25.7\%) and egg (22.8 vs.\ 25.8\%). \TODO{NutritionVerse few-shot: share of gap recovered per group (nv\_fewshot.csv).}
+If not depth, what helps? Fig.~\ref{fig:fewshot} adds 5--50\% of the Half~1 plates to the seen model's training set (0\% is the unseen and 100\% the seen setting; training size and test set fixed). With 25\% of Half~1 (about 70 fruit, 40 egg or 34 chicken scans) model A recovers 73\%, 65\% and 71\% of its gap, and with 10\% it already beats \Bp{} without the new food on fruit (22.9 vs.\ 25.7\%) and egg (22.8 vs.\ 25.8\%). The same holds on NutritionVerse. With 10\% of Half~1 (72 pork, 80 sushi or 32 bread scans), model A recovers 62\%, 68\% and 36\% of its gap, and with 25\% it recovers 75\%, 83\% and 79\%; \Bp{} follows the same curve (64\%, 81\%, 37\% at 10\%), so perfect depth adds nothing to what the new data provides. Fruit, whose gap is only 1.2 points, is too small to measure (Fig.~\ref{fig:nvfewshot}).
 
 Cheaper adaptations recover less. Training only the head of the unseen model on Half~1 recovers 41--44\% of the gap at 25\% of Half~1 and 73--80\% with all of it. Correcting the unseen model's energy density by a constant estimated from $k$ labeled Half-1 plates helps where the gap is mostly a shift: with ten plates it recovers 58\% of chicken's gap but only 14\% (fruit) and 24\% (egg), and with one or two plates it makes error worse (fruit 39.3\%, egg 48.2\%). Better RGB features help one food: DINOv2-FT halves the fruit gap (10.4 to 4.7 points, effect $+5.7$ $[1.6, 10.5]$) but not egg ($+0.6$), and on chicken it is worse ($-3.9$ $[-8.1, 0.1]$).
 
@@ -258,10 +258,17 @@ Finally, we asked whether an open-vocabulary model can supply the missing energy
 \label{fig:fewshot}
 \end{figure}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_nv_fewshot.pdf}
+\caption{NutritionVerse-Synth (p0, three seeds): calorie error on Half~2 as the share of Half~1 scenes in training grows. Model A (RGB) and \Bp{} with noise-free rendered depth follow the same curve.}
+\label{fig:nvfewshot}
+\end{figure}
+
 %=====================================================================
 \section{Discussion}
 
-\emph{How much versus what.} Across two datasets, nine Nutrition5k groups, four NutritionVerse groups and seven ways of adding depth, depth makes estimates more accurate but not more robust to a new food. On Nutrition5k the reason is visible in the oracles: the extra error lies in calories per gram, a property of the food's identity and composition, which a depth map does not encode. Depth is not useless; it should simply not be expected to solve novelty.
+\emph{How much versus what.} Across two datasets, nine Nutrition5k groups, four NutritionVerse groups and seven ways of adding depth, depth makes estimates more accurate but not more robust to a new food. On Nutrition5k the reason is visible in the oracles: the extra error lies in calories per gram, a property of the food's identity and composition, which a depth map does not encode. Depth is not useless; it should simply not be expected to solve novelty. A stronger fusion network makes this point sharper rather than weaker: MLF fits seen egg better than A but generalizes worse, so the one significant effect in our family of tests goes against depth.
 
 \emph{Implications.} For a system that must handle new dishes, a small number of labeled photos of each new food buys more than a depth sensor, a better backbone or a calibration constant. The oracle suggests a division of labor: the model estimates the portion, which depth helps with, and a reliable source of energy density, for example the user naming the food and a database lookup, supplies the rest. Today's open VLMs do not yet provide that source.
 
@@ -270,12 +277,12 @@ Finally, we asked whether an open-vocabulary model can supply the missing energy
 \subsection{Limitations}
 \label{sec:limits}
 
-Nutrition5k comes from one cafeteria and one camera rig. Partitions p2 and p3 reuse test plates of p0 and p1, so averaging all four as independent slightly understates the pooled intervals; \TODO{report p0+p1-only pooling from robustness.csv}. The six further groups have one partition and three seeds, which leaves their intervals too wide for equivalence. NutritionVerse is synthetic: each 3D model has one weight and seen scenes reuse training models, so its seen errors are optimistic and its fruit group is a weak test of calorie error. Our fusion models are our implementations of published designs, not the original code. The VLM results use one 7B open model and two prompts.
+Nutrition5k comes from one cafeteria and one camera rig. Partitions p2 and p3 reuse test plates of p0 and p1, so averaging all four as independent slightly understates the pooled intervals; pooling only p0 and p1 widens the intervals but changes no conclusion (\Bp{}: fruit $+0.8$ $[-1.9, 3.9]$, egg $+0.2$ $[-2.5, 3.0]$, chicken $-0.2$ $[-2.0, 1.7]$, still equivalent; MLF on egg $-4.5$ $[-7.1, -1.6]$), although fruit's equivalence then no longer holds. The six further groups have one partition and three seeds, which leaves their intervals too wide for equivalence. NutritionVerse is synthetic: each 3D model has one weight and seen scenes reuse training models, so its seen errors are optimistic and its fruit group is a weak test of calorie error. Our fusion models are our implementations of published designs, not the original code. The VLM results use one 7B open model and two prompts.
 
 %=====================================================================
 \section{Conclusion}
 
-We asked whether depth helps nutrition estimation generalize to foods a model has never seen. With a leakage-free, size-matched protocol, four partitions, five seeds, nine held-out groups and a second dataset with perfect depth, the answer is no: depth is used and improves accuracy, but it leaves the extra error on unseen foods unchanged, and for fruit and chicken provably within two points. On Nutrition5k that error is an energy-density error, invisible to geometry. A few labeled dishes of the new food are what close it. \TODO{code and split release URL.}
+We asked whether depth helps nutrition estimation generalize to foods a model has never seen. With a leakage-free, size-matched protocol, four partitions, five seeds, nine held-out groups and a second dataset with perfect depth, the answer is no: depth is used and improves accuracy, but it leaves the extra error on unseen foods unchanged, and for fruit and chicken provably within two points. On Nutrition5k that error is an energy-density error, invisible to geometry. A few labeled dishes of the new food are what close it. Code and splits will be released with the paper.
 
 \begin{thebibliography}{99}
 

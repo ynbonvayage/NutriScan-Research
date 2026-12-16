@@ -192,3 +192,23 @@ sushi, bread; 2 partitions x 3 seeds x A / B / B+ (144 runs). Bootstrap resample
 Net: the main claim (depth does not close the unseen-food gap) holds on a second dataset with ideal
 depth. The "it is only energy density" explanation is Nutrition5k-specific and should be stated that way.
 
+
+## Results, completeness additions (2026-12-16, `robustness.csv`, `holm.csv`, `nv_fewshot.csv`)
+
+1. **Multi-level fusion (MLF, 120 runs) does not narrow the gap either.** Pooled over p0-p3, A-MLF
+   effect: fruit +1.09 [-0.50, 2.87], chicken +0.23 [-1.17, 1.59] (equivalent), egg -4.36
+   [-6.28, -2.45]: MLF *widens* the egg gap (seen egg 1.6 better than A, unseen egg 2.7 worse).
+   MLF lowers seen error on all three foods (1.4 / 1.6 / 3.5 points, CIs exclude 0).
+2. **Holm over 23 pooled effect tests:** only MLF-egg survives (p<0.001, against depth). Egg A-B
+   (raw p 0.046) does not. No test shows depth narrowing the gap.
+3. **B+ accuracy gains have CIs:** seen/unseen fruit 2.2 [1.4, 3.3] / 2.5 [1.2, 4.3]; egg 2.0
+   [1.1, 2.8] / 1.2 [-0.4, 2.8]; chicken 3.4 [2.4, 4.4] / 3.2 [2.2, 4.3].
+4. **p0+p1-only pooling** widens intervals but changes no conclusion; B+ fruit loses equivalence
+   (+0.8 [-1.9, 3.9]), chicken keeps it.
+5. **NV few-shot (96 runs):** share of gap recovered by A at 10% / 25% of Half 1: pork 62/75%,
+   sushi 68/83%, bread 36/79%. B+ with rendered depth tracks A (pork 64%, sushi 81%, bread 37% at
+   10%). Fruit gap (1.2 pp) is too small to measure.
+
+All `\TODO{}` result placeholders in `paper/main.tex` are filled; figures regenerated with MLF in
+`fig_effects` and a new `fig_nv_fewshot`. Remaining for submission: author list, bib checks for
+NutritionVerse and Qwen2.5-VL, compiling the PDF.
