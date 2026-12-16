@@ -18,6 +18,10 @@ Groups (see RESEARCH_PLAN.md):
             (needs da.npy from make_da_depth.py first)
   nv        A, B, B+ on NutritionVerse-Synth x fruit/pork/sushi/bread x p0, p1 x seen/unseen
             x 3 seeds (second dataset; needs $OUT/nv_train and splits/nv from nv_build.py)
+  mlf       MLF (multi-level RGB-D fusion) x fruit/egg/chicken x p0-p3 x seen/unseen x 5 seeds
+            (stronger-fusion check; compared with the core A runs)
+  nvfew     A, B+ on NutritionVerse x 4 groups x 5/10/25/50% of Half 1 x 3 seeds
+            (needs splits/nv/<g>_p0_f<k>.json from nv_fewshot_splits.py)
 """
 from pathlib import Path
 
@@ -82,6 +86,10 @@ def build():
                     for m in ("A", "B", "Bplus"):
                         g["nv"].append(run(m, f"{grp}_{p}", st, s, "nv", splits="splits/nv",
                                            data="$OUT/nv_train"))
+    g["mlf"] = [run("MLF", f"{food}_{p}", st, s, "mlf")
+                for food in FOODS for p in ("p0", "p1", "p2", "p3") for st in SETTINGS for s in SEEDS]
+    g["nvfew"] = [run(m, f"{grp}_p0_f{f}", "seen", s, "nvfew", splits="splits/nv", data="$OUT/nv_train")
+                  for s in range(3) for grp in NV_GROUPS for f in (5, 10, 25, 50) for m in ("A", "Bplus")]
     return g
 
 

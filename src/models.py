@@ -26,6 +26,12 @@ Research additions (see RESEARCH_PLAN.md):
               (same network as Bplus; only the depth file differs)
   DinoFT      DINOv2 ViT-B/14, fine-tuned, RGB only (P1.3)
   DinoFTplus  DINOv2 ViT-B/14 on RGB + ResNet-18 on depth, late fusion, fine-tuned (P1.3)
+  MLF         multi-level RGB-D fusion in the style of published RGB-D nutrition networks
+              (multimodal fusion at every stage + multi-scale pooling): the depth feature of
+              each ResNet-18 stage is gated by channel attention and added into the matching
+              ResNet-50 stage, so later RGB stages see depth; pooled features of all four
+              fused stages go to the head. The depth projections start at zero, so training
+              starts from model A's features (stronger-fusion check, reviewer request)
 Extra scalar inputs (the volume) travel as a constant extra image channel, so every
 crop/flip/rotation leaves them unchanged; models read them from pixel (0, 0).
 """
@@ -111,6 +117,40 @@ class LateFusion(nn.Module):
         return self.head(torch.cat(feats, dim=1))
 
 
+class MultiLevelFusion(nn.Module):
+    """Model MLF: depth injected into every RGB stage, multi-scale head (see module doc)."""
+
+    def __init__(self, n_out, pretrained):
+        super().__init__()
+        r, d = _resnet50(pretrained), _resnet18(pretrained)
+        _widen_conv1(d, 1)
+        self.rgb_stem = nn.Sequential(r.conv1, r.bn1, r.relu, r.maxpool)
+        self.dep_stem = nn.Sequential(d.conv1, d.bn1, d.relu, d.maxpool)
+        self.rgb_stages = nn.ModuleList([r.layer1, r.layer2, r.layer3, r.layer4])
+        self.dep_stages = nn.ModuleList([d.layer1, d.layer2, d.layer3, d.layer4])
+        rc, dc = (256, 512, 1024, 2048), (64, 128, 256, 512)
+        self.proj = nn.ModuleList()
+        self.gate = nn.ModuleList()
+        for a, b in zip(rc, dc):
+            bn = nn.BatchNorm2d(a)
+            nn.init.zeros_(bn.weight)                    # zero output at start: begins at model A
+            self.proj.append(nn.Sequential(nn.Conv2d(b, a, 1, bias=False), bn))
+            self.gate.append(nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Conv2d(a + b, a // 8, 1),
+                                           nn.ReLU(inplace=True), nn.Conv2d(a // 8, a, 1), nn.Sigmoid()))
+        self.reduce = nn.ModuleList([nn.Linear(c, 256) for c in rc])
+        self.head = nn.Sequential(nn.Linear(4 * 256, 512), nn.ReLU(inplace=True), nn.Dropout(0.2),
+                                  nn.Linear(512, n_out))
+
+    def forward(self, x):
+        h, g = self.rgb_stem(x[:, :3]), self.dep_stem(x[:, 3:4])
+        pooled = []
+        for rs, ds, pj, gt, rd in zip(self.rgb_stages, self.dep_stages, self.proj, self.gate, self.reduce):
+            h, g = rs(h), ds(g)
+            h = h + gt(torch.cat([h, g], 1)) * pj(g)
+            pooled.append(torch.relu(rd(h.mean((2, 3)))))
+        return self.head(torch.cat(pooled, 1))
+
+
 class _Dino(nn.Module):
     """DINOv2 ViT-B/14 feature extractor: [CLS token, mean patch token]."""
 
@@ -188,6 +228,7 @@ SPECS = {
     "AplusGray": ("rgb", 0), "AplusZero": ("rgb", 0),
     "BplusH": ("depth", 1), "BplusDA": ("depth", 0),
     "DinoFT": ("rgb", 0), "DinoFTplus": ("depth", 0),
+    "MLF": ("depth", 0),
 }
 
 
@@ -206,6 +247,8 @@ def build_model(name, n_out=5, pretrained=True):
         return LateFusion(n_out, pretrained, second="zero")
     if name == "BplusH":
         return LateFusion(n_out, pretrained, n_scalar=1)
+    if name == "MLF":
+        return MultiLevelFusion(n_out, pretrained)
     if name == "DinoFT":
         return DinoFT(n_out, pretrained)
     if name == "DinoFTplus":

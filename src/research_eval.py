@@ -15,6 +15,12 @@ Tables (CSV in --out, summary printed):
   vlm                 open-vocabulary pipeline and direct VLM answers on each food's test set
   nv_by_partition     NutritionVerse-Synth (perfect synthetic depth): gap and depth effects per group x partition
   nv_pooled           NutritionVerse-Synth: depth effect averaged over partitions, hierarchical CI, TOST
+  robustness          per model vs A, pooled over partitions: error difference in each setting
+                      (does depth improve accuracy?) and effect on the gap; also pooled over the
+                      disjoint halves p0+p1 only, and the multi-level fusion model MLF
+  holm                Holm-adjusted p-values over the family of pooled depth-effect tests
+  nv_fewshot          NutritionVerse: calorie % on unseen group vs share of Half 1, A and B+
+  The robustness tables use their own random stream, so they leave the older tables unchanged.
 """
 import argparse
 import json
@@ -101,6 +107,94 @@ def core(root, plate_of, n_boot, rng, grp="core", foods=FOODS, parts=("p0", "p1"
     return pd.DataFrame(by_part), pd.DataFrame(pooled)
 
 
+def setting_draws(runs, models, dishes, W, rng):
+    """{(model, setting): (point error, bootstrap draws)} with seeds and plates resampled."""
+    out = {}
+    for m in models:
+        for st in ("seen", "unseen"):
+            pr = runs[(m, st)]
+            pt = metric(avg(pr, dishes))
+            dr = np.array([metric(avg(pr, dishes, rng.integers(0, len(pr), len(pr))), w) for w in W])
+            out[(m, st)] = (pt, dr)
+    return out
+
+
+def robustness(root, plate_of, n_boot):
+    """Accuracy and gap effects of each depth model vs A, pooled over partitions."""
+    rng = np.random.default_rng(1)
+    specs = [("n5k", f, ("core", "mlf"), ("p0", "p1", "p2", "p3"), plate_of, ("B", "Bplus", "MLF"))
+             for f in FOODS]
+    specs += [("n5k", g, ("groups",), ("p0",), plate_of, ("Bplus",)) for g in GROUPS]
+    specs += [("nv", g, ("nv",), ("p0", "p1"), None, ("B", "Bplus")) for g in NV_GROUPS]
+    rows = []
+    for ds, food, grps, parts, plates_map, models in specs:
+        per = {}
+        for p in parts:
+            runs = {}
+            for g in grps:
+                runs.update(load(root / g, f"{food}_{p}"))
+            have = [m for m in models if (m, "seen") in runs and (m, "unseen") in runs]
+            if ("A", "seen") not in runs or not have:
+                continue
+            dishes = common({k: v for k, v in runs.items() if k[0] in ["A"] + have})
+            pl = (plates_map.loc[dishes] if plates_map is not None
+                  else runs[("A", "seen")][0].loc[dishes, "plate_group"])
+            W = plate_weights(pl.to_numpy(), n_boot, rng)
+            d = setting_draws(runs, ["A"] + have, dishes, W, rng)
+            for m in have:
+                per.setdefault(m, []).append((p, d))
+        for m, lst in per.items():
+            for pool, sel in (("all", lst), ("p0p1", [x for x in lst if x[0] in ("p0", "p1")])):
+                if not sel or (pool == "p0p1" and len(sel) == len(lst)):
+                    continue
+                row = dict(dataset=ds, food=food, model=m, pool=pool, n_partitions=len(sel))
+                for st in ("seen", "unseen"):
+                    row[f"A_{st}"] = np.mean([x[1][("A", st)][0] for x in sel])
+                    row[f"m_{st}"] = np.mean([x[1][(m, st)][0] for x in sel])
+                    pt = row[f"A_{st}"] - row[f"m_{st}"]
+                    dr = np.mean([x[1][("A", st)][1] - x[1][(m, st)][1] for x in sel], axis=0)
+                    row.update(summarise(f"better_{st}", pt, dr))      # > 0: model beats A
+                g = lambda x, t: x[1][(t, "unseen")][1] - x[1][(t, "seen")][1]
+                gp = lambda x, t: x[1][(t, "unseen")][0] - x[1][(t, "seen")][0]
+                row.update(summarise("effect", np.mean([gp(x, "A") - gp(x, m) for x in sel]),
+                                     np.mean([g(x, "A") - g(x, m) for x in sel], axis=0)))
+                rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def holm(rob):
+    """Holm step-down over the pooled gap-effect tests (one per dataset x food x model)."""
+    f = rob[rob["pool"] == "all"][["dataset", "food", "model", "effect", "effect_p"]].copy()
+    f = f.sort_values("effect_p").reset_index(drop=True)
+    n = len(f)
+    adj = np.minimum(1, np.maximum.accumulate([(n - i) * p for i, p in enumerate(f.effect_p)]))
+    f["p_holm"] = adj
+    f["significant_holm"] = f.p_holm < 0.05
+    return f
+
+
+def nv_fewshot(root):
+    rows = []
+    for g in NV_GROUPS:
+        base = load(root / "nv", f"{g}_p0")
+        if ("A", "unseen") not in base:
+            continue
+        dishes = common({k: v for k, v in base.items() if k[0] in ("A", "Bplus")})
+        for m in ("A", "Bplus"):
+            rows.append(dict(group=g, model=m, share=0, cal_pct=cal_pct(avg(base[(m, "unseen")], dishes)),
+                             mass_pct=metric(avg(base[(m, "unseen")], dishes), kind="mass_pct")))
+            rows.append(dict(group=g, model=m, share=100, cal_pct=cal_pct(avg(base[(m, "seen")], dishes)),
+                             mass_pct=metric(avg(base[(m, "seen")], dishes), kind="mass_pct")))
+        for f in (5, 10, 25, 50):
+            fs = load(root / "nvfew", f"{g}_p0_f{f}")
+            for m in ("A", "Bplus"):
+                if (m, "seen") in fs:
+                    d = avg(fs[(m, "seen")], dishes)
+                    rows.append(dict(group=g, model=m, share=f, cal_pct=cal_pct(d), mass_pct=metric(d, kind="mass_pct")))
+    df = pd.DataFrame(rows)
+    return df.sort_values(["group", "model", "share"]) if len(df) else df
+
+
 def ablation(root, plate_of, n_boot, rng):
     rows = []
     for food in FOODS:
@@ -128,7 +222,7 @@ def ablation(root, plate_of, n_boot, rng):
 
 def depth_probe(root):
     rows = []
-    for grp in ("core", "ablation", "da", "nv"):
+    for grp in ("core", "ablation", "da", "nv", "mlf"):
         for d in sorted((root / grp).glob("*")):
             if not (d / "pred_test_depthshuf.csv").exists():
                 continue
@@ -295,6 +389,9 @@ def main():
     tables["groups"] = groups(root, plate_of, args.n_boot, rng)
     tables["vlm"] = vlm(root)
     tables["nv_by_partition"], tables["nv_pooled"] = core(root, None, args.n_boot, rng, "nv", NV_GROUPS, ("p0", "p1"))
+    tables["robustness"] = robustness(root, plate_of, args.n_boot)
+    tables["holm"] = holm(tables["robustness"])
+    tables["nv_fewshot"] = nv_fewshot(root)
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 40)
     for name, df in tables.items():
