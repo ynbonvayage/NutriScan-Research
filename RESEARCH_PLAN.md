@@ -119,3 +119,46 @@ the authors first), or MetaFood3D for per-item portion only.
 - Workers: `sbatch --array=0-3 slurm/worker.sh core ablation fewshot groups headonly da`;
   progress: `bash slurm/worker.sh --status core ablation fewshot groups headonly da`.
 - The Explorer account is the course account (cs7150.202710); it and `/courses` end with the course.
+
+## Results, Nutrition5k research runs (2026-12-16, `results/analysis/research/`)
+
+All 1,167 Nutrition5k runs finished (core 360, ablation 480, few-shot 120, head-only 75,
+six new groups 72, Depth Anything 60). Tables made on the HPC by `slurm/research_eval.sh`.
+VLM rows are preliminary (35-64% of test dishes answered when the table was made).
+Numbers are calorie % error; gap = unseen - seen; effect = gap(A) - gap(model), positive = smaller gap.
+
+1. **The gap is real but depends on the partition.** A's gap is above zero in all 12
+   food x partition cells (95% hierarchical CI). Fruit: 10.3, 10.5, 6.0, 5.5 on p0-p3; egg
+   11.2-14.0; chicken 4.1-8.2. A single split (the course setup) can over- or under-state it by ~2x.
+2. **Depth does not shrink the gap.** Pooled over 4 partitions, A - B+: fruit +0.3 [-1.3, 2.2],
+   egg -0.8 [-2.5, 1.0], chicken -0.2 [-1.5, 1.1]; fruit and chicken are *equivalent* within
+   +-2 points (TOST). Early fusion B is, if anything, worse (egg -1.8 [-3.5, 0.0]). Six new held-out
+   groups: no group shows a depth benefit (effects -4.6 to +1.8, all CIs cross 0).
+3. **The depth models do use depth, for both seen and unseen food.** Shuffling depth at test time
+   raises B+'s error from 18.5 to 34.7 (fruit, seen) and from 26.4 to 37.8 (unseen); mean depth is
+   worse still. Depth lowers absolute error a little in both settings, so it helps accuracy, not
+   generalisation.
+4. **Not a capacity artefact.** A+gray / A+zero (same two-branch model, no depth) and B0 (zero-init
+   depth weights) have the same gaps as A, B and B+ (all effects within about +-2).
+5. **Height above the table and Depth Anything depth change nothing.** B+H and B+DA: effects -2.4 to +1.9,
+   all CIs cross 0. Estimated depth is as good (or as useless) as sensor depth for the gap.
+6. **The gap is energy density, not portion.** With the true kcal/g, the B+ mass prediction gives
+   14.6 / 17.2 / 15.0 % on unseen fruit / egg / chicken (B+ alone: 25.7 / 25.8 / 25.7). In the
+   structured models, the true portion leaves the gap as large or larger (fruit 14.1-14.9), the true
+   kcal/g cuts it to 1.9-9.2. Egg also has a portion gap (mass % gap 12) that depth does not fix.
+7. **Better RGB features help fruit only.** DINOv2 fine-tuning halves the fruit gap (10.4 -> 4.7,
+   effect +5.7 [1.6, 10.5]) but not egg (+0.6) and makes chicken worse (-3.9 [-8.1, 0.1]).
+8. **A structured head is not a fix.** A_S / B+_S: fruit +3.1 / +2.4 (n.s.), egg -4.1 / -6.5
+   (B+_S significantly worse), chicken -3.5 / -0.9.
+9. **Data fixes it, calibration does not.** Adding 25-50% of Half 1 to training closes most of the
+   gap (fruit A 28.1 -> 20.6 / 19.4, seen 17.8). Training only the head on all of Half 1 recovers
+   less (20.6 fruit, 18.1 egg, 24.7 chicken), and a constant kcal/g shift from 10 Half-1 plates
+   barely helps (fruit 26.7, egg 25.6, chicken 26.0) and hurts with 1-2 plates.
+10. **VLM (preliminary).** Qwen2.5-VL kcal/g, combined with B+ mass, is worse than B+ alone on the same
+    dishes (fruit 30.9 vs 23.3, egg 51.4 vs 26.5), and direct VLM kcal is worse still. The oracle row
+    shows the headroom is large (about 10 points) if kcal/g were right.
+
+Paper storyline these support: *depth is used and improves accuracy, but it does not narrow the
+gap to unseen foods, because that gap is an energy-density (food identity) error, which geometry
+cannot see; only data from the new food closes it.* NutritionVerse (running) tests point 2 on a
+second dataset with perfect synthetic depth.
