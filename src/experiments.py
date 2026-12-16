@@ -16,6 +16,8 @@ Groups (see RESEARCH_PLAN.md):
   groups    A, B+ x 6 new held-out groups x seen/unseen x 3 seeds             (P1.4)
   da        B+ on Depth Anything depth x 3 foods x p0, p1 x seen/unseen x 5 seeds (P2.3)
             (needs da.npy from make_da_depth.py first)
+  nv        A, B, B+ on NutritionVerse-Synth x fruit/pork/sushi/bread x p0, p1 x seen/unseen
+            x 3 seeds (second dataset; needs $OUT/nv_train and splits/nv from nv_build.py)
 """
 from pathlib import Path
 
@@ -26,10 +28,13 @@ SETTINGS = ["unseen", "seen"]
 SPLITS = "splits/research"
 
 
-def run(model, split, setting, seed, out, tag=None, extra=""):
+NV_GROUPS = ["fruit", "pork", "sushi", "bread"]      # src/nv_build.py
+
+
+def run(model, split, setting, seed, out, tag=None, extra="", splits=SPLITS, data="$DATA"):
     t = f" --tag {tag}" if tag else ""
-    return (f"--model {model}{t} --setting {setting} --seed {seed} --split {SPLITS}/{split}.json "
-            f"--data $DATA --out $OUT/{out}{(' ' + extra) if extra else ''}")
+    return (f"--model {model}{t} --setting {setting} --seed {seed} --split {splits}/{split}.json "
+            f"--data {data} --out $OUT/{out}{(' ' + extra) if extra else ''}")
 
 
 def build():
@@ -69,6 +74,14 @@ def build():
             for s in range(3):
                 for m in ("A", "Bplus"):
                     g["groups"].append(run(m, f"{grp}_p0", st, s, "groups"))
+    g["nv"] = []                                       # second dataset: NutritionVerse-Synth
+    for s in range(3):
+        for grp in NV_GROUPS:
+            for p in ("p0", "p1"):
+                for st in SETTINGS:
+                    for m in ("A", "B", "Bplus"):
+                        g["nv"].append(run(m, f"{grp}_{p}", st, s, "nv", splits="splits/nv",
+                                           data="$OUT/nv_train"))
     return g
 
 
