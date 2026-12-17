@@ -1,6 +1,14 @@
 > **Research fork.** This repo continues the CS7150 project toward a paper. It was cloned from the
-> course repo at commit `fa091bb` and has no remote, so nothing here changes the course submission.
-> HPC runs write to `nutriscan-research/`, not `nutriscan/`. See [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
+> course repo at commit `fa091bb` into its own private repository, so nothing here changes the course
+> submission. HPC runs write to `nutriscan-research/`, not `nutriscan/`. See [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
+
+## Paper
+
+*Depth Tells How Much, Not What: RGB-D Nutrition Estimation on Unseen Foods* (draft)
+
+- Paper (LaTeX, IEEE conference format): https://github.com/ynbonvayage/NutriScan-Research/blob/main/paper/main.tex
+- Figures: https://github.com/ynbonvayage/NutriScan-Research/tree/main/paper/figs
+- Result tables: https://github.com/ynbonvayage/NutriScan-Research/tree/main/results/analysis/research
 
 # NutriScan: Does Depth Help Nutrition Estimation Generalize to Unseen Foods?
 
