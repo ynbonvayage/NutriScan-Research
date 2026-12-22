@@ -1,21 +1,69 @@
-## Current plan (updated 2026-12-22)
+## Current progress (updated 2026-12-22)
 
-Goal: submit the paper (target venues with deadlines in early January, to be decided with Prof. Ilmi Yoon).
-The draft is in [`paper/main.tex`](paper/main.tex). The work below follows her review of the term project (2026-12-20).
+Goal: submit the paper (venue with an early-January deadline, to be decided with Prof. Ilmi Yoon).
+The draft is in [`paper/main.tex`](paper/main.tex).
 
-| Reviewer suggestion | What we do | Status |
+Status: ✅ done · 🔄 running on Explorer · ⏳ code ready, queued · ✍️ to write in the paper
+
+### 1. Reviewer suggestions (Prof. Yoon, 2026-12-20) and what we did
+
+Her wording: *"investigate parameter-matched baselines, additional food categories, multiple independent
+data splits, and explicit food recognition experiments. These would help establish the underlying reasons
+for the observed limitations of depth-based generalization. Please also strengthen the related work in
+out-of-distribution generalization and multimodal learning, and include ethical considerations concerning
+the potential consequences of inaccurate nutrition estimates."*
+
+| # | Suggestion | What we did | Status |
+|---|---|---|---|
+| 1 | Parameter-matched baselines | A+gray / A+zero: the B+ architecture with the depth branch fed grayscale or zeros | ✅ (before the review) |
+| | | MLFgray / MLFzero: the same controls for the multi-level fusion model (120 runs) | 🔄 |
+| | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | ⏳ |
+| | | Parameter-count table in the paper (counts below) | ✍️ |
+| 2 | Additional food categories | 6 more held-out groups on Nutrition5k (potato, crucifer, pizza, meat, greens, grains) and 4 on NutritionVerse-Synth (fruit, pork, sushi, bread): 13 groups in total | ✅ (before the review) |
+| 3 | Multiple independent data splits | 4 partitions (p0–p3) × 5 seeds per food | ✅ (before the review) |
+| | | 4-fold plate-level cross-validation: every plate is tested exactly once (225 runs) | 🔄 |
+| 4 | Explicit food recognition experiments | Linear probes on saved features of A and B+ (RGB and depth parts of B+ separately): is the held-out food detectable (AUC), and are its kcal/g and mass readable? (`src/recognition_probe.py`, 72 runs) | ✅ runs done; probe runs with the final evaluation |
+| 5 | Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, WILDS, multimodal survey, modality imbalance, OOD detection (citations checked) | ✍️ |
+| 6 | Ethical considerations | Diet tracking and eating disorders, carbohydrate-counting errors in diabetes; unseen foods give larger, confident errors; not for medical decisions (citations checked) | ✍️ |
+
+### 2. Added on our own (not requested in the review)
+
+Most of these were done 2026-12-11 to 12-16 to meet publication standards and answer likely reviewer questions.
+
+| Addition | Question it answers | Status |
 |---|---|---|
-| Multiple independent data splits | 4 partitions x 5 seeds per food; plus 4-fold plate-level cross-validation (four disjoint test sets per food, 225 runs) | Partitions done; k-fold runs queued |
-| Parameter-matched baselines | A+gray / A+zero (B+ architecture without depth); capacity controls for the multi-level fusion model, MLFgray / MLFzero (120 runs); parameter-count table in the paper | A+ controls done; MLF controls queued |
-| Additional food categories | 9 held-out groups on Nutrition5k, 4 on NutritionVerse-Synth (noise-free depth) | Done |
-| Explicit food recognition experiments | Linear probes on saved features of A and B+ (72 runs): is the held-out food recognisable, and are its kcal/g and mass readable, from RGB vs depth features? (`src/recognition_probe.py`) | Queued |
-| Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, modality imbalance in multimodal training | Writing |
-| Ethical considerations | Consequences of inaccurate estimates (diabetes and insulin dosing, eating disorders), confident errors on unseen foods, single-cafeteria data | Writing |
+| 5 seeds + hierarchical bootstrap (seed × plate) | Do the intervals include training randomness? | ✅ |
+| Equivalence test (TOST, ±2 pp) | Can "not significant" be read as "no effect"? | ✅ |
+| Holm correction over 23 tests | False positives across many comparisons | ✅ |
+| Depth shuffled at test time | Does the model actually use depth? | ✅ |
+| B0: early fusion with zero-initialised depth filter | Is B worse only because of its initialisation? | ✅ |
+| Height map (B+H), Depth Anything depth (B+DA) | Is the depth input too weak? | ✅ |
+| MLF: multi-level gated fusion | Does a stronger CNN fusion close the gap? | ✅ |
+| Structured head (mass × kcal/g) | A clean version of the oracle test | ✅ |
+| Fine-tuned DINOv2 (DinoFT, DinoFT+) | Does a stronger backbone help? | ✅ |
+| Constant calibration, head-only fine-tuning | Is the few-shot gain only recalibration? | ✅ |
+| Dose–response (held-out mass share vs gap) | Does the gap grow with the share of unseen food? | ✅ |
+| VLM (Qwen2.5-VL) kcal/g estimates | Can a large model's recognition fix it? | ✅ |
+| Second dataset, NutritionVerse-Synth (noise-free depth) | Is the result caused by noisy sensor depth? | ✅ |
+| **DinoXA: Transformer cross-attention fusion** (DINOv2 RGB tokens attend to depth tokens; zero-initialised, so it starts exactly as DinoFT) | Does a modern attention-based fusion let depth help? | ⏳ smoke test passed, 120 runs queued |
 
-Next steps: run the 417 new training runs and the chained aggregation on Explorer
-(`slurm/research_eval_all.sh`), add the results, related work and ethics section to the paper,
-then compile in Overleaf and agree on the venue. Before the course storage is removed, request
-research HPC access (supervisor: Prof. Yoon) and move the run outputs.
+Parameter counts: A 23.5 M · B 23.5 M · B+ 36.0 M · MLF 39.2 M · DinoFT 87.4 M · DinoFT+ 98.8 M · DinoXA 113.2 M (DinoXAgray identical).
+
+### 3. Runs on Explorer (2026-12-22, 15:40)
+
+| Group | Source | Finished / total |
+|---|---|---|
+| `recog` recognition probe | Suggestion 4 | 72 / 72 |
+| `mlfctrl` MLF capacity controls | Suggestion 1 | 11 / 120 |
+| `kfold` 4-fold plate cross-validation | Suggestion 3 | 26 / 225 |
+| `xattn` Transformer fusion | Our own | 0 / 120 |
+
+When every group is finished, `slurm/research_eval_all.sh` runs the recognition probe and `research_eval.py`
+on Explorer and writes the new tables to `results/analysis/research/`. Expected: 12/23 to 12/24, depending on the GPU queue.
+
+Next steps: add the results, related work, ethics section and parameter table to the paper, compile in Overleaf,
+and agree on the venue. Before the course storage is removed, request research HPC access (supervisor: Prof. Yoon)
+and back up the run outputs.
 
 > **Research fork.** This repo continues the CS7150 project toward a paper. It was cloned from the
 > course repo at commit `fa091bb` into its own private repository, so nothing here changes the course
