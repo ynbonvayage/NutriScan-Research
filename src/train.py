@@ -50,6 +50,8 @@ def parse_args():
     ap.add_argument("--head-only", action="store_true", help="train only the final head")
     ap.add_argument("--backbone-lr-mult", type=float, default=0.1)
     ap.add_argument("--keep-ckpt", action="store_true")
+    ap.add_argument("--save-features", action="store_true",
+                    help="write features.npz: penultimate features of train/val/test/half1 (recognition probe)")
     ap.add_argument("--setting", required=True, choices=["seen", "unseen"])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--split", default="splits/fruit.json")
@@ -82,6 +84,22 @@ def predict(model, data, args, amp):
             out.append(model(x).float())
     p = torch.cat(out).cpu().numpy()
     return data.stats.unstandardise(p)                                # back to original units
+
+
+@torch.no_grad()
+def extract_features(model, data, args, amp):
+    """Penultimate features (the head's input), one row per scan, as float16 parts."""
+    from models import feature_parts
+    mod, parts = feature_parts(model)
+    got = []
+    h = mod.register_forward_hook(lambda m, inp, out: got.append(inp[0].float().cpu()))
+    model.eval()
+    for x, _, _ in data.batches(args.batch_size, train=False, crop=args.crop):
+        with torch.autocast(data.device.type, enabled=amp):
+            model(x)
+    h.remove()
+    f = torch.cat(got).numpy()
+    return {k: f[:, sl].astype(np.float16) for k, sl in parts.items()}
 
 
 def load_weights(model, state):
@@ -220,6 +238,13 @@ def main():
             test.set_depth_mode(mode, seed=args.seed)
             save_predictions(out / f"pred_test_depth{mode[:4]}.csv", predict(model, test, args, amp), test)
         test.set_depth_mode("real")
+    if args.save_features:                                            # recognition probe input
+        arrays = {}
+        for name, ds in (("train", train), ("val", val), ("test", test), ("half1", half1)):
+            arrays[f"{name}_ids"] = np.asarray(ds.dish_ids)
+            for part, f in extract_features(model, ds, args, amp).items():
+                arrays[f"{name}_{part}"] = f
+        np.savez_compressed(out / "features.npz", **arrays)
     result = {
         "run": run, "args": vars(args), "best_epoch": ck["epoch"], "best_val_loss": ck["val_loss"],
         "model": args.model, "tag": args.tag or args.model, "split": args.split, "setting": args.setting,

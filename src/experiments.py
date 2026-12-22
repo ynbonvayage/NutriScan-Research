@@ -22,6 +22,11 @@ Groups (see RESEARCH_PLAN.md):
             (stronger-fusion check; compared with the core A runs)
   nvfew     A, B+ on NutritionVerse x 4 groups x 5/10/25/50% of Half 1 x 3 seeds
             (needs splits/nv/<g>_p0_f<k>.json from nv_fewshot_splits.py)
+  recog     A, B+ x 3 foods x p0, p1 x seen/unseen x 3 seeds, saving penultimate features
+            (input of src/recognition_probe.py: is the food recognisable from RGB vs depth features?)
+  mlfctrl   MLFgray, MLFzero x 3 foods x p0, p1 x seen/unseen x 5 seeds (capacity controls for MLF)
+  kfold     A, B, B+ x 3 foods x 4-fold plate CV x 5 seeds: seen on each fold, unseen once on
+            <food>_kfall (its training set is the same for every fold), evaluated per fold
 """
 from pathlib import Path
 
@@ -90,6 +95,17 @@ def build():
                 for food in FOODS for p in ("p0", "p1", "p2", "p3") for st in SETTINGS for s in SEEDS]
     g["nvfew"] = [run(m, f"{grp}_p0_f{f}", "seen", s, "nvfew", splits="splits/nv", data="$OUT/nv_train")
                   for s in range(3) for grp in NV_GROUPS for f in (5, 10, 25, 50) for m in ("A", "Bplus")]
+    # professor's review (2026-12-20): recognition probe, MLF capacity control, independent splits
+    g["recog"] = [run(m, f"{food}_{p}", st, s, "recog", extra="--save-features")
+                  for food in FOODS for p in ("p0", "p1") for st in SETTINGS for s in range(3)
+                  for m in ("A", "Bplus")]
+    g["mlfctrl"] = [run(m, f"{food}_{p}", st, s, "mlfctrl")
+                    for food in FOODS for p in ("p0", "p1") for st in SETTINGS for s in SEEDS
+                    for m in ("MLFgray", "MLFzero")]
+    g["kfold"] = ([run(m, f"{food}_kf{k}", "seen", s, "kfold")
+                   for food in FOODS for k in range(4) for s in SEEDS for m in ("A", "B", "Bplus")] +
+                  [run(m, f"{food}_kfall", "unseen", s, "kfold")
+                   for food in FOODS for s in SEEDS for m in ("A", "B", "Bplus")])
     return g
 
 

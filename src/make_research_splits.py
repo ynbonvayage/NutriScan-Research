@@ -7,6 +7,8 @@
       for food in fruit, egg, chicken
   <group>_p0.json  leave-one-group-out for the new groups (seed 42)                (P1.4)
   <food>_p0_f<k>.json  few-shot: k% of Half 1 in seen training, same size          (P0.1 / few-shot)
+  <food>_kf<k>.json    4-fold plate cross-validation (seed 7): fold k is the test set, the
+                       other three folds join seen training; four disjoint test sets per food
 
     python src/make_research_splits.py
 """
@@ -24,6 +26,7 @@ FOODS = ["fruit", "egg", "chicken"]
 GROUPS = ["potato", "crucifer", "pizza", "meat", "greens", "grains"]
 PARTITIONS = {"p0": (42, False), "p1": (42, True), "p2": (1, False), "p3": (2, False)}
 FRACTIONS = [0.05, 0.1, 0.25, 0.5]
+KFOLD_SEED = 7
 
 
 def load_manifest():
@@ -33,10 +36,10 @@ def load_manifest():
     return df
 
 
-def make(df, cat, seed, swap, bad):
+def make(df, cat, seed, swap, bad, fold=None):
     for attempt in range(20):                     # an exact scan-count match can fail for one seed
         try:
-            split = build_split(df, cat, 0.3, 0.2, seed + 1000 * attempt, bad, swap=swap)
+            split = build_split(df, cat, 0.3, 0.2, seed + 1000 * attempt, bad, swap=swap, fold=fold)
             break
         except RuntimeError:
             continue
@@ -95,6 +98,27 @@ def main():
                     save(fs, f"{food}_p0_f{round(100 * f)}")
     for g in GROUPS:
         save(make(df, g, 42, False, bad), f"{g}_p0")
+    for food in FOODS:                              # independent test sets: 4-fold plate CV
+        folds = [make(df, food, KFOLD_SEED, False, bad, fold=(k, 4, KFOLD_SEED)) for k in range(4)]
+        tests = [set(f["sets"]["test"]) for f in folds]
+        plate = df.plate_group
+        for i in range(4):
+            for j in range(i + 1, 4):
+                assert not tests[i] & tests[j]
+                assert not set(plate.loc[sorted(tests[i])]) & set(plate.loc[sorted(tests[j])])
+        for k, f in enumerate(folds):
+            save(f, f"{food}_kf{k}")
+        # The unseen training set is the same for every fold (no held-out plate is in it), so the
+        # unseen model is trained once and tested on all held-out scans; eval splits by fold.
+        assert all(f["sets"]["train_unseen"] == folds[0]["sets"]["train_unseen"] and
+                   f["sets"]["val"] == folds[0]["sets"]["val"] for f in folds)
+        allf = json.loads(json.dumps(folds[0]))
+        allf["sets"]["test"] = sorted(set().union(*tests))
+        allf["meta"]["fold"] = "all (unseen runs only)"
+        allf["meta"]["fold_tests"] = [sorted(t) for t in tests]
+        allf["meta"]["counts"]["test"] = {"scans": len(allf["sets"]["test"]),
+                                          "plates": int(plate.loc[allf["sets"]["test"]].nunique())}
+        save(allf, f"{food}_kfall")
 
 
 if __name__ == "__main__":

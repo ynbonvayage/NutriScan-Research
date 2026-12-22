@@ -20,7 +20,12 @@ Tables (CSV in --out, summary printed):
                       disjoint halves p0+p1 only, and the multi-level fusion model MLF
   holm                Holm-adjusted p-values over the family of pooled depth-effect tests
   nv_fewshot          NutritionVerse: calorie % on unseen group vs share of Half 1, A and B+
-  The robustness tables use their own random stream, so they leave the older tables unchanged.
+  mlf_control         MLF vs A and vs its capacity controls MLFgray / MLFzero (p0+p1): gaps and
+                      effects gap(control) - gap(MLF), i.e. what depth adds beyond capacity
+  kfold_by_fold       4-fold plate cross-validation (four disjoint test sets): errors and gaps per fold
+  kfold_pooled        depth effects A-B, A-B+ averaged over the four folds
+  The robustness, mlf_control and kfold tables use their own random streams, so they leave the
+  older tables unchanged.
 """
 import argparse
 import json
@@ -369,6 +374,90 @@ def vlm(root):
     return pd.DataFrame(rows)
 
 
+def pooled_gaps(parts, models, n_boot, rng):
+    """parts: list of (name, runs, dishes, plates). Per part and pooled (mean of parts):
+    seen/unseen error, gap per model, and effects gap(A) - gap(m) and gap(ref) - gap(m)."""
+    by, keep = [], {}
+    for name, runs, dishes, plates in parts:
+        W = plate_weights(plates.to_numpy(), n_boot, rng)
+        d = setting_draws(runs, models, dishes, W, rng)
+        keep[name] = d
+        for m in models:
+            gp = d[(m, "unseen")][0] - d[(m, "seen")][0]
+            gd = d[(m, "unseen")][1] - d[(m, "seen")][1]
+            row = dict(part=name, model=m, n_test=len(dishes), n_seeds=len(runs[(m, "seen")]),
+                       seen=d[(m, "seen")][0], unseen=d[(m, "unseen")][0])
+            row.update(summarise("gap", gp, gd))
+            by.append(row)
+    return pd.DataFrame(by), keep
+
+
+def effect_rows(keep, models, ref, label):
+    """Pooled (mean over parts) effect gap(ref) - gap(m) for every m != ref."""
+    rows = []
+    g = lambda d, t: (d[(t, "unseen")][0] - d[(t, "seen")][0], d[(t, "unseen")][1] - d[(t, "seen")][1])
+    for m in models:
+        if m == ref:
+            continue
+        pts = [g(d, ref)[0] - g(d, m)[0] for d in keep.values()]
+        drs = [g(d, ref)[1] - g(d, m)[1] for d in keep.values()]
+        rows.append(dict(compare=f"{ref}-{m}", n_parts=len(pts), **label,
+                         **summarise("effect", np.mean(pts), np.mean(drs, axis=0))))
+    return rows
+
+
+def mlf_control(root, plate_of, n_boot):
+    """MLF against its capacity controls (same network, second branch fed gray or zeros), p0+p1."""
+    rng = np.random.default_rng(2)
+    models = ["A", "MLF", "MLFgray", "MLFzero"]
+    by, pooled = [], []
+    for food in FOODS:
+        parts = []
+        for p in ("p0", "p1"):
+            runs = {}
+            for g in ("core", "mlf", "mlfctrl"):
+                runs.update(load(root / g, f"{food}_{p}"))
+            if not all((m, s) in runs for m in models for s in ("seen", "unseen")):
+                continue
+            dishes = common({k: v for k, v in runs.items() if k[0] in models})
+            parts.append((p, runs, dishes, plate_of.loc[dishes]))
+        if not parts:
+            continue
+        df, keep = pooled_gaps(parts, models, n_boot, rng)
+        df.insert(0, "food", food)
+        by.append(df)
+        for ref in ("A", "MLFgray", "MLFzero"):
+            pooled += [r for r in effect_rows(keep, models, ref, {"food": food})
+                       if ref == "A" or r["compare"].endswith("-MLF")]
+    return (pd.concat(by, ignore_index=True) if by else pd.DataFrame()), pd.DataFrame(pooled)
+
+
+def kfold(root, plate_of, n_boot):
+    """4-fold plate cross-validation: four disjoint test sets per food. Seen models are trained per
+    fold; the unseen model (same training set for every fold) is trained once and scored per fold."""
+    rng = np.random.default_rng(3)
+    models = ["A", "B", "Bplus"]
+    by, pooled = [], []
+    for food in FOODS:
+        unseen = load(root / "kfold", f"{food}_kfall")
+        parts = []
+        for k in range(4):
+            runs = {key: v for key, v in load(root / "kfold", f"{food}_kf{k}").items() if key[1] == "seen"}
+            runs.update({key: v for key, v in unseen.items() if key[1] == "unseen"})
+            if not all((m, s) in runs for m in models for s in ("seen", "unseen")):
+                continue
+            seen_ids = set.intersection(*(set(df.index) for m in models for df in runs[(m, "seen")]))
+            dishes = sorted(set(common(runs)) & seen_ids)
+            parts.append((f"kf{k}", runs, dishes, plate_of.loc[dishes]))
+        if not parts:
+            continue
+        df, keep = pooled_gaps(parts, models, n_boot, rng)
+        df.insert(0, "food", food)
+        by.append(df)
+        pooled += effect_rows(keep, models, "A", {"food": food})
+    return (pd.concat(by, ignore_index=True) if by else pd.DataFrame()), pd.DataFrame(pooled)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="results/research")
@@ -392,6 +481,8 @@ def main():
     tables["robustness"] = robustness(root, plate_of, args.n_boot)
     tables["holm"] = holm(tables["robustness"])
     tables["nv_fewshot"] = nv_fewshot(root)
+    tables["mlf_control_by_partition"], tables["mlf_control"] = mlf_control(root, plate_of, args.n_boot)
+    tables["kfold_by_fold"], tables["kfold_pooled"] = kfold(root, plate_of, args.n_boot)
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 40)
     for name, df in tables.items():

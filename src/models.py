@@ -32,6 +32,8 @@ Research additions (see RESEARCH_PLAN.md):
               ResNet-50 stage, so later RGB stages see depth; pooled features of all four
               fused stages go to the head. The depth projections start at zero, so training
               starts from model A's features (stronger-fusion check, reviewer request)
+  MLFgray     MLF architecture, the second branch sees the grayscale photo instead of depth
+  MLFzero     MLF architecture, the second branch sees zeros (capacity controls for MLF)
 Extra scalar inputs (the volume) travel as a constant extra image channel, so every
 crop/flip/rotation leaves them unchanged; models read them from pixel (0, 0).
 """
@@ -120,8 +122,9 @@ class LateFusion(nn.Module):
 class MultiLevelFusion(nn.Module):
     """Model MLF: depth injected into every RGB stage, multi-scale head (see module doc)."""
 
-    def __init__(self, n_out, pretrained):
+    def __init__(self, n_out, pretrained, second="depth"):
         super().__init__()
+        self.second = second                             # "depth", or "gray"/"zero" (capacity controls)
         r, d = _resnet50(pretrained), _resnet18(pretrained)
         _widen_conv1(d, 1)
         self.rgb_stem = nn.Sequential(r.conv1, r.bn1, r.relu, r.maxpool)
@@ -142,7 +145,14 @@ class MultiLevelFusion(nn.Module):
                                   nn.Linear(512, n_out))
 
     def forward(self, x):
-        h, g = self.rgb_stem(x[:, :3]), self.dep_stem(x[:, 3:4])
+        rgb = x[:, :3]
+        if self.second == "depth":
+            d = x[:, 3:4]
+        elif self.second == "gray":
+            d = rgb.mean(1, keepdim=True)
+        else:
+            d = torch.zeros_like(rgb[:, :1])
+        h, g = self.rgb_stem(rgb), self.dep_stem(d)
         pooled = []
         for rs, ds, pj, gt, rd in zip(self.rgb_stages, self.dep_stages, self.proj, self.gate, self.reduce):
             h, g = rs(h), ds(g)
@@ -228,7 +238,7 @@ SPECS = {
     "AplusGray": ("rgb", 0), "AplusZero": ("rgb", 0),
     "BplusH": ("depth", 1), "BplusDA": ("depth", 0),
     "DinoFT": ("rgb", 0), "DinoFTplus": ("depth", 0),
-    "MLF": ("depth", 0),
+    "MLF": ("depth", 0), "MLFgray": ("rgb", 0), "MLFzero": ("rgb", 0),
 }
 
 
@@ -249,6 +259,10 @@ def build_model(name, n_out=5, pretrained=True):
         return LateFusion(n_out, pretrained, n_scalar=1)
     if name == "MLF":
         return MultiLevelFusion(n_out, pretrained)
+    if name == "MLFgray":
+        return MultiLevelFusion(n_out, pretrained, second="gray")
+    if name == "MLFzero":
+        return MultiLevelFusion(n_out, pretrained, second="zero")
     if name == "DinoFT":
         return DinoFT(n_out, pretrained)
     if name == "DinoFTplus":
@@ -273,6 +287,19 @@ def head_module(model):
     if isinstance(model, EarlyFusion):
         return model.net.fc
     return model.head
+
+
+def feature_parts(model):
+    """(module whose INPUT is the penultimate feature, {name: column slice}) for --save-features.
+    Late fusion splits the feature into its RGB and second-branch parts."""
+    if isinstance(model, EarlyFusion):
+        return model.net.fc, {"all": slice(None)}
+    if isinstance(model, LateFusion):
+        d = model.head[0].in_features - 512 - model.n_scalar
+        return model.head[0], {"all": slice(None), "rgb": slice(0, d), "depth": slice(d, d + 512)}
+    if isinstance(model, MultiLevelFusion):
+        return model.head[0], {"all": slice(None)}
+    return model.head[0], {"all": slice(None)}
 
 
 def backbone_params(model):
