@@ -1,3 +1,22 @@
+## Current plan (updated 2026-12-22)
+
+Goal: submit the paper (target venues with deadlines in early January, to be decided with Prof. Ilmi Yoon).
+The draft is in [`paper/main.tex`](paper/main.tex). The work below follows her review of the term project (2026-12-20).
+
+| Reviewer suggestion | What we do | Status |
+|---|---|---|
+| Multiple independent data splits | 4 partitions x 5 seeds per food; plus 4-fold plate-level cross-validation (four disjoint test sets per food, 225 runs) | Partitions done; k-fold runs queued |
+| Parameter-matched baselines | A+gray / A+zero (B+ architecture without depth); capacity controls for the multi-level fusion model, MLFgray / MLFzero (120 runs); parameter-count table in the paper | A+ controls done; MLF controls queued |
+| Additional food categories | 9 held-out groups on Nutrition5k, 4 on NutritionVerse-Synth (noise-free depth) | Done |
+| Explicit food recognition experiments | Linear probes on saved features of A and B+ (72 runs): is the held-out food recognisable, and are its kcal/g and mass readable, from RGB vs depth features? (`src/recognition_probe.py`) | Queued |
+| Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, modality imbalance in multimodal training | Writing |
+| Ethical considerations | Consequences of inaccurate estimates (diabetes and insulin dosing, eating disorders), confident errors on unseen foods, single-cafeteria data | Writing |
+
+Next steps: run the 417 new training runs and the chained aggregation on Explorer
+(`slurm/research_eval_all.sh`), add the results, related work and ethics section to the paper,
+then compile in Overleaf and agree on the venue. Before the course storage is removed, request
+research HPC access (supervisor: Prof. Yoon) and move the run outputs.
+
 > **Research fork.** This repo continues the CS7150 project toward a paper. It was cloned from the
 > course repo at commit `fa091bb` into its own private repository, so nothing here changes the course
 > submission. HPC runs write to `nutriscan-research/`, not `nutriscan/`. See [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
