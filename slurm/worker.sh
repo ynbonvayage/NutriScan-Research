@@ -26,8 +26,8 @@
 #SBATCH --time=08:00:00
 #SBATCH --output=logs/%x_%A_%a.out
 
-BASE=/courses/CS7150.202710/students/yin.na1
-ENV=$BASE/envs/nutri
+BASE=${BASE:-/courses/CS7150.202710/students/yin.na1}   # override for a research allocation
+ENV=${ENV:-$BASE/envs/nutri}
 DATA=${DATA:-$BASE/nutriscan-research/processed}   # links to nutriscan/processed + height/da files
 OUT=${OUT:-$BASE/nutriscan-research}
 STOP_MIN=${STOP_MIN:-25}

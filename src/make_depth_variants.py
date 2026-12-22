@@ -18,6 +18,13 @@ Writes <data>/height.npy (uint16, 0.1 mm) and <data>/volume.csv (dish_id, volume
 plane_inlier_frac).
 
     python src/make_depth_variants.py --data <.../processed>
+
+Other datasets (NutritionVerse-Synth, branch nv-replication): the defaults are for the
+Nutrition5k rig. --min-depth/--max-depth set the depth range (metres) searched for the
+table, --max-height the clip, and --focal-px the focal length at 256x256. --auto-range
+uses every finite, positive depth for the table fit instead of a fixed range.
+
+    python src/make_depth_variants.py --data $OUT/nv_train --auto-range --max-height 0.5
 """
 import argparse
 from multiprocessing import Pool
@@ -31,11 +38,14 @@ MIN_H = 0.005                     # 5 mm: above this a pixel counts as food/plat
 MAX_H = 0.25
 
 
+RANGE = (0.1, 0.5)                # depth range (m) searched for the table; --min/--max-depth
+
+
 def table_plane(d, rng, iters=200, tol=0.004, n=4000):
     """RANSAC plane z = a*u + b*v + c on (u, v, depth in metres)."""
     h, w = d.shape
     v, u = np.mgrid[0:h, 0:w]
-    ok = (d > 0.1) & (d < 0.5)
+    ok = (d > RANGE[0]) & (d < RANGE[1]) & np.isfinite(d)
     ok &= d >= np.percentile(d[ok], 60) if ok.sum() > 100 else ok
     pts = np.stack([u[ok], v[ok], d[ok]], 1).astype(np.float64)
     if len(pts) < 100:
@@ -70,7 +80,15 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--min-depth", type=float, default=0.1)
+    ap.add_argument("--max-depth", type=float, default=0.5)
+    ap.add_argument("--max-height", type=float, default=0.25)
+    ap.add_argument("--focal-px", type=float, default=615.0 * 256 / 480)
+    ap.add_argument("--auto-range", action="store_true", help="table fit on every positive depth")
     args = ap.parse_args()
+    global RANGE, MAX_H, F_PX                   # module constants; Pool workers inherit them on fork
+    RANGE = (1e-6, np.inf) if args.auto_range else (args.min_depth, args.max_depth)
+    MAX_H, F_PX = args.max_height, args.focal_px
     d = Path(args.data)
     index = pd.read_csv(d / "index.csv")
     depth = np.load(d / "depth.npy", mmap_mode="r")
