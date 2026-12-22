@@ -7,8 +7,8 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/%x_%j.out
 set -euo pipefail
-BASE=/courses/CS7150.202710/students/yin.na1
+BASE=${BASE:-/courses/CS7150.202710/students/yin.na1}   # override for another account
 module load anaconda3/2024.06
-source activate "$BASE/envs/nutri"
+source activate "${ENV:-$BASE/envs/nutri}"
 python src/nv_build.py --proc "$BASE/nutriscan-research/nv_proc" \
     --out "$BASE/nutriscan-research/nv_train" --splits splits/nv

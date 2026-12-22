@@ -58,6 +58,32 @@ training views; check the first finished runs' `history.csv` (`sec` column) and 
 
 Tier 1 alone already answers claims 1, 2, 4, 5 and 6 below; tiers 2 and 3 add the controls.
 
+## Starting from scratch (another account, no access to the existing nv_train)
+
+NutritionVerse is public on Kaggle, so the data can be rebuilt from nothing with the same code.
+The existing NV runs live in the first account's folder, so in a new account `nvcore` and `nvfew5`
+retrain them too (240 more runs). `nv_research_splits.py` compares the rebuilt p0/p1 with the split
+files in the repo and stops if they differ, which checks that the rebuilt data is identical.
+
+```bash
+export BASE=/courses/CS7150.202710/students/<username>
+export ENV=/courses/CS7150.202710/shared/env/cs7150       # course env: torch, pandas, pillow
+export KAGGLE_ENV=$BASE/envs/kaggle
+# once, on a compute node: Kaggle CLI and token (Kaggle > Settings > API > Create New Token)
+module load anaconda3/2024.06 && python -m venv $KAGGLE_ENV && $KAGGLE_ENV/bin/pip install kaggle
+mkdir -p ~/.kaggle && mv ~/kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json
+mkdir -p logs
+# labels and 3D-model metadata, then depth + RGB packs one at a time (about a day, peak ~56 GB)
+sbatch --export=ALL slurm/nv_download.sh nutritionverse-synth-masks-and-metadata nv3d-metadata
+sbatch --export=ALL slurm/nv_pipeline.sh            # after the download job finished
+sbatch --export=ALL slurm/nv_build.sh               # -> $BASE/nutriscan-research/nv_train
+git status --short splits/nv                        # nv_build.sh rewrote p0/p1: must print nothing
+python src/nv_fewshot_splits.py --index $BASE/nutriscan-research/nv_train/index.csv   # compute node
+git status --short splits/nv                        # again nothing: same data, same splits
+```
+
+Then continue below with step 1. Delete `$BASE/nutriscan-research/nv_raw` when the build is done.
+
 ## Steps on the HPC
 
 Paths: the scripts default to the course folders (`BASE=/courses/CS7150.202710/students/yin.na1`).

@@ -11,7 +11,7 @@
 #SBATCH --time=24:00:00
 #SBATCH --output=logs/%x_%j.out
 set -euo pipefail
-BASE=/courses/CS7150.202710/students/yin.na1
+BASE=${BASE:-/courses/CS7150.202710/students/yin.na1}   # override for another account
 RAW=$BASE/nutriscan-research/nv_raw
 OUT=$BASE/nutriscan-research/nv_proc
 PACKS=("$@")
@@ -22,7 +22,7 @@ module load explorer >/dev/null 2>&1 || true
 module load anaconda3/2024.06
 mkdir -p "$RAW" "$OUT"
 
-source activate "$BASE/envs/nutri"
+source activate "${ENV:-$BASE/envs/nutri}"
 if [ ! -f "$OUT/labels.csv" ]; then
     python src/nv_prep.py labels --out "$OUT" \
         --meta "$RAW/nutritionverse-synth-masks-and-metadata/metadata/metadata" \
@@ -34,13 +34,13 @@ for ds in "${PACKS[@]}"; do
     case "$ds" in *depth*) kind=depth ;; *) kind=rgb ;; esac
     if grep -qs "$ds.zip" "$OUT/views.csv"; then echo "== $ds already converted"; continue; fi
     echo "== $(date +%T) download $ds"
-    source "$BASE/envs/kaggle/bin/activate"
+    source "${KAGGLE_ENV:-$BASE/envs/kaggle}/bin/activate"
     kaggle datasets download -d "nutritionverse/$ds" -p "$RAW" -q
     deactivate
     zip=$RAW/$ds.zip
     ls -la "$zip"
     echo "== $(date +%T) convert $ds ($kind)"
-    source activate "$BASE/envs/nutri"
+    source activate "${ENV:-$BASE/envs/nutri}"
     python src/nv_prep.py "$kind" --zip "$zip" --out "$OUT" --workers "${SLURM_CPUS_PER_TASK:-8}"
     conda deactivate || true
     rm -f "$zip"
