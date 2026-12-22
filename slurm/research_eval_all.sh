@@ -13,7 +13,7 @@ BASE=/courses/CS7150.202710/students/yin.na1
 module load anaconda3/2024.06
 source activate "$BASE/envs/nutri"
 # Not finished yet (workers resubmit themselves, so a job dependency cannot tell): check again in an hour.
-status=$(bash slurm/worker.sh --status recog mlfctrl kfold)
+status=$(bash slurm/worker.sh --status recog mlfctrl kfold xattn)
 echo "$status"
 if echo "$status" | awk -F'[ /]' '{ if ($2 != $3) bad=1 } END { exit !bad }'; then
     n=${EVAL_ATTEMPT:-0}

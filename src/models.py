@@ -34,6 +34,9 @@ Research additions (see RESEARCH_PLAN.md):
               starts from model A's features (stronger-fusion check, reviewer request)
   MLFgray     MLF architecture, the second branch sees the grayscale photo instead of depth
   MLFzero     MLF architecture, the second branch sees zeros (capacity controls for MLF)
+  DinoXA      transformer token-level fusion: DINOv2 ViT-B/14 RGB tokens cross-attend to depth
+              tokens from a ResNet-18 (two blocks, zero-initialised gains: starts as DinoFT)
+  DinoXAgray  DinoXA architecture, the depth branch sees the grayscale photo (capacity control)
 Extra scalar inputs (the volume) travel as a constant extra image channel, so every
 crop/flip/rotation leaves them unchanged; models read them from pixel (0, 0).
 """
@@ -187,6 +190,64 @@ class DinoFT(nn.Module):
         return self.head(self.rgb(x[:, :3]))
 
 
+class _CrossBlock(nn.Module):
+    """Pre-norm cross-attention block: RGB tokens attend to depth tokens, then an MLP.
+    Both residual branches are scaled by a per-channel gain that starts at zero (LayerScale),
+    so at initialisation the block is the identity and the model equals DinoFT."""
+
+    def __init__(self, dim, heads=8):
+        super().__init__()
+        self.nq, self.nkv, self.n2 = nn.LayerNorm(dim), nn.LayerNorm(dim), nn.LayerNorm(dim)
+        self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.mlp = nn.Sequential(nn.Linear(dim, 4 * dim), nn.GELU(), nn.Linear(4 * dim, dim))
+        self.g1 = nn.Parameter(torch.zeros(dim))
+        self.g2 = nn.Parameter(torch.zeros(dim))
+
+    def forward(self, t, d):
+        kv = self.nkv(d)
+        t = t + self.g1 * self.attn(self.nq(t), kv, kv, need_weights=False)[0]
+        return t + self.g2 * self.mlp(self.n2(t))
+
+
+class TokenFusion(nn.Module):
+    """Model DinoXA: transformer token-level RGB-D fusion. DINOv2 ViT-B/14 (fine-tuned) gives the
+    RGB tokens (CLS + 256 patches); a ResNet-18 on depth gives a 7x7 grid of depth tokens
+    (projected to 768-d, learned position embedding). Two cross-attention blocks let every RGB
+    token attend to the depth tokens; [CLS, mean patch] of the fused tokens go to the MLP head.
+    second = "gray" / "zero" feeds the depth branch the grayscale photo or zeros (capacity control)."""
+
+    def __init__(self, n_out, pretrained, second="depth", n_blocks=2):
+        super().__init__()
+        self.second = second
+        self.rgb = _Dino(pretrained)
+        dim = self.rgb.net.embed_dim
+        d = _resnet18(pretrained)
+        _widen_conv1(d, 1)
+        self.dep = nn.Sequential(d.conv1, d.bn1, d.relu, d.maxpool, d.layer1, d.layer2, d.layer3, d.layer4)
+        self.dep_proj = nn.Linear(512, dim)
+        self.dep_pos = nn.Parameter(torch.zeros(1, 49, dim))
+        nn.init.trunc_normal_(self.dep_pos, std=0.02)
+        self.blocks = nn.ModuleList([_CrossBlock(dim) for _ in range(n_blocks)])
+        self.head = nn.Sequential(nn.Linear(2 * dim, 512), nn.ReLU(inplace=True), nn.Dropout(0.2),
+                                  nn.Linear(512, n_out))
+
+    def forward(self, x):
+        rgb = x[:, :3]
+        if self.second == "depth":
+            dm = x[:, 3:4]
+        elif self.second == "gray":
+            dm = rgb.mean(1, keepdim=True)
+        else:
+            dm = torch.zeros_like(rgb[:, :1])
+        f = self.rgb.net.forward_features(rgb)
+        t = torch.cat([f["x_norm_clstoken"][:, None], f["x_norm_patchtokens"]], 1)
+        g = self.dep(dm).flatten(2).transpose(1, 2)             # (B, 49, 512) for 224 px input
+        d = self.dep_proj(g) + self.dep_pos[:, :g.shape[1]]
+        for blk in self.blocks:
+            t = blk(t, d)
+        return self.head(torch.cat([t[:, 0], t[:, 1:].mean(1)], 1))
+
+
 class FrozenBackbone(nn.Module):
     """Frozen feature extractor + trainable MLP head. The backbone stays in eval mode."""
 
@@ -239,6 +300,7 @@ SPECS = {
     "BplusH": ("depth", 1), "BplusDA": ("depth", 0),
     "DinoFT": ("rgb", 0), "DinoFTplus": ("depth", 0),
     "MLF": ("depth", 0), "MLFgray": ("rgb", 0), "MLFzero": ("rgb", 0),
+    "DinoXA": ("depth", 0), "DinoXAgray": ("rgb", 0),
 }
 
 
@@ -265,6 +327,10 @@ def build_model(name, n_out=5, pretrained=True):
         return MultiLevelFusion(n_out, pretrained, second="zero")
     if name == "DinoFT":
         return DinoFT(n_out, pretrained)
+    if name == "DinoXA":
+        return TokenFusion(n_out, pretrained)
+    if name == "DinoXAgray":
+        return TokenFusion(n_out, pretrained, second="gray")
     if name == "DinoFTplus":
         return LateFusion(n_out, pretrained, rgb="dinov2")
     if name == "Afrozen":

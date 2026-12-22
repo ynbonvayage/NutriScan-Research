@@ -24,6 +24,8 @@ Tables (CSV in --out, summary printed):
                       effects gap(control) - gap(MLF), i.e. what depth adds beyond capacity
   kfold_by_fold       4-fold plate cross-validation (four disjoint test sets): errors and gaps per fold
   kfold_pooled        depth effects A-B, A-B+ averaged over the four folds
+  xattn               transformer fusion DinoXA vs A, vs DinoFT (same backbone, RGB only) and vs its
+                      capacity control DinoXAgray (p0+p1)
   The robustness, mlf_control and kfold tables use their own random streams, so they leave the
   older tables unchanged.
 """
@@ -406,16 +408,18 @@ def effect_rows(keep, models, ref, label):
     return rows
 
 
-def mlf_control(root, plate_of, n_boot):
-    """MLF against its capacity controls (same network, second branch fed gray or zeros), p0+p1."""
-    rng = np.random.default_rng(2)
-    models = ["A", "MLF", "MLFgray", "MLFzero"]
+def mlf_control(root, plate_of, n_boot, seed=2, models=("A", "MLF", "MLFgray", "MLFzero"),
+                groups=("core", "mlf", "mlfctrl"), refs=("A", "MLFgray", "MLFzero"), target="MLF"):
+    """A fusion model against A and its capacity controls (same network, second branch fed gray or
+    zeros), p0+p1. Also used for the transformer fusion DinoXA (refs A, DinoFT, DinoXAgray)."""
+    rng = np.random.default_rng(seed)
+    models = list(models)
     by, pooled = [], []
     for food in FOODS:
         parts = []
         for p in ("p0", "p1"):
             runs = {}
-            for g in ("core", "mlf", "mlfctrl"):
+            for g in groups:
                 runs.update(load(root / g, f"{food}_{p}"))
             if not all((m, s) in runs for m in models for s in ("seen", "unseen")):
                 continue
@@ -426,9 +430,9 @@ def mlf_control(root, plate_of, n_boot):
         df, keep = pooled_gaps(parts, models, n_boot, rng)
         df.insert(0, "food", food)
         by.append(df)
-        for ref in ("A", "MLFgray", "MLFzero"):
+        for ref in refs:
             pooled += [r for r in effect_rows(keep, models, ref, {"food": food})
-                       if ref == "A" or r["compare"].endswith("-MLF")]
+                       if ref == "A" or r["compare"].endswith(f"-{target}")]
     return (pd.concat(by, ignore_index=True) if by else pd.DataFrame()), pd.DataFrame(pooled)
 
 
@@ -483,6 +487,9 @@ def main():
     tables["nv_fewshot"] = nv_fewshot(root)
     tables["mlf_control_by_partition"], tables["mlf_control"] = mlf_control(root, plate_of, args.n_boot)
     tables["kfold_by_fold"], tables["kfold_pooled"] = kfold(root, plate_of, args.n_boot)
+    tables["xattn_by_partition"], tables["xattn"] = mlf_control(
+        root, plate_of, args.n_boot, seed=4, models=("A", "DinoFT", "DinoXA", "DinoXAgray"),
+        groups=("core", "ablation", "xattn"), refs=("A", "DinoFT", "DinoXAgray"), target="DinoXA")
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 40)
     for name, df in tables.items():

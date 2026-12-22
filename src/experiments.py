@@ -25,6 +25,8 @@ Groups (see RESEARCH_PLAN.md):
   recog     A, B+ x 3 foods x p0, p1 x seen/unseen x 3 seeds, saving penultimate features
             (input of src/recognition_probe.py: is the food recognisable from RGB vs depth features?)
   mlfctrl   MLFgray, MLFzero x 3 foods x p0, p1 x seen/unseen x 5 seeds (capacity controls for MLF)
+  xattn     DinoXA (transformer cross-attention RGB-D fusion) and its control DinoXAgray
+            x 3 foods x p0, p1 x seen/unseen x 5 seeds; compared with DinoFT and A
   kfold     A, B, B+ x 3 foods x 4-fold plate CV x 5 seeds: seen on each fold, unseen once on
             <food>_kfall (its training set is the same for every fold), evaluated per fold
 """
@@ -106,6 +108,9 @@ def build():
                    for food in FOODS for k in range(4) for s in SEEDS for m in ("A", "B", "Bplus")] +
                   [run(m, f"{food}_kfall", "unseen", s, "kfold")
                    for food in FOODS for s in SEEDS for m in ("A", "B", "Bplus")])
+    g["xattn"] = [run(m, f"{food}_{p}", st, s, "xattn", extra="--lr 1e-4 --backbone-lr-mult 0.1")
+                  for food in FOODS for p in ("p0", "p1") for st in SETTINGS for s in SEEDS
+                  for m in ("DinoXA", "DinoXAgray")]
     return g
 
 
