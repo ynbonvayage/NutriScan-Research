@@ -2,7 +2,7 @@
 
 The draft is in [`paper/main.tex`](paper/main.tex).
 
-### Plan (agreed with Prof. Ilmi Yoon, 2026-12-23)
+### Plan
 
 Next steps:
 
@@ -41,7 +41,7 @@ the potential consequences of inaccurate nutrition estimates."*
 
 We added these ourselves, before Prof. Yoon's email (2026-12-11 to 12-16; DinoXA on 12-22).
 Their purpose is to test, one by one, whether each conclusion of the course project holds up.
-The checks were recommended by Claude (AI assistant). The weaknesses each one targets are listed in
+The weaknesses each one targets are listed in
 [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
 
 | Addition | Question it answers | Status |
