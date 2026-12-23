@@ -28,7 +28,10 @@ the potential consequences of inaccurate nutrition estimates."*
 
 ### 2. Added on our own (not requested in the review)
 
-Most of these were done 2026-12-11 to 12-16 to meet publication standards and answer likely reviewer questions.
+We added these ourselves, before Prof. Yoon's review email (2026-12-11 to 12-16; DinoXA on 12-22).
+Their purpose is to test, one by one, whether each conclusion of the course project holds up.
+The checks were recommended by Claude (AI assistant). The weaknesses each one targets are listed in
+[`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
 
 | Addition | Question it answers | Status |
 |---|---|---|
