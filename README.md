@@ -1,6 +1,6 @@
 ## Current progress (updated 2026-12-23)
 
-The draft is in [`paper/main.tex`](paper/main.tex). **To be updated:** it was last revised on 2026-12-16, before the new runs and Prof. Yoon's revision suggestions.
+The draft is in [`paper/main.tex`](paper/main.tex) and on [Overleaf](https://www.overleaf.com/project/6b2c3f7a9e9be270535695a8). **To be updated:** it was last revised on 2026-12-16, before the new runs and Prof. Yoon's revision suggestions.
 
 All 537 new runs on Explorer finished and were evaluated on 2026-12-23.
 
@@ -129,6 +129,7 @@ Intervals are 95% hierarchical bootstrap (seed × plate, 1000 draws, so the smal
 *Depth Tells How Much, Not What: RGB-D Nutrition Estimation on Unseen Foods* (draft of 2026-12-16, **to be updated** with the new results and revisions)
 
 - Paper (LaTeX): https://github.com/ynbonvayage/NutriScan-Research/blob/main/paper/main.tex
+- Paper (Overleaf): https://www.overleaf.com/project/6b2c3f7a9e9be270535695a8
 - Figures: https://github.com/ynbonvayage/NutriScan-Research/tree/main/paper/figs
 - Result tables: https://github.com/ynbonvayage/NutriScan-Research/tree/main/results/analysis/research
 
