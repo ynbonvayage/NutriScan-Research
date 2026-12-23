@@ -2,17 +2,13 @@
 
 The draft is in [`paper/main.tex`](paper/main.tex). **To be updated:** it was last revised on 2026-12-16, before the new runs and Prof. Yoon's revision suggestions.
 
+All 537 new runs on Explorer finished and were evaluated on 2026-12-23.
+
 ### Plan
 
-Next steps:
-
-1. ✅ Finish the remaining runs on Explorer and collect the results (all 537 runs finished and evaluated on 2026-12-23).
-2. Send a results summary to Prof. Yoon. She will review it and decide which results go into the paper.
-3. In parallel, revise the paper following her suggestions: assistive-technology and health framing in the introduction;
-   emphasis on the plate-level protocol, negative results, oracle and few-shot findings; related work on
-   unseen-food recognition and multimodal generalization; health consequences of inaccurate calorie estimates
-   and the single-dataset limitation; user-assisted estimation as future work only; no course material.
-4. Add the selected results, compile, and discuss the full draft with Prof. Yoon around December 30.
+1. Prof. Yoon will review the new results in this repo and decide which results go into this paper and which go into the next one (or all into the next one).
+2. In parallel, revise the class project paper based on our meeting with Prof. Yoon on 2026-12-23.
+3. Discuss the full draft with Prof. Yoon around December 30.
 
 Status: ✅ done · 🔄 running on Explorer · ⏳ code ready, queued · ✍️ to write in the paper
 
