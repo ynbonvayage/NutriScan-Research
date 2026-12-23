@@ -174,8 +174,14 @@ def main():
     gen = torch.Generator().manual_seed(args.seed)
 
     start, best = 0, float("inf")
+    ck = None
     if (out / "last.pt").exists():                                   # resume after a cut-off job
-        ck = torch.load(out / "last.pt", map_location="cpu", weights_only=False)  # RNG states must stay on CPU
+        try:
+            ck = torch.load(out / "last.pt", map_location="cpu", weights_only=False)  # RNG states must stay on CPU
+        except Exception as e:                                       # truncated by a node failure
+            print(f"unreadable last.pt ({type(e).__name__}); starting from scratch")
+            (out / "last.pt").unlink()
+    if ck is not None:
         load_weights(model, ck["model"]); opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"]); scaler.load_state_dict(ck["scaler"])
         gen.set_state(ck["gen"]); torch.set_rng_state(ck["torch_rng"])
