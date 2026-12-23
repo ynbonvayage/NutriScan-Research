@@ -6,7 +6,7 @@ The draft is in [`paper/main.tex`](paper/main.tex). **To be updated:** it was la
 
 Next steps:
 
-1. Finish the remaining runs on Explorer and collect the results.
+1. ✅ Finish the remaining runs on Explorer and collect the results (all 537 runs finished and evaluated on 2026-12-23).
 2. Send a results summary to Prof. Yoon. She will review it and decide which results go into the paper.
 3. In parallel, revise the paper following her suggestions: assistive-technology and health framing in the introduction;
    emphasis on the plate-level protocol, negative results, oracle and few-shot findings; related work on
@@ -28,12 +28,12 @@ the potential consequences of inaccurate nutrition estimates."*
 |---|---|---|---|---|
 | 1 | Parameter-matched baselines | A+gray / A+zero: the B+ architecture with the depth branch fed grayscale or zeros | Same architecture and parameter count as B+, but no depth information. If B+ beats them, the gain comes from depth, not from extra parameters. | ✅ (before her email) |
 | | | MLFgray / MLFzero: the same controls for the multi-level fusion model (120 runs) | MLF's larger egg gap is our only significant effect; this tells whether depth or extra capacity causes it. | ✅ runs done |
-| | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | The same check for the attention-based fusion model. | 🔄 |
+| | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | The same check for the attention-based fusion model. | ✅ runs done |
 | | | Parameter-count table in the paper (counts below) | Lets readers verify that the compared models are of similar size. | ✍️ |
 | 2 | Additional food categories | 6 more held-out groups on Nutrition5k (potato, crucifer, pizza, meat, greens, grains) and 4 on NutritionVerse-Synth (fruit, pork, sushi, bread): 13 groups in total | A result seen only on fruit, egg and chicken could be chance; 13 groups on two datasets show whether it holds in general. | ✅ (before her email) |
 | 3 | Multiple independent data splits | 4 partitions (p0–p3) × 5 seeds per food | A result that holds across 4 partitions and 5 training seeds does not depend on one lucky split. | ✅ (before her email) |
 | | | 4-fold plate-level cross-validation: every plate is tested exactly once (225 runs) | Every plate is in the test set once, so the result does not depend on which plates were held out. | ✅ runs done |
-| 4 | Explicit food recognition experiments | Linear probes on saved features of A and B+ (RGB and depth parts of B+ separately): is the held-out food detectable (AUC), and are its kcal/g and mass readable? (`src/recognition_probe.py`, 72 runs) | We had inferred "the model cannot recognise the unseen food" from its errors; the probes measure it directly. If the title is right, the RGB part recognises the food and reads kcal/g, while the depth part reads mass only. | ✅ runs done; probe runs with the final evaluation |
+| 4 | Explicit food recognition experiments | Linear probes on saved features of A and B+ (RGB and depth parts of B+ separately): is the held-out food detectable (AUC), and are its kcal/g and mass readable? (`src/recognition_probe.py`, 72 runs) | We had inferred "the model cannot recognise the unseen food" from its errors; the probes measure it directly. If the title is right, the RGB part recognises the food and reads kcal/g, while the depth part reads mass only. | ✅ runs done, probe evaluated |
 | 5 | Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, WILDS, multimodal survey, modality imbalance, OOD detection (citations checked) | Places the unseen-food gap within OOD generalization, and the weak use of depth within modality imbalance. | ✍️ |
 | 6 | Ethical considerations | Diet tracking and eating disorders, carbohydrate-counting errors in diabetes; unseen foods give larger, confident errors; not for medical decisions (citations checked) | Calorie errors on unseen foods are larger and given with confidence, which matters for insulin dosing and for users with eating disorders. | ✍️ |
 
@@ -59,21 +59,18 @@ The weaknesses each one targets are listed in
 | Dose–response (held-out mass share vs gap) | Does the gap grow with the share of unseen food? | If the gap grows with the unseen food's share of the plate, the gap is caused by that food. | ✅ |
 | VLM (Qwen2.5-VL) kcal/g estimates | Can a large model's recognition fix it? | A vision–language model names foods well; we test whether its kcal/g estimate beats the model's own. | ✅ |
 | Second dataset, NutritionVerse-Synth (noise-free depth) | Is the result caused by noisy sensor depth? | Synthetic depth has no sensor noise, so a remaining gap cannot be blamed on noise. | ✅ |
-| **DinoXA: Transformer cross-attention fusion** (DINOv2 RGB tokens attend to depth tokens; zero-initialised, so it starts exactly as DinoFT) | Does a modern attention-based fusion let depth help? | Every RGB patch can query the depth; with zero initialisation, depth is used only if it lowers the loss. | 🔄 running (64 / 120) |
+| **DinoXA: Transformer cross-attention fusion** (DINOv2 RGB tokens attend to depth tokens; zero-initialised, so it starts exactly as DinoFT) | Does a modern attention-based fusion let depth help? | Every RGB patch can query the depth; with zero initialisation, depth is used only if it lowers the loss. | ✅ runs done |
 
 Parameter counts: A 23.5 M · B 23.5 M · B+ 36.0 M · MLF 39.2 M · DinoFT 87.4 M · DinoFT+ 98.8 M · DinoXA 113.2 M (DinoXAgray identical).
 
-### 3. Runs on Explorer (2026-12-23, 06:24 EST)
+### 3. Runs on Explorer (finished 2026-12-23)
 
 | Group | Source | Finished / total |
 |---|---|---|
 | `recog` recognition probe | Suggestion 4 | ✅ 72 / 72 |
 | `mlfctrl` MLF capacity controls | Suggestion 1 | ✅ 120 / 120 |
 | `kfold` 4-fold plate cross-validation | Suggestion 3 | ✅ 225 / 225 |
-| `xattn` Transformer fusion | Our own | 🔄 64 / 120 |
-
-When every group is finished, `slurm/research_eval_all.sh` runs the recognition probe and `research_eval.py`
-on Explorer and writes the new tables to `results/analysis/research/`. Expected: the morning of 12/23.
+| `xattn` Transformer fusion | Our own | ✅ 120 / 120 |
 
 Back up the run outputs before the course storage is removed.
 
