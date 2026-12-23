@@ -99,6 +99,10 @@ sits under `/courses/CS7150.202710/students/yin.na1/`, which is deleted when the
 
 # NutriScan: Does Depth Help Nutrition Estimation Generalize to Unseen Foods?
 
+> Everything from here down is copied from the course repo (`xing-z10/NutriScan`, commit `fa091bb`).
+> The findings below are the previous findings from that repo, not the results of this research repo;
+> the new results will be added at the top once the current runs finish.
+
 CS7150 Deep Learning term project · Na Yin, Xing Zhou
 
 We predict calories, mass, fat, carbs and protein from one overhead photo of a dish, and test whether depth helps a model on foods it never saw in training (held-out foods: fruit and egg; a third, chicken, is on the `exp4-categories` branch).
@@ -106,7 +110,7 @@ We predict calories, mass, fat, carbs and protein from one overhead photo of a d
 - Proposal: [`Proposal_Depth_Unseen_Foods - Na & Xing.pdf`](Proposal_Depth_Unseen_Foods%20-%20Na%20&%20Xing.pdf)
 - Results: [`report/Results_EN.docx`](report/Results_EN.docx)
 
-## Previous findings (course project)
+## Previous findings (from the course repo)
 
 Depth helps the model estimate *how much* food is on the plate, but not *what* the food is. On unseen food the extra error comes from what it is, so depth does not close the gap. A few photos of the new food do.
 
@@ -166,7 +170,7 @@ python src/evaluate.py --runs ../nutriscan/runs
 python src/plots.py --runs ../nutriscan/runs
 ```
 
-## Current Stage
+## Course project stage (from the course repo)
 
 ### 1. How We Did It
 - **Data:** Nutrition5k, about 3,500 cafeteria dishes. Each has an overhead photo, a depth image and weighed nutrition labels. We cleaned the data first: fixed depth units, removed broken files and zero labels, and grouped repeated scans of the same plate.
@@ -178,7 +182,7 @@ python src/plots.py --runs ../nutriscan/runs
 - **Training:** 3 models × 2 settings × 3 seeds = 18 runs on the HPC, for each held-out food (fruit, then egg).
 - **Evaluation:** We measure how much worse each model gets on unseen fruit (the "gap") and whether depth makes the gap smaller. We also split the calorie error into portion (mass) and food type (calories per gram). All results have 95% confidence intervals.
 
-### 2. Previous findings (course project)
+### 2. Previous findings (from the course repo)
 **Depth helps estimate how much food there is, but not what it is, and on unseen food the problem is what it is.**
 1. **Unseen food is harder.** Without fruit in training, calorie error rises by about 9 to 11 points for every model (photo only: 18.4% → 27.4%).
 2. **Depth does not close the gap (RQ1).** Models with depth lose about the same accuracy on unseen fruit as the photo-only model.
