@@ -68,6 +68,23 @@ Next steps: add the results, related work, ethics section and parameter table to
 and agree on the venue. Before the course storage is removed, request research HPC access (supervisor: Prof. Yoon)
 and back up the run outputs.
 
+### 4. HPC access after the course (to do)
+
+Our course access ends with CS7150, and all run data (`data`, `envs`, `runs` and the NutriScan run folders)
+sits under `/courses/CS7150.202710/students/yin.na1/`, which is deleted when the course ends.
+
+- Form: [Research Computing Access Request](https://service.northeastern.edu/tech?id=sc_cat_item&sys_id=0ae24596db535fc075892f17d496199c).
+  Choose "I already have access … I need to update my sponsor information"; sponsor: Prof. Ilmi Yoon.
+- The form requires the sponsor's storage space (`/projects/<name>`).
+  **Storage space name: to be confirmed with Prof. Yoon.** If she has none, it can be requested from the link
+  in the form (free, up to 35 TB).
+- Xing submits her own request.
+- Since 2026-12-22, Explorer (login, Open OnDemand, xfer) is behind the NU VPN.
+
+![Access form: sponsor and storage space fields](docs/hpc/access-form-sponsor-storage.png)
+
+![Help text for the storage space field](docs/hpc/access-form-storage-help.png)
+
 > **Research fork.** This repo continues the CS7150 project toward a paper. It was cloned from the
 > course repo at commit `fa091bb` into its own private repository, so nothing here changes the course
 > submission. HPC runs write to `nutriscan-research/`, not `nutriscan/`. See [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
