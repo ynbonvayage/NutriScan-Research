@@ -70,6 +70,56 @@ Parameter counts: A 23.5 M · B 23.5 M · B+ 36.0 M · MLF 39.2 M · DinoFT 87.4
 
 Back up the run outputs before the course storage is removed.
 
+### 4. New results (2026-12-23)
+
+Tables are in [`results/analysis/research/`](results/analysis/research/) (`recognition*`, `mlf_control*`, `kfold*`, `xattn*`).
+Calorie error is PMAE; the **gap** is unseen − seen error in percentage points (pp); an effect `X−Y` is gap(X) − gap(Y).
+Intervals are 95% hierarchical bootstrap (seed × plate, 1000 draws, so the smallest reportable p is < 0.002).
+
+**Overall: the new runs support all five conclusions and reverse none. The earlier tables were regenerated and are identical to the 2026-12-16 versions.**
+
+**1. Recognition probe (suggestion 4): depth carries "how much", not "what".** Linear probes on the penultimate features (2 partitions × 3 seeds per cell):
+
+| | Fruit | Egg | Chicken |
+|---|---|---|---|
+| Detect the held-out food, AUC (A, trained without it) | 0.979 | 0.990 | 0.949 |
+| Same, depth part of B+ only | 0.822 | 0.857 | 0.781 |
+| kcal/g read-out error on unseen food, log (A → B+) | 0.318 → 0.323 | 0.422 → 0.461 | 0.320 → 0.339 |
+| Mass read-out error on the new food, log (A → B+) | 0.208 → 0.153 | 0.168 → 0.117 | 0.228 → 0.168 |
+
+- The RGB features recognise a food never seen in training almost perfectly; the depth part adds no identity information.
+- Adding depth does not improve the kcal/g read-out on unseen foods, but it makes mass more readable.
+- A read-out fitted on the new food's own scans recovers its kcal/g (egg: 0.175 vs. 0.407 for predicting the mean). The information is present; the read-out learned without the food does not transfer. This is consistent with the few-shot result.
+
+**2. Parameter-matched controls for MLF (suggestion 1): the larger egg gap is caused by depth, not capacity.**
+
+| Egg | Seen | Unseen | Gap |
+|---|---|---|---|
+| A (RGB) | 14.3 | 27.7 | 13.4 |
+| MLF (real depth) | 12.4 | 30.3 | 17.9 |
+| MLFgray (same model, constant depth) | 14.3 | 26.8 | 12.4 |
+| MLFzero (same model, zero depth) | 14.5 | 28.6 | 14.1 |
+
+- MLFgray − MLF = −5.5 pp [−7.5, −3.5], p < 0.002; MLFzero − MLF = −3.8 pp [−5.9, −1.5], p < 0.002.
+- The controls have the same parameters and do not widen the gap. With real depth, MLF is more accurate on seen egg but less accurate on unseen egg.
+- Fruit and chicken: no significant difference from A.
+- Context: most egg dishes are breakfast plates, so holding out egg also removes bacon, sausage and similar foods from training (see Previous findings). The egg result is therefore about unseen breakfast plates rather than egg alone. The course paper already found that on egg, B+ widens the kcal/g gap; the MLF and DinoXA controls now show that it is depth, not extra parameters, that widens the egg gap.
+
+**3. 4-fold plate-level cross-validation (suggestion 3): the main results replicate on independent splits.**
+- The gap of A is significant in 4/4 folds for fruit (mean 7.7 pp) and egg (12.1 pp), and in 2/4 folds for chicken (mean 7.6 pp).
+- Depth does not narrow the gap: A−B+ is +1.3 pp (fruit, n.s.), −1.5 pp (egg, n.s.) and −0.3 pp (chicken, equivalent within ±2 pp).
+- B+ still lowers the absolute error in both settings (for example chicken: seen 22.7 → 19.1, unseen 30.3 → 27.0).
+- Change from the partition protocol: fruit A−B+ is no longer within the ±2 pp equivalence margin, so we report it as "no significant difference".
+
+**4. Transformer cross-attention fusion (DinoXA): depth does not help a strong backbone either.**
+- DinoFT − DinoXA: −0.2 pp (fruit, equivalent), −1.7 pp (egg, n.s.), −0.9 pp (chicken, n.s.).
+- DinoXA has the lowest seen error on all three foods, but not the lowest unseen error.
+- On egg, real depth again widens the gap relative to its constant-depth control (DinoXAgray − DinoXA = −2.7 pp [−4.7, −0.8], p = 0.002), the same direction as MLF.
+
+**Points for discussion**
+- Whether to report the egg result (depth widens the gap in two fusion designs, not explained by capacity) in the paper, and with what scope. Because the egg hold-out also removes other breakfast foods, we would state it for the egg (breakfast) hold-out only.
+- The new tests are not yet in the Holm family of 23 tests. Adding them would require more bootstrap draws (for example 10,000) for the smallest p-values to stay significant.
+
 > **Research fork.** This repo continues the CS7150 project toward a paper. It was cloned from the
 > course repo at commit `fa091bb` into its own private repository, so nothing here changes the course
 > submission. HPC runs write to `nutriscan-research/`, not `nutriscan/`. See [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).

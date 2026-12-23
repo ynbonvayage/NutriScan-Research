@@ -1,18 +1,191 @@
+recog: 72/72 finished, 0 claimed but unfinished
+mlfctrl: 120/120 finished, 0 claimed but unfinished
+kfold: 225/225 finished, 0 claimed but unfinished
+xattn: 120/120 finished, 0 claimed but unfinished
+chicken_p0_A_seen_s0 all {'presence_auc': 0.964, 'kpg_fit_err': np.float64(0.211), 'kpg_cv_err': np.float64(0.156), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.231), 'mass_cv_err': np.float64(0.235), 'mass_const_err': np.float64(0.456)}
+chicken_p0_A_seen_s1 all {'presence_auc': 0.953, 'kpg_fit_err': np.float64(0.245), 'kpg_cv_err': np.float64(0.19), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.225), 'mass_cv_err': np.float64(0.229), 'mass_const_err': np.float64(0.456)}
+chicken_p0_A_seen_s2 all {'presence_auc': 0.953, 'kpg_fit_err': np.float64(0.257), 'kpg_cv_err': np.float64(0.17), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.202), 'mass_cv_err': np.float64(0.216), 'mass_const_err': np.float64(0.456)}
+chicken_p0_A_unseen_s0 all {'presence_auc': 0.961, 'kpg_fit_err': np.float64(0.309), 'kpg_cv_err': np.float64(0.178), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.251), 'mass_cv_err': np.float64(0.212), 'mass_const_err': np.float64(0.456)}
+chicken_p0_A_unseen_s1 all {'presence_auc': 0.94, 'kpg_fit_err': np.float64(0.344), 'kpg_cv_err': np.float64(0.18), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.307), 'mass_cv_err': np.float64(0.227), 'mass_const_err': np.float64(0.456)}
+chicken_p0_A_unseen_s2 all {'presence_auc': 0.945, 'kpg_fit_err': np.float64(0.31), 'kpg_cv_err': np.float64(0.157), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.292), 'mass_cv_err': np.float64(0.217), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s0 all {'presence_auc': 0.946, 'kpg_fit_err': np.float64(0.223), 'kpg_cv_err': np.float64(0.158), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.159), 'mass_cv_err': np.float64(0.158), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s0 depth {'presence_auc': 0.749, 'kpg_fit_err': np.float64(0.374), 'kpg_cv_err': np.float64(0.221), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.24), 'mass_cv_err': np.float64(0.211), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s0 rgb {'presence_auc': 0.942, 'kpg_fit_err': np.float64(0.226), 'kpg_cv_err': np.float64(0.165), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.246), 'mass_cv_err': np.float64(0.238), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s1 all {'presence_auc': 0.956, 'kpg_fit_err': np.float64(0.248), 'kpg_cv_err': np.float64(0.157), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.169), 'mass_cv_err': np.float64(0.16), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s1 depth {'presence_auc': 0.756, 'kpg_fit_err': np.float64(0.408), 'kpg_cv_err': np.float64(0.255), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.248), 'mass_cv_err': np.float64(0.227), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s1 rgb {'presence_auc': 0.945, 'kpg_fit_err': np.float64(0.249), 'kpg_cv_err': np.float64(0.166), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.239), 'mass_cv_err': np.float64(0.26), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s2 all {'presence_auc': 0.963, 'kpg_fit_err': np.float64(0.24), 'kpg_cv_err': np.float64(0.163), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.154), 'mass_cv_err': np.float64(0.161), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s2 depth {'presence_auc': 0.721, 'kpg_fit_err': np.float64(0.356), 'kpg_cv_err': np.float64(0.251), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.235), 'mass_cv_err': np.float64(0.206), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_seen_s2 rgb {'presence_auc': 0.963, 'kpg_fit_err': np.float64(0.239), 'kpg_cv_err': np.float64(0.163), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.246), 'mass_cv_err': np.float64(0.217), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s0 all {'presence_auc': 0.935, 'kpg_fit_err': np.float64(0.357), 'kpg_cv_err': np.float64(0.185), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.162), 'mass_cv_err': np.float64(0.149), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s0 depth {'presence_auc': 0.765, 'kpg_fit_err': np.float64(0.443), 'kpg_cv_err': np.float64(0.226), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.266), 'mass_cv_err': np.float64(0.233), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s0 rgb {'presence_auc': 0.933, 'kpg_fit_err': np.float64(0.379), 'kpg_cv_err': np.float64(0.194), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.276), 'mass_cv_err': np.float64(0.218), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s1 all {'presence_auc': 0.958, 'kpg_fit_err': np.float64(0.333), 'kpg_cv_err': np.float64(0.165), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.189), 'mass_cv_err': np.float64(0.154), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s1 depth {'presence_auc': 0.766, 'kpg_fit_err': np.float64(0.423), 'kpg_cv_err': np.float64(0.232), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.278), 'mass_cv_err': np.float64(0.197), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s1 rgb {'presence_auc': 0.955, 'kpg_fit_err': np.float64(0.352), 'kpg_cv_err': np.float64(0.165), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.304), 'mass_cv_err': np.float64(0.257), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s2 all {'presence_auc': 0.952, 'kpg_fit_err': np.float64(0.321), 'kpg_cv_err': np.float64(0.18), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.194), 'mass_cv_err': np.float64(0.161), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s2 depth {'presence_auc': 0.798, 'kpg_fit_err': np.float64(0.388), 'kpg_cv_err': np.float64(0.26), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.279), 'mass_cv_err': np.float64(0.233), 'mass_const_err': np.float64(0.456)}
+chicken_p0_Bplus_unseen_s2 rgb {'presence_auc': 0.946, 'kpg_fit_err': np.float64(0.334), 'kpg_cv_err': np.float64(0.178), 'kpg_const_err': np.float64(0.224), 'mass_fit_err': np.float64(0.263), 'mass_cv_err': np.float64(0.25), 'mass_const_err': np.float64(0.456)}
+chicken_p1_A_seen_s0 all {'presence_auc': 0.958, 'kpg_fit_err': np.float64(0.212), 'kpg_cv_err': np.float64(0.155), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.225), 'mass_cv_err': np.float64(0.241), 'mass_const_err': np.float64(0.469)}
+chicken_p1_A_seen_s1 all {'presence_auc': 0.969, 'kpg_fit_err': np.float64(0.211), 'kpg_cv_err': np.float64(0.153), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.228), 'mass_cv_err': np.float64(0.229), 'mass_const_err': np.float64(0.469)}
+chicken_p1_A_seen_s2 all {'presence_auc': 0.966, 'kpg_fit_err': np.float64(0.217), 'kpg_cv_err': np.float64(0.161), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.217), 'mass_cv_err': np.float64(0.204), 'mass_const_err': np.float64(0.469)}
+chicken_p1_A_unseen_s0 all {'presence_auc': 0.953, 'kpg_fit_err': np.float64(0.357), 'kpg_cv_err': np.float64(0.163), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.271), 'mass_cv_err': np.float64(0.246), 'mass_const_err': np.float64(0.469)}
+chicken_p1_A_unseen_s1 all {'presence_auc': 0.951, 'kpg_fit_err': np.float64(0.314), 'kpg_cv_err': np.float64(0.152), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.307), 'mass_cv_err': np.float64(0.233), 'mass_const_err': np.float64(0.469)}
+chicken_p1_A_unseen_s2 all {'presence_auc': 0.944, 'kpg_fit_err': np.float64(0.284), 'kpg_cv_err': np.float64(0.152), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.305), 'mass_cv_err': np.float64(0.236), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s0 all {'presence_auc': 0.972, 'kpg_fit_err': np.float64(0.243), 'kpg_cv_err': np.float64(0.149), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.159), 'mass_cv_err': np.float64(0.172), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s0 depth {'presence_auc': 0.793, 'kpg_fit_err': np.float64(0.321), 'kpg_cv_err': np.float64(0.193), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.25), 'mass_cv_err': np.float64(0.237), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s0 rgb {'presence_auc': 0.971, 'kpg_fit_err': np.float64(0.253), 'kpg_cv_err': np.float64(0.155), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.238), 'mass_cv_err': np.float64(0.238), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s1 all {'presence_auc': 0.963, 'kpg_fit_err': np.float64(0.232), 'kpg_cv_err': np.float64(0.139), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.194), 'mass_cv_err': np.float64(0.17), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s1 depth {'presence_auc': 0.765, 'kpg_fit_err': np.float64(0.348), 'kpg_cv_err': np.float64(0.184), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.287), 'mass_cv_err': np.float64(0.259), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s1 rgb {'presence_auc': 0.962, 'kpg_fit_err': np.float64(0.244), 'kpg_cv_err': np.float64(0.143), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.258), 'mass_cv_err': np.float64(0.216), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s2 all {'presence_auc': 0.962, 'kpg_fit_err': np.float64(0.201), 'kpg_cv_err': np.float64(0.139), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.167), 'mass_cv_err': np.float64(0.204), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s2 depth {'presence_auc': 0.779, 'kpg_fit_err': np.float64(0.293), 'kpg_cv_err': np.float64(0.184), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.248), 'mass_cv_err': np.float64(0.243), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_seen_s2 rgb {'presence_auc': 0.959, 'kpg_fit_err': np.float64(0.215), 'kpg_cv_err': np.float64(0.146), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.232), 'mass_cv_err': np.float64(0.256), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s0 all {'presence_auc': 0.945, 'kpg_fit_err': np.float64(0.356), 'kpg_cv_err': np.float64(0.152), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.257), 'mass_cv_err': np.float64(0.187), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s0 depth {'presence_auc': 0.781, 'kpg_fit_err': np.float64(0.39), 'kpg_cv_err': np.float64(0.201), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.342), 'mass_cv_err': np.float64(0.24), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s0 rgb {'presence_auc': 0.937, 'kpg_fit_err': np.float64(0.372), 'kpg_cv_err': np.float64(0.155), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.308), 'mass_cv_err': np.float64(0.243), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s1 all {'presence_auc': 0.948, 'kpg_fit_err': np.float64(0.323), 'kpg_cv_err': np.float64(0.151), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.244), 'mass_cv_err': np.float64(0.166), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s1 depth {'presence_auc': 0.79, 'kpg_fit_err': np.float64(0.418), 'kpg_cv_err': np.float64(0.178), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.326), 'mass_cv_err': np.float64(0.215), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s1 rgb {'presence_auc': 0.952, 'kpg_fit_err': np.float64(0.344), 'kpg_cv_err': np.float64(0.152), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.301), 'mass_cv_err': np.float64(0.227), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s2 all {'presence_auc': 0.949, 'kpg_fit_err': np.float64(0.345), 'kpg_cv_err': np.float64(0.144), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.214), 'mass_cv_err': np.float64(0.19), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s2 depth {'presence_auc': 0.786, 'kpg_fit_err': np.float64(0.391), 'kpg_cv_err': np.float64(0.187), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.307), 'mass_cv_err': np.float64(0.254), 'mass_const_err': np.float64(0.469)}
+chicken_p1_Bplus_unseen_s2 rgb {'presence_auc': 0.947, 'kpg_fit_err': np.float64(0.369), 'kpg_cv_err': np.float64(0.146), 'kpg_const_err': np.float64(0.191), 'mass_fit_err': np.float64(0.299), 'mass_cv_err': np.float64(0.229), 'mass_const_err': np.float64(0.469)}
+egg_p0_A_seen_s0 all {'presence_auc': 0.986, 'kpg_fit_err': np.float64(0.19), 'kpg_cv_err': np.float64(0.154), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.163), 'mass_cv_err': np.float64(0.164), 'mass_const_err': np.float64(0.42)}
+egg_p0_A_seen_s1 all {'presence_auc': 0.995, 'kpg_fit_err': np.float64(0.209), 'kpg_cv_err': np.float64(0.152), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.163), 'mass_cv_err': np.float64(0.14), 'mass_const_err': np.float64(0.42)}
+egg_p0_A_seen_s2 all {'presence_auc': 0.994, 'kpg_fit_err': np.float64(0.204), 'kpg_cv_err': np.float64(0.155), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.171), 'mass_cv_err': np.float64(0.145), 'mass_const_err': np.float64(0.42)}
+egg_p0_A_unseen_s0 all {'presence_auc': 0.993, 'kpg_fit_err': np.float64(0.427), 'kpg_cv_err': np.float64(0.178), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.238), 'mass_cv_err': np.float64(0.167), 'mass_const_err': np.float64(0.42)}
+egg_p0_A_unseen_s1 all {'presence_auc': 0.987, 'kpg_fit_err': np.float64(0.456), 'kpg_cv_err': np.float64(0.181), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.22), 'mass_cv_err': np.float64(0.168), 'mass_const_err': np.float64(0.42)}
+egg_p0_A_unseen_s2 all {'presence_auc': 0.985, 'kpg_fit_err': np.float64(0.395), 'kpg_cv_err': np.float64(0.189), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.268), 'mass_cv_err': np.float64(0.169), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s0 all {'presence_auc': 0.994, 'kpg_fit_err': np.float64(0.197), 'kpg_cv_err': np.float64(0.156), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.146), 'mass_cv_err': np.float64(0.124), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s0 depth {'presence_auc': 0.847, 'kpg_fit_err': np.float64(0.428), 'kpg_cv_err': np.float64(0.354), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.229), 'mass_cv_err': np.float64(0.158), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s0 rgb {'presence_auc': 0.993, 'kpg_fit_err': np.float64(0.202), 'kpg_cv_err': np.float64(0.158), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.199), 'mass_cv_err': np.float64(0.205), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s1 all {'presence_auc': 0.994, 'kpg_fit_err': np.float64(0.161), 'kpg_cv_err': np.float64(0.146), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.135), 'mass_cv_err': np.float64(0.109), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s1 depth {'presence_auc': 0.855, 'kpg_fit_err': np.float64(0.422), 'kpg_cv_err': np.float64(0.366), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.231), 'mass_cv_err': np.float64(0.163), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s1 rgb {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.163), 'kpg_cv_err': np.float64(0.141), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.168), 'mass_cv_err': np.float64(0.179), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s2 all {'presence_auc': 0.995, 'kpg_fit_err': np.float64(0.193), 'kpg_cv_err': np.float64(0.152), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.12), 'mass_cv_err': np.float64(0.115), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s2 depth {'presence_auc': 0.866, 'kpg_fit_err': np.float64(0.429), 'kpg_cv_err': np.float64(0.371), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.185), 'mass_cv_err': np.float64(0.165), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_seen_s2 rgb {'presence_auc': 0.995, 'kpg_fit_err': np.float64(0.191), 'kpg_cv_err': np.float64(0.149), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.169), 'mass_cv_err': np.float64(0.161), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s0 all {'presence_auc': 0.99, 'kpg_fit_err': np.float64(0.44), 'kpg_cv_err': np.float64(0.207), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.259), 'mass_cv_err': np.float64(0.121), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s0 depth {'presence_auc': 0.864, 'kpg_fit_err': np.float64(0.455), 'kpg_cv_err': np.float64(0.402), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.258), 'mass_cv_err': np.float64(0.18), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s0 rgb {'presence_auc': 0.991, 'kpg_fit_err': np.float64(0.454), 'kpg_cv_err': np.float64(0.206), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.346), 'mass_cv_err': np.float64(0.179), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s1 all {'presence_auc': 0.988, 'kpg_fit_err': np.float64(0.492), 'kpg_cv_err': np.float64(0.183), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.238), 'mass_cv_err': np.float64(0.113), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s1 depth {'presence_auc': 0.852, 'kpg_fit_err': np.float64(0.485), 'kpg_cv_err': np.float64(0.382), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.259), 'mass_cv_err': np.float64(0.167), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s1 rgb {'presence_auc': 0.986, 'kpg_fit_err': np.float64(0.506), 'kpg_cv_err': np.float64(0.184), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.29), 'mass_cv_err': np.float64(0.155), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s2 all {'presence_auc': 0.991, 'kpg_fit_err': np.float64(0.455), 'kpg_cv_err': np.float64(0.175), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.243), 'mass_cv_err': np.float64(0.122), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s2 depth {'presence_auc': 0.839, 'kpg_fit_err': np.float64(0.437), 'kpg_cv_err': np.float64(0.394), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.237), 'mass_cv_err': np.float64(0.177), 'mass_const_err': np.float64(0.42)}
+egg_p0_Bplus_unseen_s2 rgb {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.47), 'kpg_cv_err': np.float64(0.195), 'kpg_const_err': np.float64(0.433), 'mass_fit_err': np.float64(0.314), 'mass_cv_err': np.float64(0.178), 'mass_const_err': np.float64(0.42)}
+egg_p1_A_seen_s0 all {'presence_auc': 0.997, 'kpg_fit_err': np.float64(0.205), 'kpg_cv_err': np.float64(0.136), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.159), 'mass_cv_err': np.float64(0.166), 'mass_const_err': np.float64(0.468)}
+egg_p1_A_seen_s1 all {'presence_auc': 0.998, 'kpg_fit_err': np.float64(0.223), 'kpg_cv_err': np.float64(0.136), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.149), 'mass_cv_err': np.float64(0.149), 'mass_const_err': np.float64(0.468)}
+egg_p1_A_seen_s2 all {'presence_auc': 0.995, 'kpg_fit_err': np.float64(0.207), 'kpg_cv_err': np.float64(0.133), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.146), 'mass_cv_err': np.float64(0.139), 'mass_const_err': np.float64(0.468)}
+egg_p1_A_unseen_s0 all {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.428), 'kpg_cv_err': np.float64(0.164), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.212), 'mass_cv_err': np.float64(0.157), 'mass_const_err': np.float64(0.468)}
+egg_p1_A_unseen_s1 all {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.443), 'kpg_cv_err': np.float64(0.174), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.209), 'mass_cv_err': np.float64(0.188), 'mass_const_err': np.float64(0.468)}
+egg_p1_A_unseen_s2 all {'presence_auc': 0.989, 'kpg_fit_err': np.float64(0.385), 'kpg_cv_err': np.float64(0.163), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.262), 'mass_cv_err': np.float64(0.161), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s0 all {'presence_auc': 0.997, 'kpg_fit_err': np.float64(0.192), 'kpg_cv_err': np.float64(0.129), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.116), 'mass_cv_err': np.float64(0.107), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s0 depth {'presence_auc': 0.864, 'kpg_fit_err': np.float64(0.434), 'kpg_cv_err': np.float64(0.292), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.226), 'mass_cv_err': np.float64(0.159), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s0 rgb {'presence_auc': 0.998, 'kpg_fit_err': np.float64(0.186), 'kpg_cv_err': np.float64(0.13), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.173), 'mass_cv_err': np.float64(0.174), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s1 all {'presence_auc': 0.997, 'kpg_fit_err': np.float64(0.189), 'kpg_cv_err': np.float64(0.122), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.125), 'mass_cv_err': np.float64(0.105), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s1 depth {'presence_auc': 0.86, 'kpg_fit_err': np.float64(0.402), 'kpg_cv_err': np.float64(0.281), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.211), 'mass_cv_err': np.float64(0.152), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s1 rgb {'presence_auc': 0.997, 'kpg_fit_err': np.float64(0.194), 'kpg_cv_err': np.float64(0.128), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.185), 'mass_cv_err': np.float64(0.181), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s2 all {'presence_auc': 0.997, 'kpg_fit_err': np.float64(0.175), 'kpg_cv_err': np.float64(0.124), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.131), 'mass_cv_err': np.float64(0.102), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s2 depth {'presence_auc': 0.837, 'kpg_fit_err': np.float64(0.406), 'kpg_cv_err': np.float64(0.307), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.236), 'mass_cv_err': np.float64(0.147), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_seen_s2 rgb {'presence_auc': 0.997, 'kpg_fit_err': np.float64(0.177), 'kpg_cv_err': np.float64(0.121), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.186), 'mass_cv_err': np.float64(0.163), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s0 all {'presence_auc': 0.993, 'kpg_fit_err': np.float64(0.446), 'kpg_cv_err': np.float64(0.172), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.24), 'mass_cv_err': np.float64(0.117), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s0 depth {'presence_auc': 0.864, 'kpg_fit_err': np.float64(0.439), 'kpg_cv_err': np.float64(0.291), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.257), 'mass_cv_err': np.float64(0.154), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s0 rgb {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.463), 'kpg_cv_err': np.float64(0.176), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.326), 'mass_cv_err': np.float64(0.186), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s1 all {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.491), 'kpg_cv_err': np.float64(0.173), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.22), 'mass_cv_err': np.float64(0.114), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s1 depth {'presence_auc': 0.872, 'kpg_fit_err': np.float64(0.413), 'kpg_cv_err': np.float64(0.285), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.28), 'mass_cv_err': np.float64(0.144), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s1 rgb {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.51), 'kpg_cv_err': np.float64(0.165), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.27), 'mass_cv_err': np.float64(0.173), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s2 all {'presence_auc': 0.993, 'kpg_fit_err': np.float64(0.444), 'kpg_cv_err': np.float64(0.148), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.243), 'mass_cv_err': np.float64(0.115), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s2 depth {'presence_auc': 0.851, 'kpg_fit_err': np.float64(0.444), 'kpg_cv_err': np.float64(0.303), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.267), 'mass_cv_err': np.float64(0.155), 'mass_const_err': np.float64(0.468)}
+egg_p1_Bplus_unseen_s2 rgb {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.454), 'kpg_cv_err': np.float64(0.157), 'kpg_const_err': np.float64(0.38), 'mass_fit_err': np.float64(0.324), 'mass_cv_err': np.float64(0.184), 'mass_const_err': np.float64(0.468)}
+fruit_p0_A_seen_s0 all {'presence_auc': 0.988, 'kpg_fit_err': np.float64(0.211), 'kpg_cv_err': np.float64(0.159), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.188), 'mass_cv_err': np.float64(0.161), 'mass_const_err': np.float64(0.557)}
+fruit_p0_A_seen_s1 all {'presence_auc': 0.986, 'kpg_fit_err': np.float64(0.213), 'kpg_cv_err': np.float64(0.171), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.166), 'mass_cv_err': np.float64(0.167), 'mass_const_err': np.float64(0.557)}
+fruit_p0_A_seen_s2 all {'presence_auc': 0.984, 'kpg_fit_err': np.float64(0.206), 'kpg_cv_err': np.float64(0.147), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.168), 'mass_cv_err': np.float64(0.174), 'mass_const_err': np.float64(0.557)}
+fruit_p0_A_unseen_s0 all {'presence_auc': 0.983, 'kpg_fit_err': np.float64(0.32), 'kpg_cv_err': np.float64(0.174), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.257), 'mass_cv_err': np.float64(0.189), 'mass_const_err': np.float64(0.557)}
+fruit_p0_A_unseen_s1 all {'presence_auc': 0.978, 'kpg_fit_err': np.float64(0.299), 'kpg_cv_err': np.float64(0.183), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.279), 'mass_cv_err': np.float64(0.201), 'mass_const_err': np.float64(0.557)}
+fruit_p0_A_unseen_s2 all {'presence_auc': 0.974, 'kpg_fit_err': np.float64(0.337), 'kpg_cv_err': np.float64(0.163), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.262), 'mass_cv_err': np.float64(0.186), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s0 all {'presence_auc': 0.991, 'kpg_fit_err': np.float64(0.207), 'kpg_cv_err': np.float64(0.147), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.133), 'mass_cv_err': np.float64(0.129), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s0 depth {'presence_auc': 0.856, 'kpg_fit_err': np.float64(0.428), 'kpg_cv_err': np.float64(0.335), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.23), 'mass_cv_err': np.float64(0.162), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s0 rgb {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.209), 'kpg_cv_err': np.float64(0.147), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.182), 'mass_cv_err': np.float64(0.172), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s1 all {'presence_auc': 0.985, 'kpg_fit_err': np.float64(0.216), 'kpg_cv_err': np.float64(0.164), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.144), 'mass_cv_err': np.float64(0.13), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s1 depth {'presence_auc': 0.866, 'kpg_fit_err': np.float64(0.391), 'kpg_cv_err': np.float64(0.324), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.235), 'mass_cv_err': np.float64(0.175), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s1 rgb {'presence_auc': 0.985, 'kpg_fit_err': np.float64(0.212), 'kpg_cv_err': np.float64(0.166), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.181), 'mass_cv_err': np.float64(0.186), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s2 all {'presence_auc': 0.99, 'kpg_fit_err': np.float64(0.212), 'kpg_cv_err': np.float64(0.169), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.147), 'mass_cv_err': np.float64(0.142), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s2 depth {'presence_auc': 0.848, 'kpg_fit_err': np.float64(0.391), 'kpg_cv_err': np.float64(0.327), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.232), 'mass_cv_err': np.float64(0.173), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_seen_s2 rgb {'presence_auc': 0.991, 'kpg_fit_err': np.float64(0.207), 'kpg_cv_err': np.float64(0.166), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.199), 'mass_cv_err': np.float64(0.186), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s0 all {'presence_auc': 0.982, 'kpg_fit_err': np.float64(0.346), 'kpg_cv_err': np.float64(0.167), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.241), 'mass_cv_err': np.float64(0.144), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s0 depth {'presence_auc': 0.825, 'kpg_fit_err': np.float64(0.485), 'kpg_cv_err': np.float64(0.343), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.266), 'mass_cv_err': np.float64(0.174), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s0 rgb {'presence_auc': 0.978, 'kpg_fit_err': np.float64(0.358), 'kpg_cv_err': np.float64(0.168), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.314), 'mass_cv_err': np.float64(0.186), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s1 all {'presence_auc': 0.973, 'kpg_fit_err': np.float64(0.341), 'kpg_cv_err': np.float64(0.161), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.215), 'mass_cv_err': np.float64(0.133), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s1 depth {'presence_auc': 0.85, 'kpg_fit_err': np.float64(0.536), 'kpg_cv_err': np.float64(0.318), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.254), 'mass_cv_err': np.float64(0.161), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s1 rgb {'presence_auc': 0.972, 'kpg_fit_err': np.float64(0.354), 'kpg_cv_err': np.float64(0.162), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.304), 'mass_cv_err': np.float64(0.185), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s2 all {'presence_auc': 0.984, 'kpg_fit_err': np.float64(0.327), 'kpg_cv_err': np.float64(0.164), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.243), 'mass_cv_err': np.float64(0.162), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s2 depth {'presence_auc': 0.844, 'kpg_fit_err': np.float64(0.535), 'kpg_cv_err': np.float64(0.305), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.268), 'mass_cv_err': np.float64(0.167), 'mass_const_err': np.float64(0.557)}
+fruit_p0_Bplus_unseen_s2 rgb {'presence_auc': 0.983, 'kpg_fit_err': np.float64(0.343), 'kpg_cv_err': np.float64(0.171), 'kpg_const_err': np.float64(0.383), 'mass_fit_err': np.float64(0.316), 'mass_cv_err': np.float64(0.219), 'mass_const_err': np.float64(0.557)}
+fruit_p1_A_seen_s0 all {'presence_auc': 0.99, 'kpg_fit_err': np.float64(0.215), 'kpg_cv_err': np.float64(0.205), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.187), 'mass_cv_err': np.float64(0.188), 'mass_const_err': np.float64(0.559)}
+fruit_p1_A_seen_s1 all {'presence_auc': 0.988, 'kpg_fit_err': np.float64(0.202), 'kpg_cv_err': np.float64(0.205), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.185), 'mass_cv_err': np.float64(0.171), 'mass_const_err': np.float64(0.559)}
+fruit_p1_A_seen_s2 all {'presence_auc': 0.986, 'kpg_fit_err': np.float64(0.213), 'kpg_cv_err': np.float64(0.224), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.179), 'mass_cv_err': np.float64(0.188), 'mass_const_err': np.float64(0.559)}
+fruit_p1_A_unseen_s0 all {'presence_auc': 0.983, 'kpg_fit_err': np.float64(0.338), 'kpg_cv_err': np.float64(0.213), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.258), 'mass_cv_err': np.float64(0.22), 'mass_const_err': np.float64(0.559)}
+fruit_p1_A_unseen_s1 all {'presence_auc': 0.981, 'kpg_fit_err': np.float64(0.297), 'kpg_cv_err': np.float64(0.231), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.298), 'mass_cv_err': np.float64(0.216), 'mass_const_err': np.float64(0.559)}
+fruit_p1_A_unseen_s2 all {'presence_auc': 0.976, 'kpg_fit_err': np.float64(0.319), 'kpg_cv_err': np.float64(0.219), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.282), 'mass_cv_err': np.float64(0.236), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s0 all {'presence_auc': 0.988, 'kpg_fit_err': np.float64(0.219), 'kpg_cv_err': np.float64(0.206), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.141), 'mass_cv_err': np.float64(0.138), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s0 depth {'presence_auc': 0.803, 'kpg_fit_err': np.float64(0.398), 'kpg_cv_err': np.float64(0.333), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.232), 'mass_cv_err': np.float64(0.187), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s0 rgb {'presence_auc': 0.988, 'kpg_fit_err': np.float64(0.216), 'kpg_cv_err': np.float64(0.195), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.2), 'mass_cv_err': np.float64(0.19), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s1 all {'presence_auc': 0.991, 'kpg_fit_err': np.float64(0.203), 'kpg_cv_err': np.float64(0.214), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.168), 'mass_cv_err': np.float64(0.146), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s1 depth {'presence_auc': 0.823, 'kpg_fit_err': np.float64(0.386), 'kpg_cv_err': np.float64(0.318), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.219), 'mass_cv_err': np.float64(0.203), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s1 rgb {'presence_auc': 0.992, 'kpg_fit_err': np.float64(0.204), 'kpg_cv_err': np.float64(0.214), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.215), 'mass_cv_err': np.float64(0.196), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s2 all {'presence_auc': 0.986, 'kpg_fit_err': np.float64(0.217), 'kpg_cv_err': np.float64(0.199), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.155), 'mass_cv_err': np.float64(0.146), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s2 depth {'presence_auc': 0.838, 'kpg_fit_err': np.float64(0.414), 'kpg_cv_err': np.float64(0.289), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.228), 'mass_cv_err': np.float64(0.2), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_seen_s2 rgb {'presence_auc': 0.989, 'kpg_fit_err': np.float64(0.213), 'kpg_cv_err': np.float64(0.199), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.205), 'mass_cv_err': np.float64(0.21), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s0 all {'presence_auc': 0.984, 'kpg_fit_err': np.float64(0.319), 'kpg_cv_err': np.float64(0.21), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.23), 'mass_cv_err': np.float64(0.155), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s0 depth {'presence_auc': 0.819, 'kpg_fit_err': np.float64(0.482), 'kpg_cv_err': np.float64(0.337), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.253), 'mass_cv_err': np.float64(0.21), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s0 rgb {'presence_auc': 0.984, 'kpg_fit_err': np.float64(0.325), 'kpg_cv_err': np.float64(0.211), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.321), 'mass_cv_err': np.float64(0.22), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s1 all {'presence_auc': 0.979, 'kpg_fit_err': np.float64(0.31), 'kpg_cv_err': np.float64(0.211), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.219), 'mass_cv_err': np.float64(0.142), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s1 depth {'presence_auc': 0.822, 'kpg_fit_err': np.float64(0.51), 'kpg_cv_err': np.float64(0.308), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.261), 'mass_cv_err': np.float64(0.173), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s1 rgb {'presence_auc': 0.979, 'kpg_fit_err': np.float64(0.315), 'kpg_cv_err': np.float64(0.216), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.31), 'mass_cv_err': np.float64(0.228), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s2 all {'presence_auc': 0.985, 'kpg_fit_err': np.float64(0.293), 'kpg_cv_err': np.float64(0.208), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.234), 'mass_cv_err': np.float64(0.18), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s2 depth {'presence_auc': 0.775, 'kpg_fit_err': np.float64(0.557), 'kpg_cv_err': np.float64(0.31), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.263), 'mass_cv_err': np.float64(0.203), 'mass_const_err': np.float64(0.559)}
+fruit_p1_Bplus_unseen_s2 rgb {'presence_auc': 0.986, 'kpg_fit_err': np.float64(0.306), 'kpg_cv_err': np.float64(0.207), 'kpg_const_err': np.float64(0.386), 'mass_fit_err': np.float64(0.311), 'mass_cv_err': np.float64(0.242), 'mass_const_err': np.float64(0.559)}
+       food  model features setting  presence_auc_mean  presence_auc_std  kpg_fit_err_mean  kpg_fit_err_std  kpg_cv_err_mean  kpg_cv_err_std  kpg_const_err_mean  kpg_const_err_std  mass_fit_err_mean  mass_fit_err_std  mass_cv_err_mean  mass_cv_err_std  mass_const_err_mean  mass_const_err_std  n_runs
+0   chicken      A      all    seen              0.960             0.007             0.225            0.020            0.164           0.014               0.208              0.018              0.221             0.010             0.226            0.013                0.463               0.007       6
+1   chicken      A      all  unseen              0.949             0.008             0.320            0.027            0.164           0.013               0.208              0.018              0.289             0.023             0.228            0.013                0.463               0.007       6
+2   chicken  Bplus      all    seen              0.960             0.009             0.231            0.017            0.151           0.010               0.208              0.018              0.167             0.014             0.171            0.017                0.463               0.007       6
+3   chicken  Bplus      all  unseen              0.948             0.008             0.339            0.016            0.163           0.017               0.208              0.018              0.210             0.036             0.168            0.017                0.463               0.007       6
+4   chicken  Bplus    depth    seen              0.760             0.025             0.350            0.040            0.215           0.033               0.208              0.018              0.251             0.018             0.230            0.020                0.463               0.007       6
+5   chicken  Bplus    depth  unseen              0.781             0.013             0.409            0.023            0.214           0.031               0.208              0.018              0.300             0.030             0.229            0.020                0.463               0.007       6
+6   chicken  Bplus      rgb    seen              0.957             0.011             0.238            0.015            0.156           0.010               0.208              0.018              0.243             0.009             0.237            0.018                0.463               0.007       6
+7   chicken  Bplus      rgb  unseen              0.945             0.008             0.358            0.018            0.165           0.018               0.208              0.018              0.292             0.018             0.237            0.015                0.463               0.007       6
+8       egg      A      all    seen              0.994             0.004             0.206            0.011            0.144           0.010               0.407              0.029              0.158             0.010             0.151            0.012                0.444               0.026       6
+9       egg      A      all  unseen              0.990             0.003             0.422            0.027            0.175           0.010               0.407              0.029              0.235             0.025             0.168            0.011                0.444               0.026       6
+10      egg  Bplus      all    seen              0.996             0.002             0.184            0.014            0.138           0.015               0.407              0.029              0.129             0.011             0.111            0.008                0.444               0.026       6
+11      egg  Bplus      all  unseen              0.991             0.002             0.461            0.024            0.176           0.019               0.407              0.029              0.240             0.013             0.117            0.004                0.444               0.026       6
+12      egg  Bplus    depth    seen              0.855             0.011             0.420            0.013            0.328           0.040               0.407              0.029              0.220             0.019             0.157            0.007                0.444               0.026       6
+13      egg  Bplus    depth  unseen              0.857             0.012             0.446            0.024            0.343           0.055               0.407              0.029              0.260             0.014             0.163            0.014                0.444               0.026       6
+14      egg  Bplus      rgb    seen              0.996             0.002             0.186            0.014            0.138           0.014               0.407              0.029              0.180             0.012             0.177            0.016                0.444               0.026       6
+15      egg  Bplus      rgb  unseen              0.991             0.003             0.476            0.025            0.181           0.018               0.407              0.029              0.312             0.027             0.176            0.011                0.444               0.026       6
+16    fruit      A      all    seen              0.987             0.002             0.210            0.005            0.186           0.030               0.384              0.001              0.179             0.010             0.175            0.011                0.558               0.001       6
+17    fruit      A      all  unseen              0.979             0.004             0.318            0.017            0.197           0.027               0.384              0.001              0.273             0.016             0.208            0.019                0.558               0.001       6
+18    fruit  Bplus      all    seen              0.988             0.003             0.212            0.006            0.183           0.027               0.384              0.001              0.148             0.012             0.139            0.007                0.558               0.001       6
+19    fruit  Bplus      all  unseen              0.981             0.005             0.323            0.020            0.187           0.025               0.384              0.001              0.230             0.011             0.153            0.017                0.558               0.001       6
+20    fruit  Bplus    depth    seen              0.839             0.023             0.401            0.016            0.321           0.017               0.384              0.001              0.229             0.006             0.183            0.016                0.558               0.001       6
+21    fruit  Bplus    depth  unseen              0.822             0.026             0.517            0.030            0.320           0.016               0.384              0.001              0.261             0.006             0.181            0.020                0.558               0.001       6
+22    fruit  Bplus      rgb    seen              0.989             0.002             0.210            0.004            0.181           0.025               0.384              0.001              0.197             0.013             0.190            0.013                0.558               0.001       6
+23    fruit  Bplus      rgb  unseen              0.980             0.005             0.334            0.021            0.189           0.024               0.384              0.001              0.313             0.006             0.213            0.023                0.558               0.001       6
 
 == core_by_partition ==
-   food partition  n_test  n_seeds  gap_A  gap_A_lo  gap_A_hi  gap_A_equiv2  gap_A_p  gap_B  gap_B_lo  gap_B_hi  gap_B_equiv2  gap_B_p  gap_Bplus  gap_Bplus_lo  gap_Bplus_hi  gap_Bplus_equiv2  gap_Bplus_p  effect_A-B  effect_A-B_lo  effect_A-B_hi  effect_A-B_equiv2  effect_A-B_p  effect_A-Bplus  effect_A-Bplus_lo  effect_A-Bplus_hi  effect_A-Bplus_equiv2  effect_A-Bplus_p
-  fruit        p0     286        5 10.296     6.320    15.414         False    0.000 11.178     6.871    15.169         False    0.000      9.648         5.578        13.989             False        0.000      -0.881         -4.069          3.254              False         0.720           0.648             -3.234              5.780                  False             0.652
-  fruit        p1     276        5 10.470     6.711    14.923         False    0.000 11.038     6.999    15.463         False    0.000      9.474         5.887        13.260             False        0.000      -0.568         -4.443          3.509              False         0.778           0.997             -2.494              5.286                  False             0.570
-  fruit        p2     279        5  6.018     2.880     9.841         False    0.000  7.722     4.047    12.455         False    0.000      5.961         2.993         9.612             False        0.000      -1.705         -5.266          1.321              False         0.280           0.056             -2.930              2.773                  False             0.940
-  fruit        p3     275        5  5.522     2.010     9.946         False    0.000  6.297     3.103    10.053         False    0.000      6.187         3.186         9.653             False        0.000      -0.775         -3.702          2.745              False         0.668          -0.665             -3.629              2.622                  False             0.724
-    egg        p0     160        5 13.945    10.358    18.397         False    0.000 15.106    11.952    19.050         False    0.000     11.955         8.591        15.336             False        0.000      -1.161         -4.401          2.612              False         0.534           1.990             -1.215              5.958                  False             0.234
-    egg        p1     162        5 12.884     8.375    17.866         False    0.000 15.146    10.775    19.509         False    0.000     14.533        10.894        18.517             False        0.000      -2.263         -6.159          1.801              False         0.320          -1.649             -5.597              2.484                  False             0.466
-    egg        p2     161        5 11.487     6.837    15.719         False    0.000 14.659    11.087    17.751         False    0.000     14.233        11.088        17.725             False        0.000      -3.172         -6.220          0.147              False         0.064          -2.746             -6.539              0.936                  False             0.138
-    egg        p3     166        5 11.188     7.882    14.145         False    0.000 11.754     8.306    15.134         False    0.000     11.822         8.487        15.166             False        0.000      -0.566         -2.843          1.866              False         0.664          -0.634             -3.113              1.829                  False             0.516
-chicken        p0     139        5  5.941     1.389    10.259         False    0.004  5.447     0.462     9.289         False    0.030      6.467         2.536         9.979             False        0.004       0.494         -1.826          3.459              False         0.672          -0.526             -3.009              2.039                  False             0.740
-chicken        p1     134        5  8.159     4.651    12.111         False    0.000  7.199     3.779    11.128         False    0.000      7.948         4.526        11.727             False        0.000       0.960         -2.006          3.943              False         0.546           0.211             -2.330              2.618                  False             0.892
-chicken        p2     140        5  4.121     0.301     8.576         False    0.030  2.727    -2.116     7.266         False    0.240      4.435         0.818         8.698             False        0.016       1.394         -2.150          5.129              False         0.412          -0.314             -2.700              2.080                  False             0.818
-chicken        p3     138        5  4.472     0.577     9.100         False    0.020  4.421    -0.060     9.794         False    0.054      4.686         0.716         9.126             False        0.020       0.051         -3.886          3.557              False         0.936          -0.214             -2.428              1.946                  False             0.800
+   food partition  n_test  n_seeds  gap_A  gap_A_lo  gap_A_hi  gap_A_equiv2  gap_A_p  gap_B  gap_B_lo  gap_B_hi  gap_B_equiv2  gap_B_p  gap_Bplus  gap_Bplus_lo  gap_Bplus_hi  gap_Bplus_equiv2  gap_Bplus_p  seen_A  unseen_A  seen_Bplus  unseen_Bplus  gap_A_mass_pct  gap_A_kpg_log  effect_A-B  effect_A-B_lo  effect_A-B_hi  effect_A-B_equiv2  effect_A-B_p  effect_A-Bplus  effect_A-Bplus_lo  effect_A-Bplus_hi  effect_A-Bplus_equiv2  effect_A-Bplus_p
+  fruit        p0     286        5 10.296     6.320    15.414         False    0.000 11.178     6.871    15.169         False    0.000      9.648         5.578        13.989             False        0.000  17.782    28.078      16.025        25.673           6.457          0.161      -0.881         -4.069          3.254              False         0.720           0.648             -3.234              5.780                  False             0.652
+  fruit        p1     276        5 10.470     6.711    14.923         False    0.000 11.038     6.999    15.463         False    0.000      9.474         5.887        13.260             False        0.000  18.669    29.139      16.903        26.376           5.924          0.166      -0.568         -4.443          3.509              False         0.778           0.997             -2.494              5.286                  False             0.570
+  fruit        p2     279        5  6.018     2.880     9.841         False    0.000  7.722     4.047    12.455         False    0.000      5.961         2.993         9.612             False        0.000  19.578    25.595      17.614        23.576           6.626          0.160      -1.705         -5.266          1.321              False         0.280           0.056             -2.930              2.773                  False             0.940
+  fruit        p3     275        5  5.522     2.010     9.946         False    0.000  6.297     3.103    10.053         False    0.000      6.187         3.186         9.653             False        0.000  21.063    26.585      17.579        23.766           7.333          0.162      -0.775         -3.702          2.745              False         0.668          -0.665             -3.629              2.622                  False             0.724
+    egg        p0     160        5 13.945    10.358    18.397         False    0.000 15.106    11.952    19.050         False    0.000     11.955         8.591        15.336             False        0.000  15.002    28.947      13.802        25.757          11.452          0.232      -1.161         -4.401          2.612              False         0.534           1.990             -1.215              5.958                  False             0.234
+    egg        p1     162        5 12.884     8.375    17.866         False    0.000 15.146    10.775    19.509         False    0.000     14.533        10.894        18.517             False        0.000  13.497    26.381      10.835        25.368          13.039          0.230      -2.263         -6.159          1.801              False         0.320          -1.649             -5.597              2.484                  False             0.466
+    egg        p2     161        5 11.487     6.837    15.719         False    0.000 14.659    11.087    17.751         False    0.000     14.233        11.088        17.725             False        0.000  13.884    25.371      11.856        26.088          14.443          0.219      -3.172         -6.220          0.147              False         0.064          -2.746             -6.539              0.936                  False             0.138
+    egg        p3     166        5 11.188     7.882    14.145         False    0.000 11.754     8.306    15.134         False    0.000     11.822         8.487        15.166             False        0.000  13.875    25.063      11.894        23.716          14.049          0.194      -0.566         -2.843          1.866              False         0.664          -0.634             -3.113              1.829                  False             0.516
+chicken        p0     139        5  5.941     1.389    10.259         False    0.004  5.447     0.462     9.289         False    0.030      6.467         2.536         9.979             False        0.004  23.507    29.448      19.261        25.728           2.464          0.096       0.494         -1.826          3.459              False         0.672          -0.526             -3.009              2.039                  False             0.740
+chicken        p1     134        5  8.159     4.651    12.111         False    0.000  7.199     3.779    11.128         False    0.000      7.948         4.526        11.727             False        0.000  22.961    31.121      20.363        28.311           5.597          0.112       0.960         -2.006          3.943              False         0.546           0.211             -2.330              2.618                  False             0.892
+chicken        p2     140        5  4.121     0.301     8.576         False    0.030  2.727    -2.116     7.266         False    0.240      4.435         0.818         8.698             False        0.016  26.468    30.588      23.049        27.484           2.478          0.131       1.394         -2.150          5.129              False         0.412          -0.314             -2.700              2.080                  False             0.818
+chicken        p3     138        5  4.472     0.577     9.100         False    0.020  4.421    -0.060     9.794         False    0.054      4.686         0.716         9.126             False        0.020  26.738    31.210      23.310        27.996           3.474          0.109       0.051         -3.886          3.557              False         0.936          -0.214             -2.428              1.946                  False             0.800
 
 == core_pooled ==
    food compare  n_partitions  effect  effect_lo  effect_hi  effect_equiv2  effect_p
@@ -99,49 +272,71 @@ chicken        p1     DinoFT        5        22.563          34.300       11.737
 chicken        p1 DinoFTplus        5        21.614          32.150       10.536         11.484           19.493         8.009         0.146           0.341        0.195                 -2.377                    -6.352                     1.657                        False                    0.234                  -2.412                     -6.083                      1.286                         False                     0.212                 -0.083                    -0.152                    -0.022                         True                    0.006
 
 == depth_probe ==
-   food      model setting  mass_pct_real  cal_pct_real  mass_pct_shuffled  cal_pct_shuffled  mass_pct_mean  cal_pct_mean
-chicken          B    seen         16.037        23.133             24.647            29.526         34.959        42.211
-chicken          B  unseen         23.442        28.096             26.170            34.100         35.909        50.086
-chicken         B0    seen         13.949        21.401             21.663            27.241         31.342        39.410
-chicken         B0  unseen         21.007        27.831             23.282            33.101         31.532        46.206
-chicken      Bplus    seen         13.740        22.238             37.157            35.547         64.242        57.860
-chicken      Bplus  unseen         19.758        27.878             37.712            38.703         62.069        63.226
-chicken    BplusDA    seen         15.196        22.836             29.191            30.486         47.142        41.136
-chicken    BplusDA  unseen         18.692        29.989             29.754            36.021         45.870        50.650
-chicken     BplusH    seen         13.727        22.101             26.416            28.447         32.698        34.082
-chicken     BplusH  unseen         17.203        28.435             27.069            33.889         33.219        42.787
-chicken    Bplus_S    seen         12.083        20.799             34.943            36.783         79.363        77.006
-chicken    Bplus_S  unseen         17.938        28.614             35.862            42.663         76.304        79.726
-chicken DinoFTplus    seen         11.550        20.960             17.541            23.517         23.560        29.542
-chicken DinoFTplus  unseen         17.613        31.606             20.582            34.319         23.435        41.864
-    egg          B    seen          9.945        14.420             15.793            17.741         29.579        26.079
-    egg          B  unseen         21.971        28.517             27.219            30.404         41.028        44.332
-    egg         B0    seen         10.142        14.646             15.287            17.486         28.558        26.293
-    egg         B0  unseen         21.602        28.721             26.509            32.058         38.564        45.487
-    egg      Bplus    seen          8.705        12.975             27.383            24.973         59.003        53.352
-    egg      Bplus  unseen         20.314        26.256             35.292            30.431         66.108        65.590
-    egg    BplusDA    seen         10.262        14.752             28.903            24.531         48.568        40.475
-    egg    BplusDA  unseen         21.127        27.429             35.762            30.746         56.343        58.247
-    egg     BplusH    seen          9.130        14.089             23.146            21.104         25.436        25.450
-    egg     BplusH  unseen         21.876        29.723             31.965            31.111         40.068        44.339
-    egg    Bplus_S    seen          9.289        13.516             30.522            29.060         72.653        69.786
-    egg    Bplus_S  unseen         18.116        32.886             35.145            37.934         76.267        80.357
-    egg DinoFTplus    seen          7.927        12.797             13.387            16.038         17.361        18.398
-    egg DinoFTplus  unseen         16.962        27.004             22.032            27.114         26.565        32.139
-  fruit          B    seen         13.379        20.797             18.568            24.079         21.643        26.068
-  fruit          B  unseen         19.788        29.977             24.271            32.059         29.260        28.609
-  fruit         B0    seen         13.222        20.375             16.486            22.117         19.171        23.829
-  fruit         B0  unseen         18.693        31.365             22.972            31.034         26.804        27.370
-  fruit      Bplus    seen         10.922        18.544             36.224            34.744         61.138        56.772
-  fruit      Bplus  unseen         16.981        26.435             37.546            37.829         63.180        50.648
-  fruit    BplusDA    seen         13.262        19.358             37.630            37.260         45.027        42.759
-  fruit    BplusDA  unseen         18.123        27.977             39.617            40.651         56.527        40.607
-  fruit     BplusH    seen         11.444        18.537             31.589            30.115         30.830        30.333
-  fruit     BplusH  unseen         17.952        27.552             33.257            33.959         33.072        30.989
-  fruit    Bplus_S    seen         11.160        18.332             38.684            38.817         68.801        68.897
-  fruit    Bplus_S  unseen         16.282        25.949             38.755            42.138         70.054        64.436
-  fruit DinoFTplus    seen         10.313        16.900             19.136            21.017         20.818        21.968
-  fruit DinoFTplus  unseen         15.795        22.097             24.315            26.840         27.608        23.899
+    food      model setting  mass_pct_real  cal_pct_real  mass_pct_shuffled  cal_pct_shuffled  mass_pct_mean  cal_pct_mean
+ chicken          B    seen         16.037        23.133             24.647            29.526         34.959        42.211
+ chicken          B  unseen         23.442        28.096             26.170            34.100         35.909        50.086
+ chicken         B0    seen         13.949        21.401             21.663            27.241         31.342        39.410
+ chicken         B0  unseen         21.007        27.831             23.282            33.101         31.532        46.206
+ chicken      Bplus    seen         13.740        22.238             37.157            35.547         64.242        57.860
+ chicken      Bplus  unseen         19.758        27.878             37.712            38.703         62.069        63.226
+ chicken    BplusDA    seen         15.196        22.836             29.191            30.486         47.142        41.136
+ chicken    BplusDA  unseen         18.692        29.989             29.754            36.021         45.870        50.650
+ chicken     BplusH    seen         13.727        22.101             26.416            28.447         32.698        34.082
+ chicken     BplusH  unseen         17.203        28.435             27.069            33.889         33.219        42.787
+ chicken    Bplus_S    seen         12.083        20.799             34.943            36.783         79.363        77.006
+ chicken    Bplus_S  unseen         17.938        28.614             35.862            42.663         76.304        79.726
+ chicken DinoFTplus    seen         11.550        20.960             17.541            23.517         23.560        29.542
+ chicken DinoFTplus  unseen         17.613        31.606             20.582            34.319         23.435        41.864
+ chicken        MLF    seen         15.380        22.242             22.752            27.196         39.568        39.351
+ chicken        MLF  unseen         21.963        27.612             25.225            32.297         39.083        47.663
+     egg          B    seen          9.945        14.420             15.793            17.741         29.579        26.079
+     egg          B  unseen         21.971        28.517             27.219            30.404         41.028        44.332
+     egg         B0    seen         10.142        14.646             15.287            17.486         28.558        26.293
+     egg         B0  unseen         21.602        28.721             26.509            32.058         38.564        45.487
+     egg      Bplus    seen          8.705        12.975             27.383            24.973         59.003        53.352
+     egg      Bplus  unseen         20.314        26.256             35.292            30.431         66.108        65.590
+     egg    BplusDA    seen         10.262        14.752             28.903            24.531         48.568        40.475
+     egg    BplusDA  unseen         21.127        27.429             35.762            30.746         56.343        58.247
+     egg     BplusH    seen          9.130        14.089             23.146            21.104         25.436        25.450
+     egg     BplusH  unseen         21.876        29.723             31.965            31.111         40.068        44.339
+     egg    Bplus_S    seen          9.289        13.516             30.522            29.060         72.653        69.786
+     egg    Bplus_S  unseen         18.116        32.886             35.145            37.934         76.267        80.357
+     egg DinoFTplus    seen          7.927        12.797             13.387            16.038         17.361        18.398
+     egg DinoFTplus  unseen         16.962        27.004             22.032            27.114         26.565        32.139
+     egg        MLF    seen          9.356        13.252             15.104            16.912         28.789        26.862
+     egg        MLF  unseen         22.327        29.853             27.048            30.662         42.888        45.710
+   fruit          B    seen         13.379        20.797             18.568            24.079         21.643        26.068
+   fruit          B  unseen         19.788        29.977             24.271            32.059         29.260        28.609
+   fruit         B0    seen         13.222        20.375             16.486            22.117         19.171        23.829
+   fruit         B0  unseen         18.693        31.365             22.972            31.034         26.804        27.370
+   fruit      Bplus    seen         10.922        18.544             36.224            34.744         61.138        56.772
+   fruit      Bplus  unseen         16.981        26.435             37.546            37.829         63.180        50.648
+   fruit    BplusDA    seen         13.262        19.358             37.630            37.260         45.027        42.759
+   fruit    BplusDA  unseen         18.123        27.977             39.617            40.651         56.527        40.607
+   fruit     BplusH    seen         11.444        18.537             31.589            30.115         30.830        30.333
+   fruit     BplusH  unseen         17.952        27.552             33.257            33.959         33.072        30.989
+   fruit    Bplus_S    seen         11.160        18.332             38.684            38.817         68.801        68.897
+   fruit    Bplus_S  unseen         16.282        25.949             38.755            42.138         70.054        64.436
+   fruit DinoFTplus    seen         10.313        16.900             19.136            21.017         20.818        21.968
+   fruit DinoFTplus  unseen         15.795        22.097             24.315            26.840         27.608        23.899
+   fruit        MLF    seen         12.134        19.100             18.181            22.207         30.033        30.007
+   fruit        MLF  unseen         17.627        26.526             23.732            30.061         37.434        32.853
+nv-bread          B    seen          4.282         3.668              4.496             3.846          4.554         3.931
+nv-bread          B  unseen         37.645        49.647             37.908            50.368         37.670        48.855
+nv-bread      Bplus    seen          4.566         4.036              9.695             8.322         12.222        10.925
+nv-bread      Bplus  unseen         36.317        49.336             39.204            51.512         38.402        51.370
+nv-fruit          B    seen          4.385         5.319              4.634             5.641          4.552         5.537
+nv-fruit          B  unseen         34.108         8.075             33.863             8.353         33.861         8.164
+nv-fruit      Bplus    seen          4.704         5.580              8.430             9.482         11.785        12.905
+nv-fruit      Bplus  unseen         33.810         8.308             33.820            10.882         41.533        11.613
+ nv-pork          B    seen          7.506         8.089              7.710             8.257          7.620         8.196
+ nv-pork          B  unseen         15.859        18.438             16.671            18.926         15.811        18.586
+ nv-pork      Bplus    seen          7.591         8.195             12.771            12.592         16.363        14.958
+ nv-pork      Bplus  unseen         15.878        19.732             18.384            21.919         16.234        21.921
+nv-sushi          B    seen          9.229        11.393              9.405            11.530          9.329        11.492
+nv-sushi          B  unseen         11.531        18.933             11.606            19.608         11.157        19.482
+nv-sushi      Bplus    seen          8.752        10.738             14.840            16.742         15.407        17.131
+nv-sushi      Bplus  unseen          9.635        19.310             15.775            22.649         16.130        15.862
 
 == structured_oracle ==
    food partition   model    gap  gap_true_portion  gap_true_kcalpg
@@ -238,65 +433,338 @@ crucifer     145 19.302    10.066    30.152         False    0.000     18.611   
    fruit                         A unseen   28.078     1.000                 NaN
    fruit                        B+ unseen   25.673     1.000                 NaN
    fruit                           A seen   17.782     1.000                 NaN
-   fruit B+ mass x VLM ingredients kcal/g   30.898     0.538              23.312
-   fruit             B+ mass x VLM kcal/g   42.555     0.434              27.605
+   fruit B+ mass x VLM ingredients kcal/g   32.275     0.983              25.634
+   fruit             B+ mass x VLM kcal/g   42.865     1.000              25.673
    fruit   B+ mass x true kcal/g (oracle)   14.555     1.000              25.673
-   fruit                  VLM direct kcal   47.760     0.434              27.605
+   fruit                  VLM direct kcal   45.379     1.000              25.673
      egg                         A unseen   28.947     1.000                 NaN
      egg                        B+ unseen   25.757     1.000                 NaN
      egg                           A seen   15.002     1.000                 NaN
-     egg B+ mass x VLM ingredients kcal/g   51.368     0.644              26.474
-     egg             B+ mass x VLM kcal/g   36.627     0.356              29.520
+     egg B+ mass x VLM ingredients kcal/g   53.753     0.988              25.642
+     egg             B+ mass x VLM kcal/g   34.734     1.000              25.757
      egg   B+ mass x true kcal/g (oracle)   17.182     1.000              25.757
-     egg                  VLM direct kcal   42.989     0.356              29.520
+     egg                  VLM direct kcal   34.663     1.000              25.757
  chicken                         A unseen   29.448     1.000                 NaN
  chicken                        B+ unseen   25.728     1.000                 NaN
  chicken                           A seen   23.507     1.000                 NaN
- chicken B+ mass x VLM ingredients kcal/g   37.103     0.633              27.281
- chicken             B+ mass x VLM kcal/g   31.884     0.345              28.324
+ chicken B+ mass x VLM ingredients kcal/g   36.562     1.000              25.728
+ chicken             B+ mass x VLM kcal/g   31.330     1.000              25.728
  chicken   B+ mass x true kcal/g (oracle)   14.981     1.000              25.728
- chicken                  VLM direct kcal   34.670     0.345              28.324
+ chicken                  VLM direct kcal   37.851     1.000              25.728
   potato                         A unseen   24.533     1.000                 NaN
   potato                        B+ unseen   21.250     1.000                 NaN
   potato                           A seen   18.380     1.000                 NaN
-  potato B+ mass x VLM ingredients kcal/g   50.963     0.627              20.768
-  potato             B+ mass x VLM kcal/g   39.255     0.402              20.213
+  potato B+ mass x VLM ingredients kcal/g   46.800     0.990              21.259
+  potato             B+ mass x VLM kcal/g   47.090     1.000              21.250
   potato   B+ mass x true kcal/g (oracle)   11.609     1.000              21.250
-  potato                  VLM direct kcal   47.601     0.402              20.213
+  potato                  VLM direct kcal   55.051     1.000              21.250
 crucifer                         A unseen   40.794     1.000                 NaN
 crucifer                        B+ unseen   38.032     1.000                 NaN
 crucifer                           A seen   21.492     1.000                 NaN
-crucifer B+ mass x VLM ingredients kcal/g   39.151     0.593              34.197
-crucifer             B+ mass x VLM kcal/g   51.184     0.386              33.476
+crucifer B+ mass x VLM ingredients kcal/g   43.621     0.979              38.952
+crucifer             B+ mass x VLM kcal/g   61.025     1.000              38.032
 crucifer   B+ mass x true kcal/g (oracle)   15.098     1.000              38.032
-crucifer                  VLM direct kcal   42.328     0.386              33.476
+crucifer                  VLM direct kcal   47.398     1.000              38.032
    pizza                         A unseen   18.826     1.000                 NaN
    pizza                        B+ unseen   20.274     1.000                 NaN
    pizza                           A seen   14.666     1.000                 NaN
-   pizza B+ mass x VLM ingredients kcal/g   23.797     0.477              18.255
-   pizza             B+ mass x VLM kcal/g   25.995     0.187              19.906
+   pizza B+ mass x VLM ingredients kcal/g   24.085     1.000              20.274
+   pizza             B+ mass x VLM kcal/g   24.780     1.000              20.274
    pizza   B+ mass x true kcal/g (oracle)   19.923     1.000              20.274
-   pizza                  VLM direct kcal   36.628     0.187              19.906
+   pizza                  VLM direct kcal   32.686     1.000              20.274
     meat                         A unseen   32.857     1.000                 NaN
     meat                        B+ unseen   31.226     1.000                 NaN
     meat                           A seen   19.537     1.000                 NaN
-    meat B+ mass x VLM ingredients kcal/g   38.901     0.550              33.846
-    meat             B+ mass x VLM kcal/g   35.389     0.344              36.797
+    meat B+ mass x VLM ingredients kcal/g   40.329     0.994              31.199
+    meat             B+ mass x VLM kcal/g   30.099     1.000              31.226
     meat   B+ mass x true kcal/g (oracle)   20.003     1.000              31.226
-    meat                  VLM direct kcal   30.699     0.344              36.797
+    meat                  VLM direct kcal   30.954     1.000              31.226
   greens                         A unseen   55.306     1.000                 NaN
   greens                        B+ unseen   59.012     1.000                 NaN
   greens                           A seen   30.973     1.000                 NaN
-  greens B+ mass x VLM ingredients kcal/g   46.350     0.565              65.743
-  greens             B+ mass x VLM kcal/g   90.733     0.353              65.720
+  greens B+ mass x VLM ingredients kcal/g   48.923     1.000              59.012
+  greens             B+ mass x VLM kcal/g   74.767     1.000              59.012
   greens   B+ mass x true kcal/g (oracle)   34.816     1.000              59.012
-  greens                  VLM direct kcal   78.885     0.353              65.720
+  greens                  VLM direct kcal   64.940     1.000              59.012
   grains                         A unseen   32.703     1.000                 NaN
   grains                        B+ unseen   33.449     1.000                 NaN
   grains                           A seen   31.778     1.000                 NaN
-  grains B+ mass x VLM ingredients kcal/g   53.227     0.500              45.385
-  grains             B+ mass x VLM kcal/g   76.749     0.312              55.825
+  grains B+ mass x VLM ingredients kcal/g   45.611     0.969              33.761
+  grains             B+ mass x VLM kcal/g   54.323     1.000              33.449
   grains   B+ mass x true kcal/g (oracle)   27.096     1.000              33.449
-  grains                  VLM direct kcal   70.379     0.312              55.825
+  grains                  VLM direct kcal   50.040     1.000              33.449
+
+== nv_by_partition ==
+ food partition  n_test  n_seeds  gap_A  gap_A_lo  gap_A_hi  gap_A_equiv2  gap_A_p  gap_B  gap_B_lo  gap_B_hi  gap_B_equiv2  gap_B_p  gap_Bplus  gap_Bplus_lo  gap_Bplus_hi  gap_Bplus_equiv2  gap_Bplus_p  seen_A  unseen_A  seen_Bplus  unseen_Bplus  gap_A_mass_pct  gap_A_kpg_log  effect_A-B  effect_A-B_lo  effect_A-B_hi  effect_A-B_equiv2  effect_A-B_p  effect_A-Bplus  effect_A-Bplus_lo  effect_A-Bplus_hi  effect_A-Bplus_equiv2  effect_A-Bplus_p
+fruit        p0     504        3  1.212     0.316     2.514         False    0.006  2.398     1.406     3.798         False      0.0      2.303         1.186         3.627             False          0.0   5.233     6.445       5.520         7.822          30.317          0.412      -1.186         -2.585          0.230              False         0.092          -1.091             -2.533              0.374                  False             0.162
+fruit        p1     504        3  2.955     1.964     4.125         False    0.000  2.981     1.832     4.322         False      0.0      3.029         1.739         4.659             False          0.0   4.399     7.354       4.861         7.890          30.453          0.419      -0.025         -1.153          0.995               True         0.982          -0.074             -1.393              0.991                   True             0.892
+ pork        p0     752        3  9.787     8.120    12.229         False    0.000  9.479     7.982    12.140         False      0.0     10.822         8.706        13.858             False          0.0   7.752    17.539       7.932        18.753           7.925          0.059       0.308         -1.888          2.268               True         0.810          -1.034             -3.630              1.170                  False             0.370
+ pork        p1     748        3  9.346     7.322    11.990         False    0.000  9.697     7.913    12.576         False      0.0     10.925         8.035        15.969             False          0.0   7.759    17.104       7.745        18.670           7.802          0.064      -0.351         -2.694          1.739              False         0.618          -1.579             -5.709              1.182                  False             0.276
+sushi        p0     808        3  9.231     6.178    12.579         False    0.000  8.419     5.664    11.677         False      0.0      9.876         6.420        14.412             False          0.0  11.350    20.581      10.244        20.120           3.132          0.110       0.812         -1.051          2.850              False         0.374          -0.645             -4.148              2.331                  False             0.728
+sushi        p1     804        3  8.067     5.192    10.698         False    0.000  6.770     4.387     9.060         False      0.0      7.375         4.133        11.740             False          0.0   9.933    18.000       9.960        17.334           1.898          0.111       1.297         -0.472          2.806              False         0.168           0.692             -3.075              3.040                  False             0.728
+bread        p0     320        3 49.381    42.642    59.456         False    0.000 49.208    41.739    56.816         False      0.0     46.791        39.302        55.159             False          0.0   3.032    52.413       3.264        50.055          37.114          0.207       0.173         -4.526          8.852              False         0.714           2.590             -4.518             12.153                  False             0.402
+bread        p1     320        3 38.960    33.353    49.964         False    0.000 40.895    34.838    48.581         False      0.0     38.921        32.223        49.688             False          0.0   3.956    42.916       4.082        43.003          29.760          0.168      -1.935         -5.003          7.231              False         0.790           0.039             -8.367              9.567                  False             0.826
+
+== nv_pooled ==
+ food compare  n_partitions  effect  effect_lo  effect_hi  effect_equiv2  effect_p
+fruit     A-B             2  -0.606     -1.432      0.297           True     0.184
+fruit A-Bplus             2  -0.582     -1.625      0.304           True     0.218
+ pork     A-B             2  -0.022     -1.765      1.341           True     0.832
+ pork A-Bplus             2  -1.307     -3.920      0.496          False     0.162
+sushi     A-B             2   1.055     -0.367      2.341          False     0.144
+sushi A-Bplus             2   0.024     -2.619      2.045          False     0.976
+bread     A-B             2  -0.881     -3.507      5.736          False     0.842
+bread A-Bplus             2   1.315     -4.048      8.044          False     0.464
+
+== robustness ==
+dataset     food model pool  n_partitions  A_seen  m_seen  better_seen  better_seen_lo  better_seen_hi  better_seen_equiv2  better_seen_p  A_unseen  m_unseen  better_unseen  better_unseen_lo  better_unseen_hi  better_unseen_equiv2  better_unseen_p  effect  effect_lo  effect_hi  effect_equiv2  effect_p
+    n5k    fruit     B  all             4  19.273  18.908        0.365          -0.551           1.273                True          0.394    27.350    27.967         -0.618            -2.068             1.106                  True            0.520  -0.982     -2.660      0.833          False     0.308
+    n5k    fruit     B p0p1             2  18.225  18.287       -0.061          -1.564           1.406                True          0.974    28.609    29.395         -0.786            -2.959             1.929                 False            0.648  -0.725     -3.386      2.332          False     0.706
+    n5k    fruit Bplus  all             4  19.273  17.030        2.243           1.406           3.277               False          0.000    27.350    24.848          2.502             1.185             4.253                 False            0.002   0.259     -1.407      1.983           True     0.658
+    n5k    fruit Bplus p0p1             2  18.225  16.464        1.762           0.470           3.286               False          0.008    28.609    26.025          2.584             0.076             5.477                 False            0.044   0.822     -1.896      3.909          False     0.532
+    n5k    fruit   MLF  all             4  19.273  17.844        1.429           0.666           2.541               False          0.000    27.350    24.826          2.524             1.359             4.225                 False            0.000   1.095     -0.504      2.873          False     0.188
+    n5k    fruit   MLF p0p1             2  18.225  17.197        1.029          -0.097           2.528               False          0.088    28.609    26.060          2.548             0.742             5.318                 False            0.004   1.520     -0.818      4.138          False     0.192
+    n5k      egg     B  all             4  14.065  13.358        0.707          -0.096           1.567                True          0.098    26.441    27.525         -1.084            -2.652             0.602                 False            0.192  -1.791     -3.302     -0.028          False     0.046
+    n5k      egg     B p0p1             2  14.250  13.567        0.683          -0.469           2.009                True          0.294    27.664    28.693         -1.029            -3.580             1.665                 False            0.470  -1.712     -4.447      1.132          False     0.234
+    n5k      egg Bplus  all             4  14.065  12.097        1.968           1.128           2.784               False          0.000    26.441    25.232          1.208            -0.374             2.791                 False            0.158  -0.760     -2.558      0.928          False     0.394
+    n5k      egg Bplus p0p1             2  14.250  12.318        1.931           0.541           3.213               False          0.006    27.664    25.562          2.102            -0.403             4.695                 False            0.086   0.171     -2.518      3.034          False     0.908
+    n5k      egg   MLF  all             4  14.065  12.440        1.624           0.783           2.494               False          0.000    26.441    29.178         -2.738            -4.354            -0.947                 False            0.002  -4.362     -6.280     -2.445          False     0.000
+    n5k      egg   MLF p0p1             2  14.250  12.380        1.870           0.501           3.123               False          0.002    27.664    30.281         -2.616            -5.103            -0.027                 False            0.048  -4.486     -7.054     -1.621          False     0.004
+    n5k  chicken     B  all             4  24.919  22.247        2.671           1.551           3.572               False          0.000    30.592    27.196          3.396             1.793             4.791                 False            0.002   0.725     -1.001      2.354          False     0.402
+    n5k  chicken     B p0p1             2  23.234  20.234        3.001           1.659           4.441               False          0.000    30.284    26.557          3.728             1.743             5.781                 False            0.000   0.727     -1.218      2.905          False     0.468
+    n5k  chicken Bplus  all             4  24.919  21.496        3.423           2.423           4.418               False          0.000    30.592    27.380          3.212             2.223             4.298                 False            0.000  -0.211     -1.396      1.079           True     0.762
+    n5k  chicken Bplus p0p1             2  23.234  19.812        3.422           2.008           4.823               False          0.000    30.284    27.020          3.265             1.648             4.969                 False            0.002  -0.158     -1.976      1.684           True     0.930
+    n5k  chicken   MLF  all             4  24.919  21.431        3.488           2.568           4.332               False          0.000    30.592    26.874          3.718             2.332             4.794                 False            0.000   0.230     -1.169      1.591           True     0.834
+    n5k  chicken   MLF p0p1             2  23.234  19.921        3.314           2.020           4.625               False          0.000    30.284    26.146          4.139             2.548             5.881                 False            0.000   0.825     -1.038      2.799          False     0.360
+    n5k   potato Bplus  all             1  18.380  16.934        1.445          -1.557           4.672               False          0.322    24.533    21.250          3.283            -0.929             7.485                 False            0.162   1.838     -2.967      6.488          False     0.504
+    n5k crucifer Bplus  all             1  21.492  19.421        2.071          -1.286           5.694               False          0.200    40.794    38.032          2.762            -1.664             7.851                 False            0.218   0.691     -4.384      6.093          False     0.808
+    n5k    pizza Bplus  all             1  14.666  12.931        1.735          -2.519           5.539               False          0.344    18.826    20.274         -1.448            -5.657             3.205                 False            0.476  -3.183     -8.155      2.034          False     0.186
+    n5k     meat Bplus  all             1  19.537  17.811        1.726           0.228           3.158               False          0.020    32.857    31.226          1.631            -1.005             4.188                 False            0.202  -0.095     -3.059      2.859          False     0.934
+    n5k   greens Bplus  all             1  30.973  30.115        0.859          -2.533           4.342               False          0.566    55.306    59.012         -3.705           -10.966             4.143                 False            0.342  -4.564    -11.789      2.879          False     0.224
+    n5k   grains Bplus  all             1  31.778  33.220       -1.442          -4.575           2.466               False          0.478    32.703    33.449         -0.746            -4.252             3.329                 False            0.820   0.696     -3.341      4.807          False     0.708
+     nv    fruit     B  all             2   4.816   4.881       -0.065          -0.448           0.310                True          0.714     6.899     7.570         -0.671            -1.442             0.144                  True            0.112  -0.606     -1.474      0.297           True     0.194
+     nv    fruit Bplus  all             2   4.816   5.190       -0.375          -0.823           0.095                True          0.140     6.899     7.856         -0.957            -1.806            -0.040                  True            0.034  -0.582     -1.531      0.376           True     0.254
+     nv     pork     B  all             2   7.755   7.705        0.050          -0.302           0.538                True          0.692    17.322    17.293          0.028            -1.534             1.317                  True            0.940  -0.022     -1.615      1.300           True     0.834
+     nv     pork Bplus  all             2   7.755   7.839       -0.084          -0.556           0.453                True          0.890    17.322    18.712         -1.390            -3.628             0.333                 False            0.136  -1.307     -3.565      0.426          False     0.156
+     nv    sushi     B  all             2  10.642  10.590        0.051          -0.653           0.745                True          0.904    19.291    18.185          1.106             0.006             2.193                 False            0.048   1.055     -0.219      2.256          False     0.122
+     nv    sushi Bplus  all             2  10.642  10.102        0.540          -0.188           1.345                True          0.114    19.291    18.727          0.564            -1.737             2.436                 False            0.550   0.024     -2.436      1.985           True     0.984
+     nv    bread     B  all             2   3.494   3.423        0.071          -0.292           0.497                True          0.604    47.664    48.474         -0.810            -3.439             5.270                 False            0.828  -0.881     -3.514      5.181          False     0.860
+     nv    bread Bplus  all             2   3.494   3.673       -0.179          -0.771           0.197                True          0.384    47.664    46.529          1.135            -4.222             7.866                 False            0.480   1.315     -4.193      8.098          False     0.424
+
+== holm ==
+dataset     food model  effect  effect_p  p_holm  significant_holm
+    n5k      egg   MLF  -4.362     0.000     0.0              True
+    n5k      egg     B  -1.791     0.046     1.0             False
+     nv    sushi     B   1.055     0.122     1.0             False
+     nv     pork Bplus  -1.307     0.156     1.0             False
+    n5k    pizza Bplus  -3.183     0.186     1.0             False
+    n5k    fruit   MLF   1.095     0.188     1.0             False
+     nv    fruit     B  -0.606     0.194     1.0             False
+    n5k   greens Bplus  -4.564     0.224     1.0             False
+     nv    fruit Bplus  -0.582     0.254     1.0             False
+    n5k    fruit     B  -0.982     0.308     1.0             False
+    n5k      egg Bplus  -0.760     0.394     1.0             False
+    n5k  chicken     B   0.725     0.402     1.0             False
+     nv    bread Bplus   1.315     0.424     1.0             False
+    n5k   potato Bplus   1.838     0.504     1.0             False
+    n5k    fruit Bplus   0.259     0.658     1.0             False
+    n5k   grains Bplus   0.696     0.708     1.0             False
+    n5k  chicken Bplus  -0.211     0.762     1.0             False
+    n5k crucifer Bplus   0.691     0.808     1.0             False
+     nv     pork     B  -0.022     0.834     1.0             False
+    n5k  chicken   MLF   0.230     0.834     1.0             False
+     nv    bread     B  -0.881     0.860     1.0             False
+    n5k     meat Bplus  -0.095     0.934     1.0             False
+     nv    sushi Bplus   0.024     0.984     1.0             False
+
+== nv_fewshot ==
+group model  share  cal_pct  mass_pct
+bread     A      0   52.413    40.804
+bread     A      5   39.319    33.954
+bread     A     10   34.751    29.769
+bread     A     25   13.406    13.466
+bread     A     50    5.193     5.616
+bread     A    100    3.032     3.690
+bread Bplus      0   50.055    38.589
+bread Bplus      5   37.329    31.711
+bread Bplus     10   32.575    28.820
+bread Bplus     25   11.426    11.705
+bread Bplus     50    5.169     6.302
+bread Bplus    100    3.264     3.819
+fruit     A      0    6.445    34.734
+fruit     A      5    5.861     6.507
+fruit     A     10    5.778     6.127
+fruit     A     25    5.657     5.439
+fruit     A     50    5.786     5.181
+fruit     A    100    5.233     4.417
+fruit Bplus      0    7.822    33.835
+fruit Bplus      5    6.925     7.981
+fruit Bplus     10    6.800     7.377
+fruit Bplus     25    6.801     5.956
+fruit Bplus     50    5.819     5.232
+fruit Bplus    100    5.520     4.687
+ pork     A      0   17.539    15.263
+ pork     A      5   14.441    12.951
+ pork     A     10   11.497     9.759
+ pork     A     25   10.197     9.117
+ pork     A     50    9.444     8.418
+ pork     A    100    7.752     7.338
+ pork Bplus      0   18.753    15.509
+ pork Bplus      5   13.890    11.220
+ pork Bplus     10   11.852    10.344
+ pork Bplus     25   10.089     9.147
+ pork Bplus     50    9.441     8.730
+ pork Bplus    100    7.932     7.601
+sushi     A      0   20.581    12.014
+sushi     A      5   15.446    10.575
+sushi     A     10   14.329    10.270
+sushi     A     25   12.949    10.167
+sushi     A     50   12.154     9.671
+sushi     A    100   11.350     8.882
+sushi Bplus      0   20.120     9.652
+sushi Bplus      5   12.473     9.343
+sushi Bplus     10   12.122     9.149
+sushi Bplus     25   11.366     9.162
+sushi Bplus     50   11.069     9.157
+sushi Bplus    100   10.244     8.337
+
+== mlf_control_by_partition ==
+   food part   model  n_test  n_seeds   seen  unseen    gap  gap_lo  gap_hi  gap_equiv2  gap_p
+  fruit   p0       A     286        5 17.782  28.078 10.296   6.565  15.512       False  0.000
+  fruit   p0     MLF     286        5 16.371  25.867  9.497   5.752  13.811       False  0.000
+  fruit   p0 MLFgray     286        5 16.190  25.884  9.694   6.641  13.391       False  0.000
+  fruit   p0 MLFzero     286        5 16.492  25.376  8.884   5.143  13.380       False  0.000
+  fruit   p1       A     276        5 18.669  29.139 10.470   6.245  14.877       False  0.000
+  fruit   p1     MLF     276        5 18.023  26.254  8.231   4.690  11.587       False  0.000
+  fruit   p1 MLFgray     276        5 19.775  28.219  8.444   5.107  11.754       False  0.000
+  fruit   p1 MLFzero     276        5 19.599  28.220  8.621   5.018  12.699       False  0.000
+    egg   p0       A     160        5 15.002  28.947 13.945  10.389  17.819       False  0.000
+    egg   p0     MLF     160        5 13.356  30.668 17.312  14.116  20.751       False  0.000
+    egg   p0 MLFgray     160        5 14.243  27.144 12.901   9.144  16.152       False  0.000
+    egg   p0 MLFzero     160        5 14.700  29.015 14.315  10.952  17.503       False  0.000
+    egg   p1       A     162        5 13.497  26.381 12.884   8.139  17.722       False  0.000
+    egg   p1     MLF     162        5 11.403  29.893 18.490  14.177  22.057       False  0.000
+    egg   p1 MLFgray     162        5 14.440  26.368 11.928   7.726  16.010       False  0.000
+    egg   p1 MLFzero     162        5 14.369  28.251 13.882   9.480  18.465       False  0.000
+chicken   p0       A     139        5 23.507  29.448  5.941   2.080  10.208       False  0.010
+chicken   p0     MLF     139        5 19.954  24.851  4.898   1.140   9.004       False  0.024
+chicken   p0 MLFgray     139        5 22.091  29.264  7.173   3.647  10.909       False  0.000
+chicken   p0 MLFzero     139        5 21.894  28.759  6.865   2.748  11.031       False  0.002
+chicken   p1       A     134        5 22.961  31.121  8.159   4.500  12.113       False  0.000
+chicken   p1     MLF     134        5 19.888  27.441  7.552   3.928  11.417       False  0.000
+chicken   p1 MLFgray     134        5 22.240  31.641  9.401   5.075  13.771       False  0.000
+chicken   p1 MLFzero     134        5 22.052  31.991  9.939   5.979  13.770       False  0.000
+
+== mlf_control ==
+    compare  n_parts    food  effect  effect_lo  effect_hi  effect_equiv2  effect_p
+      A-MLF        2   fruit   1.520     -0.893      4.165          False     0.222
+  A-MLFgray        2   fruit   1.314     -1.058      3.870          False     0.272
+  A-MLFzero        2   fruit   1.630     -1.083      4.661          False     0.244
+MLFgray-MLF        2   fruit   0.205     -1.799      2.369          False     0.852
+MLFzero-MLF        2   fruit  -0.111     -2.656      2.626          False     0.902
+      A-MLF        2     egg  -4.486     -7.063     -1.686          False     0.004
+  A-MLFgray        2     egg   1.000     -1.048      3.607          False     0.342
+  A-MLFzero        2     egg  -0.684     -3.190      1.734          False     0.646
+MLFgray-MLF        2     egg  -5.486     -7.504     -3.512          False     0.000
+MLFzero-MLF        2     egg  -3.802     -5.917     -1.526          False     0.000
+      A-MLF        2 chicken   0.825     -1.077      2.743          False     0.428
+  A-MLFgray        2 chicken  -1.237     -3.103      0.682          False     0.240
+  A-MLFzero        2 chicken  -1.352     -2.811      0.380          False     0.130
+MLFgray-MLF        2 chicken   2.062      0.024      4.019          False     0.048
+MLFzero-MLF        2 chicken   2.177      0.289      3.955          False     0.016
+
+== kfold_by_fold ==
+   food part model  n_test  n_seeds   seen  unseen    gap  gap_lo  gap_hi  gap_equiv2  gap_p
+  fruit  kf0     A     144        5 16.737  22.881  6.145   2.976  10.665       False  0.000
+  fruit  kf0     B     144        5 15.273  23.589  8.316   4.829  12.233       False  0.000
+  fruit  kf0 Bplus     144        5 14.908  20.339  5.431   2.512   8.915       False  0.000
+  fruit  kf1     A     132        5 17.647  27.152  9.505   4.662  15.208       False  0.000
+  fruit  kf1     B     132        5 17.335  26.627  9.292   4.379  14.472       False  0.000
+  fruit  kf1 Bplus     132        5 15.344  23.245  7.901   3.935  12.600       False  0.000
+  fruit  kf2     A     160        5 19.454  24.049  4.595   1.393   8.652       False  0.008
+  fruit  kf2     B     160        5 17.606  22.185  4.579   1.520   8.755       False  0.002
+  fruit  kf2 Bplus     160        5 16.772  20.601  3.829   1.445   7.216       False  0.006
+  fruit  kf3     A     126        5 18.195  28.877 10.683   5.727  17.071       False  0.000
+  fruit  kf3     B     126        5 17.470  27.750 10.280   5.436  16.884       False  0.000
+  fruit  kf3 Bplus     126        5 15.996  24.687  8.691   4.388  13.972       False  0.000
+    egg  kf0     A      74        5 14.124  25.349 11.225   6.807  15.288       False  0.000
+    egg  kf0     B      74        5 13.584  25.760 12.176   7.415  16.076       False  0.000
+    egg  kf0 Bplus      74        5 11.767  22.749 10.982   7.242  15.031       False  0.000
+    egg  kf1     A      85        5 15.230  25.341 10.111   4.675  14.761       False  0.002
+    egg  kf1     B      85        5 13.207  26.636 13.429   7.744  19.018       False  0.000
+    egg  kf1 Bplus      85        5 12.429  25.177 12.748   7.892  17.266       False  0.000
+    egg  kf2     A      87        5 13.076  29.342 16.266  11.729  20.986       False  0.000
+    egg  kf2     B      87        5 11.452  29.781 18.329  13.130  23.259       False  0.000
+    egg  kf2 Bplus      87        5 12.119  27.441 15.321  11.267  19.411       False  0.000
+    egg  kf3     A      76        5 11.888  22.578 10.690   5.717  15.530       False  0.000
+    egg  kf3     B      76        5  9.210  23.171 13.961   7.370  19.819       False  0.000
+    egg  kf3 Bplus      76        5  8.411  23.645 15.235  10.213  20.128       False  0.000
+chicken  kf0     A      67        5 25.266  31.130  5.865  -0.330  13.236       False  0.072
+chicken  kf0     B      67        5 21.388  25.916  4.528  -3.226  12.127       False  0.216
+chicken  kf0 Bplus      67        5 21.856  28.965  7.109   1.605  13.799       False  0.020
+chicken  kf1     A      68        5 28.654  32.777  4.122  -0.588  10.016       False  0.098
+chicken  kf1     B      68        5 24.726  28.879  4.153  -0.169   8.418       False  0.066
+chicken  kf1 Bplus      68        5 23.735  29.175  5.440   1.494  10.874       False  0.006
+chicken  kf2     A      59        5 17.045  24.081  7.035   2.009  13.696       False  0.004
+chicken  kf2     B      59        5 13.081  20.043  6.963   2.009  13.072       False  0.002
+chicken  kf2 Bplus      59        5 12.387  19.711  7.325   2.053  13.873       False  0.002
+chicken  kf3     A      79        5 19.707  33.213 13.506   7.818  20.122       False  0.000
+chicken  kf3     B      79        5 17.199  28.483 11.284   5.387  17.041       False  0.000
+chicken  kf3 Bplus      79        5 18.429  30.156 11.727   6.276  17.119       False  0.000
+
+== kfold_pooled ==
+compare  n_parts    food  effect  effect_lo  effect_hi  effect_equiv2  effect_p
+    A-B        4   fruit  -0.385     -2.510      1.536          False     0.682
+A-Bplus        4   fruit   1.269     -0.805      3.349          False     0.268
+    A-B        4     egg  -2.401     -4.560     -0.129          False     0.036
+A-Bplus        4     egg  -1.499     -3.374      0.217          False     0.092
+    A-B        4 chicken   0.900     -1.214      2.957          False     0.414
+A-Bplus        4 chicken  -0.268     -1.946      1.310           True     0.738
+
+== xattn_by_partition ==
+   food part      model  n_test  n_seeds   seen  unseen    gap  gap_lo  gap_hi  gap_equiv2  gap_p
+  fruit   p0          A     286        5 17.782  28.078 10.296   6.188  15.059       False  0.000
+  fruit   p0     DinoFT     286        5 15.350  20.602  5.252   2.843   8.046       False  0.000
+  fruit   p0     DinoXA     286        5 15.140  20.560  5.420   2.953   8.473       False  0.000
+  fruit   p0 DinoXAgray     286        5 15.221  19.819  4.598   2.232   7.490       False  0.000
+  fruit   p1          A     276        5 18.669  29.139 10.470   6.217  15.280       False  0.000
+  fruit   p1     DinoFT     276        5 16.994  21.206  4.212   1.675   6.950       False  0.000
+  fruit   p1     DinoXA     276        5 15.571  20.061  4.490   2.651   6.848       False  0.000
+  fruit   p1 DinoXAgray     276        5 16.543  21.028  4.485   1.885   7.010       False  0.000
+    egg   p0          A     160        5 15.002  28.947 13.945  10.548  18.630       False  0.000
+    egg   p0     DinoFT     160        5 15.372  26.558 11.187   7.964  14.339       False  0.000
+    egg   p0     DinoXA     160        5 13.949  27.153 13.203  10.300  16.271       False  0.000
+    egg   p0 DinoXAgray     160        5 15.225  26.094 10.869   7.936  13.958       False  0.000
+    egg   p1          A     162        5 13.497  26.381 12.884   8.169  18.291       False  0.000
+    egg   p1     DinoFT     162        5 10.537  25.020 14.483  10.712  18.418       False  0.000
+    egg   p1     DinoXA     162        5  9.545  25.314 15.769  12.040  19.728       False  0.000
+    egg   p1 DinoXAgray     162        5 10.471  23.205 12.735   8.818  16.305       False  0.000
+chicken   p0          A     139        5 23.507  29.448  5.941   1.980  10.296       False  0.008
+chicken   p0     DinoFT     139        5 21.156  31.243 10.087   6.295  14.393       False  0.000
+chicken   p0     DinoXA     139        5 20.155  31.044 10.889   6.963  15.029       False  0.000
+chicken   p0 DinoXAgray     139        5 21.603  31.542  9.939   6.070  14.524       False  0.000
+chicken   p1          A     134        5 22.961  31.121  8.159   4.769  12.016       False  0.000
+chicken   p1     DinoFT     134        5 22.563  34.300 11.737   6.892  16.726       False  0.000
+chicken   p1     DinoXA     134        5 21.278  34.056 12.778   7.645  17.900       False  0.000
+chicken   p1 DinoXAgray     134        5 22.094  35.530 13.437   8.598  18.389       False  0.000
+
+== xattn ==
+          compare  n_parts    food  effect  effect_lo  effect_hi  effect_equiv2  effect_p
+         A-DinoFT        2   fruit   5.651      2.594      8.961          False     0.000
+         A-DinoXA        2   fruit   5.428      2.491      8.509          False     0.000
+     A-DinoXAgray        2   fruit   5.841      2.965      9.037          False     0.000
+    DinoFT-DinoXA        2   fruit  -0.223     -2.198      1.549           True     0.744
+DinoXAgray-DinoXA        2   fruit  -0.413     -2.307      1.323          False     0.576
+         A-DinoFT        2     egg   0.580     -2.170      3.938          False     0.624
+         A-DinoXA        2     egg  -1.072     -3.609      2.142          False     0.568
+     A-DinoXAgray        2     egg   1.613     -0.838      4.711          False     0.226
+    DinoFT-DinoXA        2     egg  -1.651     -4.007      0.462          False     0.122
+DinoXAgray-DinoXA        2     egg  -2.684     -4.704     -0.813          False     0.002
+         A-DinoFT        2 chicken  -3.862     -6.483     -0.861          False     0.012
+         A-DinoXA        2 chicken  -4.783     -7.479     -1.655          False     0.002
+     A-DinoXAgray        2 chicken  -4.638     -7.365     -1.712          False     0.002
+    DinoFT-DinoXA        2 chicken  -0.921     -2.275      0.485          False     0.194
+DinoXAgray-DinoXA        2 chicken  -0.145     -1.463      1.128           True     0.890
 
 Saved to results/analysis/research
+ALL_DONE
