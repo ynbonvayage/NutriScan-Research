@@ -8,7 +8,7 @@ Next steps:
 
 1. Finish the remaining runs on Explorer and collect the results.
 2. Send a results summary to Prof. Yoon. She will review it and decide which results go into the paper.
-3. In parallel, revise the paper along her checklist: assistive-technology and health framing in the introduction;
+3. In parallel, revise the paper following her suggestions: assistive-technology and health framing in the introduction;
    emphasis on the plate-level protocol, negative results, oracle and few-shot findings; related work on
    unseen-food recognition and multimodal generalization; health consequences of inaccurate calorie estimates
    and the single-dataset limitation; user-assisted estimation as future work only; no course material.
@@ -16,9 +16,9 @@ Next steps:
 
 Status: ✅ done · 🔄 running on Explorer · ⏳ code ready, queued · ✍️ to write in the paper
 
-### 1. Reviewer suggestions (Prof. Yoon, 2026-12-20) and what we did
+### 1. Prof. Yoon's suggestions (2026-12-20) and what we did
 
-Her wording: *"investigate parameter-matched baselines, additional food categories, multiple independent
+From her email: *"investigate parameter-matched baselines, additional food categories, multiple independent
 data splits, and explicit food recognition experiments. These would help establish the underlying reasons
 for the observed limitations of depth-based generalization. Please also strengthen the related work in
 out-of-distribution generalization and multimodal learning, and include ethical considerations concerning
@@ -26,20 +26,20 @@ the potential consequences of inaccurate nutrition estimates."*
 
 | # | Suggestion | What we did | Status |
 |---|---|---|---|
-| 1 | Parameter-matched baselines | A+gray / A+zero: the B+ architecture with the depth branch fed grayscale or zeros | ✅ (before the review) |
+| 1 | Parameter-matched baselines | A+gray / A+zero: the B+ architecture with the depth branch fed grayscale or zeros | ✅ (before her email) |
 | | | MLFgray / MLFzero: the same controls for the multi-level fusion model (120 runs) | ✅ runs done |
 | | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | 🔄 |
 | | | Parameter-count table in the paper (counts below) | ✍️ |
-| 2 | Additional food categories | 6 more held-out groups on Nutrition5k (potato, crucifer, pizza, meat, greens, grains) and 4 on NutritionVerse-Synth (fruit, pork, sushi, bread): 13 groups in total | ✅ (before the review) |
-| 3 | Multiple independent data splits | 4 partitions (p0–p3) × 5 seeds per food | ✅ (before the review) |
+| 2 | Additional food categories | 6 more held-out groups on Nutrition5k (potato, crucifer, pizza, meat, greens, grains) and 4 on NutritionVerse-Synth (fruit, pork, sushi, bread): 13 groups in total | ✅ (before her email) |
+| 3 | Multiple independent data splits | 4 partitions (p0–p3) × 5 seeds per food | ✅ (before her email) |
 | | | 4-fold plate-level cross-validation: every plate is tested exactly once (225 runs) | ✅ runs done |
 | 4 | Explicit food recognition experiments | Linear probes on saved features of A and B+ (RGB and depth parts of B+ separately): is the held-out food detectable (AUC), and are its kcal/g and mass readable? (`src/recognition_probe.py`, 72 runs) | ✅ runs done; probe runs with the final evaluation |
 | 5 | Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, WILDS, multimodal survey, modality imbalance, OOD detection (citations checked) | ✍️ |
 | 6 | Ethical considerations | Diet tracking and eating disorders, carbohydrate-counting errors in diabetes; unseen foods give larger, confident errors; not for medical decisions (citations checked) | ✍️ |
 
-### 2. Added on our own (not requested in the review)
+### 2. Added on our own (not among her suggestions)
 
-We added these ourselves, before Prof. Yoon's review email (2026-12-11 to 12-16; DinoXA on 12-22).
+We added these ourselves, before Prof. Yoon's email (2026-12-11 to 12-16; DinoXA on 12-22).
 Their purpose is to test, one by one, whether each conclusion of the course project holds up.
 The checks were recommended by Claude (AI assistant). The weaknesses each one targets are listed in
 [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
@@ -85,7 +85,7 @@ sits under `/courses/CS7150.202710/students/yin.na1/`, which is deleted when the
 - Form: [Research Computing Access Request](https://service.northeastern.edu/tech?id=sc_cat_item&sys_id=0ae24596db535fc075892f17d496199c).
   Choose "I already have access … I need to update my sponsor information"; sponsor: Prof. Ilmi Yoon.
 - The form requires the sponsor's storage space (`/projects/<name>`).
-  **Storage space name: to be confirmed with Prof. Yoon.** If she has none, it can be requested from the link
+  **Storage space name: to be confirmed with Prof. Yoon.** If a new space is needed, it can be requested from the link
   in the form (free, up to 35 TB).
 - Xing submits her own request.
 - Since 2026-12-22, Explorer (login, Open OnDemand, xfer) is behind the NU VPN.
