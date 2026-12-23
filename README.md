@@ -89,7 +89,9 @@ Back up the run outputs before the course storage is removed.
 - Figures: https://github.com/ynbonvayage/NutriScan-Research/tree/main/paper/figs
 - Result tables: https://github.com/ynbonvayage/NutriScan-Research/tree/main/results/analysis/research
 
-# NutriScan: Does Depth Help Nutrition Estimation Generalize to Unseen Foods?
+## Previous findings
+
+### NutriScan: Does Depth Help Nutrition Estimation Generalize to Unseen Foods?
 
 CS7150 Deep Learning term project · Na Yin, Xing Zhou
 
@@ -98,7 +100,7 @@ We predict calories, mass, fat, carbs and protein from one overhead photo of a d
 - Proposal: [`Proposal_Depth_Unseen_Foods - Na & Xing.pdf`](Proposal_Depth_Unseen_Foods%20-%20Na%20&%20Xing.pdf)
 - Results: [`report/Results_EN.docx`](report/Results_EN.docx)
 
-## Previous findings
+#### Summary
 
 Depth helps the model estimate *how much* food is on the plate, but not *what* the food is. On unseen food the extra error comes from what it is, so depth does not close the gap. A few photos of the new food do.
 
@@ -110,7 +112,7 @@ Depth helps the model estimate *how much* food is on the plate, but not *what* t
 
 Held-out fruit, seed-averaged. Egg and chicken give the same answer on the gap.
 
-## Project structure
+#### Project structure
 
 ```
 src/            code (see below)
@@ -132,7 +134,7 @@ report/         results report
 | `make_fewshot_splits.py`, `fewshot.py` | Exp 2: few-shot splits and analysis |
 | `foundation.py` | Exp 3: frozen-backbone (ResNet-50, DINOv2) analysis |
 
-## How to run
+#### How to run
 
 On the Explorer HPC, from the repo root, on a compute node:
 
@@ -158,9 +160,9 @@ python src/evaluate.py --runs ../nutriscan/runs
 python src/plots.py --runs ../nutriscan/runs
 ```
 
-## Current Stage
+#### Current Stage
 
-### 1. How We Did It
+##### 1. How We Did It
 - **Data:** Nutrition5k, about 3,500 cafeteria dishes. Each has an overhead photo, a depth image and weighed nutrition labels. We cleaned the data first: fixed depth units, removed broken files and zero labels, and grouped repeated scans of the same plate.
 - **Split:** We held out fruit. The *unseen* model never sees fruit in training; the *seen* model sees half of the fruit dishes. Both training sets are the same size, and both are tested on the same other half (286 scans). We split by plate, so no plate is in both training and testing.
 - **Models:** All three use an ImageNet-pretrained network to predict calories, mass, fat, carbs and protein.
@@ -170,7 +172,7 @@ python src/plots.py --runs ../nutriscan/runs
 - **Training:** 3 models × 2 settings × 3 seeds = 18 runs on the HPC, for each held-out food (fruit, then egg).
 - **Evaluation:** We measure how much worse each model gets on unseen fruit (the "gap") and whether depth makes the gap smaller. We also split the calorie error into portion (mass) and food type (calories per gram). All results have 95% confidence intervals.
 
-### 2. Previous findings
+##### 2. Previous findings
 **Depth helps estimate how much food there is, but not what it is, and on unseen food the problem is what it is.**
 1. **Unseen food is harder.** Without fruit in training, calorie error rises by about 9 to 11 points for every model (photo only: 18.4% → 27.4%).
 2. **Depth does not close the gap (RQ1).** Models with depth lose about the same accuracy on unseen fruit as the photo-only model.
@@ -180,7 +182,7 @@ python src/plots.py --runs ../nutriscan/runs
 6. **The findings hold for other foods.** Repeating the experiment with egg gives the same conclusions (see below), and so does chicken (`exp4-categories` branch).
 7. **Seeing the new food helps most.** Adding just 10% of the held-out dishes to training closes 39–55% of the gap, more than depth does (see Follow-up Experiments).
 
-### 3. Fruit vs. Egg
+##### 3. Fruit vs. Egg
 Both use the same code and the same calculation. Errors are compared in percent, because egg dishes have about twice the calories of fruit dishes (353 vs. 167 kcal on average).
 
 | | Fruit | Egg |
@@ -203,7 +205,7 @@ Both use the same code and the same calculation. Errors are compared in percent,
 - **Depth hurts food recognition more on egg.** Both B and B+ are significantly worse than A at calories per gram on unseen egg, which cancels their gain in mass.
 - **Egg has a smaller test set** (73 vs. 165 plates), so its confidence intervals are wider.
 
-### 4. Follow-up Experiments
+##### 4. Follow-up Experiments
 The gap comes from food type, so three follow-up experiments test that directly and ask what *does* help on unseen food. Each was developed on its own branch and writes to its own output folder (`results/runs`, `results/runs_fewshot`, `results/runs_foundation`).
 
 **`exp1-oracle`: Oracle test (done).** Using the existing predictions, with no retraining, we replace one part of the calorie prediction with the truth: true mass × predicted kcal/g (portion made perfect), or predicted mass × true kcal/g (food type made perfect).
@@ -230,6 +232,6 @@ The key comparison is Dino vs. Afrozen: same training, only the pretrained featu
 
 **The story:** the gap comes from food type (exp 1) → depth does not help (main result) → a few new examples help most (exp 2); broader pretraining helps somewhat (exp 3).
 
-### 5. Next Steps
+##### 5. Next Steps
 1. Write the final report.
 2. Prepare the presentation with our figures.
