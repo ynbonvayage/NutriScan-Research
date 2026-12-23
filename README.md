@@ -1,7 +1,18 @@
-## Current progress (updated 2026-12-22)
+## Current progress (updated 2026-12-23)
 
-Goal: submit the paper (venue with an early-January deadline, to be decided with Prof. Ilmi Yoon).
 The draft is in [`paper/main.tex`](paper/main.tex).
+
+### Plan (agreed with Prof. Ilmi Yoon, 2026-12-23)
+
+Next steps:
+
+1. Finish the remaining runs on Explorer and collect the results.
+2. Send a results summary to Prof. Yoon. She will review it and decide which results go into the paper.
+3. In parallel, revise the paper along her checklist: assistive-technology and health framing in the introduction;
+   emphasis on the plate-level protocol, negative results, oracle and few-shot findings; related work on
+   unseen-food recognition and multimodal generalization; health consequences of inaccurate calorie estimates
+   and the single-dataset limitation; user-assisted estimation as future work only; no course material.
+4. Add the selected results, compile, and discuss the full draft with Prof. Yoon around December 30.
 
 Status: ✅ done · 🔄 running on Explorer · ⏳ code ready, queued · ✍️ to write in the paper
 
@@ -16,12 +27,12 @@ the potential consequences of inaccurate nutrition estimates."*
 | # | Suggestion | What we did | Status |
 |---|---|---|---|
 | 1 | Parameter-matched baselines | A+gray / A+zero: the B+ architecture with the depth branch fed grayscale or zeros | ✅ (before the review) |
-| | | MLFgray / MLFzero: the same controls for the multi-level fusion model (120 runs) | 🔄 |
-| | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | ⏳ |
+| | | MLFgray / MLFzero: the same controls for the multi-level fusion model (120 runs) | ✅ runs done |
+| | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | 🔄 |
 | | | Parameter-count table in the paper (counts below) | ✍️ |
 | 2 | Additional food categories | 6 more held-out groups on Nutrition5k (potato, crucifer, pizza, meat, greens, grains) and 4 on NutritionVerse-Synth (fruit, pork, sushi, bread): 13 groups in total | ✅ (before the review) |
 | 3 | Multiple independent data splits | 4 partitions (p0–p3) × 5 seeds per food | ✅ (before the review) |
-| | | 4-fold plate-level cross-validation: every plate is tested exactly once (225 runs) | 🔄 |
+| | | 4-fold plate-level cross-validation: every plate is tested exactly once (225 runs) | ✅ runs done |
 | 4 | Explicit food recognition experiments | Linear probes on saved features of A and B+ (RGB and depth parts of B+ separately): is the held-out food detectable (AUC), and are its kcal/g and mass readable? (`src/recognition_probe.py`, 72 runs) | ✅ runs done; probe runs with the final evaluation |
 | 5 | Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, WILDS, multimodal survey, modality imbalance, OOD detection (citations checked) | ✍️ |
 | 6 | Ethical considerations | Diet tracking and eating disorders, carbohydrate-counting errors in diabetes; unseen foods give larger, confident errors; not for medical decisions (citations checked) | ✍️ |
@@ -48,25 +59,23 @@ The checks were recommended by Claude (AI assistant). The weaknesses each one ta
 | Dose–response (held-out mass share vs gap) | Does the gap grow with the share of unseen food? | ✅ |
 | VLM (Qwen2.5-VL) kcal/g estimates | Can a large model's recognition fix it? | ✅ |
 | Second dataset, NutritionVerse-Synth (noise-free depth) | Is the result caused by noisy sensor depth? | ✅ |
-| **DinoXA: Transformer cross-attention fusion** (DINOv2 RGB tokens attend to depth tokens; zero-initialised, so it starts exactly as DinoFT) | Does a modern attention-based fusion let depth help? | ⏳ smoke test passed, 120 runs queued |
+| **DinoXA: Transformer cross-attention fusion** (DINOv2 RGB tokens attend to depth tokens; zero-initialised, so it starts exactly as DinoFT) | Does a modern attention-based fusion let depth help? | 🔄 running (64 / 120) |
 
 Parameter counts: A 23.5 M · B 23.5 M · B+ 36.0 M · MLF 39.2 M · DinoFT 87.4 M · DinoFT+ 98.8 M · DinoXA 113.2 M (DinoXAgray identical).
 
-### 3. Runs on Explorer (2026-12-22, 15:40)
+### 3. Runs on Explorer (2026-12-23, 06:24 EST)
 
 | Group | Source | Finished / total |
 |---|---|---|
-| `recog` recognition probe | Suggestion 4 | 72 / 72 |
-| `mlfctrl` MLF capacity controls | Suggestion 1 | 11 / 120 |
-| `kfold` 4-fold plate cross-validation | Suggestion 3 | 26 / 225 |
-| `xattn` Transformer fusion | Our own | 0 / 120 |
+| `recog` recognition probe | Suggestion 4 | ✅ 72 / 72 |
+| `mlfctrl` MLF capacity controls | Suggestion 1 | ✅ 120 / 120 |
+| `kfold` 4-fold plate cross-validation | Suggestion 3 | ✅ 225 / 225 |
+| `xattn` Transformer fusion | Our own | 🔄 64 / 120 |
 
 When every group is finished, `slurm/research_eval_all.sh` runs the recognition probe and `research_eval.py`
-on Explorer and writes the new tables to `results/analysis/research/`. Expected: 12/23 to 12/24, depending on the GPU queue.
+on Explorer and writes the new tables to `results/analysis/research/`. Expected: the morning of 12/23.
 
-Next steps: add the results, related work, ethics section and parameter table to the paper, compile in Overleaf,
-and agree on the venue. Before the course storage is removed, request research HPC access (supervisor: Prof. Yoon)
-and back up the run outputs.
+Before the course storage is removed, request research HPC access (supervisor: Prof. Yoon) and back up the run outputs.
 
 ### 4. HPC access after the course (to do)
 
@@ -93,7 +102,7 @@ sits under `/courses/CS7150.202710/students/yin.na1/`, which is deleted when the
 
 *Depth Tells How Much, Not What: RGB-D Nutrition Estimation on Unseen Foods* (draft)
 
-- Paper (LaTeX, IEEE conference format): https://github.com/ynbonvayage/NutriScan-Research/blob/main/paper/main.tex
+- Paper (LaTeX): https://github.com/ynbonvayage/NutriScan-Research/blob/main/paper/main.tex
 - Figures: https://github.com/ynbonvayage/NutriScan-Research/tree/main/paper/figs
 - Result tables: https://github.com/ynbonvayage/NutriScan-Research/tree/main/results/analysis/research
 
