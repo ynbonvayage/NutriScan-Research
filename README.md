@@ -1,6 +1,6 @@
 ## Current progress (updated 2026-12-23)
 
-The draft is in [`paper/main.tex`](paper/main.tex).
+The draft is in [`paper/main.tex`](paper/main.tex). **To be updated:** it was last revised on 2026-12-16, before the new runs and Prof. Yoon's revision suggestions.
 
 ### Plan
 
@@ -24,18 +24,18 @@ for the observed limitations of depth-based generalization. Please also strength
 out-of-distribution generalization and multimodal learning, and include ethical considerations concerning
 the potential consequences of inaccurate nutrition estimates."*
 
-| # | Suggestion | What we did | Status |
-|---|---|---|---|
-| 1 | Parameter-matched baselines | A+gray / A+zero: the B+ architecture with the depth branch fed grayscale or zeros | ✅ (before her email) |
-| | | MLFgray / MLFzero: the same controls for the multi-level fusion model (120 runs) | ✅ runs done |
-| | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | 🔄 |
-| | | Parameter-count table in the paper (counts below) | ✍️ |
-| 2 | Additional food categories | 6 more held-out groups on Nutrition5k (potato, crucifer, pizza, meat, greens, grains) and 4 on NutritionVerse-Synth (fruit, pork, sushi, bread): 13 groups in total | ✅ (before her email) |
-| 3 | Multiple independent data splits | 4 partitions (p0–p3) × 5 seeds per food | ✅ (before her email) |
-| | | 4-fold plate-level cross-validation: every plate is tested exactly once (225 runs) | ✅ runs done |
-| 4 | Explicit food recognition experiments | Linear probes on saved features of A and B+ (RGB and depth parts of B+ separately): is the held-out food detectable (AUC), and are its kcal/g and mass readable? (`src/recognition_probe.py`, 72 runs) | ✅ runs done; probe runs with the final evaluation |
-| 5 | Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, WILDS, multimodal survey, modality imbalance, OOD detection (citations checked) | ✍️ |
-| 6 | Ethical considerations | Diet tracking and eating disorders, carbohydrate-counting errors in diabetes; unseen foods give larger, confident errors; not for medical decisions (citations checked) | ✍️ |
+| # | Suggestion | What we did | Why it answers the question | Status |
+|---|---|---|---|---|
+| 1 | Parameter-matched baselines | A+gray / A+zero: the B+ architecture with the depth branch fed grayscale or zeros | Same architecture and parameter count as B+, but no depth information. If B+ beats them, the gain comes from depth, not from extra parameters. | ✅ (before her email) |
+| | | MLFgray / MLFzero: the same controls for the multi-level fusion model (120 runs) | MLF's larger egg gap is our only significant effect; this tells whether depth or extra capacity causes it. | ✅ runs done |
+| | | DinoXAgray: the same control for the Transformer fusion model (part of the 120 xattn runs) | The same check for the attention-based fusion model. | 🔄 |
+| | | Parameter-count table in the paper (counts below) | Lets readers verify that the compared models are of similar size. | ✍️ |
+| 2 | Additional food categories | 6 more held-out groups on Nutrition5k (potato, crucifer, pizza, meat, greens, grains) and 4 on NutritionVerse-Synth (fruit, pork, sushi, bread): 13 groups in total | A result seen only on fruit, egg and chicken could be chance; 13 groups on two datasets show whether it holds in general. | ✅ (before her email) |
+| 3 | Multiple independent data splits | 4 partitions (p0–p3) × 5 seeds per food | A result that holds across 4 partitions and 5 training seeds does not depend on one lucky split. | ✅ (before her email) |
+| | | 4-fold plate-level cross-validation: every plate is tested exactly once (225 runs) | Every plate is in the test set once, so the result does not depend on which plates were held out. | ✅ runs done |
+| 4 | Explicit food recognition experiments | Linear probes on saved features of A and B+ (RGB and depth parts of B+ separately): is the held-out food detectable (AUC), and are its kcal/g and mass readable? (`src/recognition_probe.py`, 72 runs) | We had inferred "the model cannot recognise the unseen food" from its errors; the probes measure it directly. If the title is right, the RGB part recognises the food and reads kcal/g, while the depth part reads mass only. | ✅ runs done; probe runs with the final evaluation |
+| 5 | Related work: OOD generalization, multimodal learning | Domain generalization, open-set recognition, shortcut learning, WILDS, multimodal survey, modality imbalance, OOD detection (citations checked) | Places the unseen-food gap within OOD generalization, and the weak use of depth within modality imbalance. | ✍️ |
+| 6 | Ethical considerations | Diet tracking and eating disorders, carbohydrate-counting errors in diabetes; unseen foods give larger, confident errors; not for medical decisions (citations checked) | Calorie errors on unseen foods are larger and given with confidence, which matters for insulin dosing and for users with eating disorders. | ✍️ |
 
 ### 2. Added on our own (not among her suggestions)
 
@@ -44,22 +44,22 @@ Their purpose is to test, one by one, whether each conclusion of the course proj
 The weaknesses each one targets are listed in
 [`RESEARCH_PLAN.md`](RESEARCH_PLAN.md).
 
-| Addition | Question it answers | Status |
-|---|---|---|
-| 5 seeds + hierarchical bootstrap (seed × plate) | Do the intervals include training randomness? | ✅ |
-| Equivalence test (TOST, ±2 pp) | Can "not significant" be read as "no effect"? | ✅ |
-| Holm correction over 23 tests | False positives across many comparisons | ✅ |
-| Depth shuffled at test time | Does the model actually use depth? | ✅ |
-| B0: early fusion with zero-initialised depth filter | Is B worse only because of its initialisation? | ✅ |
-| Height map (B+H), Depth Anything depth (B+DA) | Is the depth input too weak? | ✅ |
-| MLF: multi-level gated fusion | Does a stronger CNN fusion close the gap? | ✅ |
-| Structured head (mass × kcal/g) | A clean version of the oracle test | ✅ |
-| Fine-tuned DINOv2 (DinoFT, DinoFT+) | Does a stronger backbone help? | ✅ |
-| Constant calibration, head-only fine-tuning | Is the few-shot gain only recalibration? | ✅ |
-| Dose–response (held-out mass share vs gap) | Does the gap grow with the share of unseen food? | ✅ |
-| VLM (Qwen2.5-VL) kcal/g estimates | Can a large model's recognition fix it? | ✅ |
-| Second dataset, NutritionVerse-Synth (noise-free depth) | Is the result caused by noisy sensor depth? | ✅ |
-| **DinoXA: Transformer cross-attention fusion** (DINOv2 RGB tokens attend to depth tokens; zero-initialised, so it starts exactly as DinoFT) | Does a modern attention-based fusion let depth help? | 🔄 running (64 / 120) |
+| Addition | Question it answers | Why it answers the question | Status |
+|---|---|---|---|
+| 5 seeds + hierarchical bootstrap (seed × plate) | Do the intervals include training randomness? | Resampling both seeds and test plates puts both sources of variance into the interval. | ✅ |
+| Equivalence test (TOST, ±2 pp) | Can "not significant" be read as "no effect"? | Showing the effect lies within ±2 pp supports "depth does not help" rather than "too little data". | ✅ |
+| Holm correction over 23 tests | False positives across many comparisons | Controls the chance that one of 23 tests is significant by luck. | ✅ |
+| Depth shuffled at test time | Does the model actually use depth? | If the error rises when the depth comes from another plate, the model relies on depth. | ✅ |
+| B0: early fusion with zero-initialised depth filter | Is B worse only because of its initialisation? | B0 starts exactly as the RGB-only model, so any loss comes from depth, not from the initial weights. | ✅ |
+| Height map (B+H), Depth Anything depth (B+DA) | Is the depth input too weak? | Height above the table is closer to food volume; estimated depth is a different depth source. | ✅ |
+| MLF: multi-level gated fusion | Does a stronger CNN fusion close the gap? | Fuses depth at all 4 stages instead of only before the head. | ✅ |
+| Structured head (mass × kcal/g) | A clean version of the oracle test | Replacing predicted mass or kcal/g with the true value shows which part causes the calorie error. | ✅ |
+| Fine-tuned DINOv2 (DinoFT, DinoFT+) | Does a stronger backbone help? | A much stronger RGB backbone tests whether the gap is a capacity problem. | ✅ |
+| Constant calibration, head-only fine-tuning | Is the few-shot gain only recalibration? | If the few-shot gain were only a shift of the predictions, these simpler fixes would match it. | ✅ |
+| Dose–response (held-out mass share vs gap) | Does the gap grow with the share of unseen food? | If the gap grows with the unseen food's share of the plate, the gap is caused by that food. | ✅ |
+| VLM (Qwen2.5-VL) kcal/g estimates | Can a large model's recognition fix it? | A vision–language model names foods well; we test whether its kcal/g estimate beats the model's own. | ✅ |
+| Second dataset, NutritionVerse-Synth (noise-free depth) | Is the result caused by noisy sensor depth? | Synthetic depth has no sensor noise, so a remaining gap cannot be blamed on noise. | ✅ |
+| **DinoXA: Transformer cross-attention fusion** (DINOv2 RGB tokens attend to depth tokens; zero-initialised, so it starts exactly as DinoFT) | Does a modern attention-based fusion let depth help? | Every RGB patch can query the depth; with zero initialisation, depth is used only if it lowers the loss. | 🔄 running (64 / 120) |
 
 Parameter counts: A 23.5 M · B 23.5 M · B+ 36.0 M · MLF 39.2 M · DinoFT 87.4 M · DinoFT+ 98.8 M · DinoXA 113.2 M (DinoXAgray identical).
 
@@ -75,24 +75,7 @@ Parameter counts: A 23.5 M · B 23.5 M · B+ 36.0 M · MLF 39.2 M · DinoFT 87.4
 When every group is finished, `slurm/research_eval_all.sh` runs the recognition probe and `research_eval.py`
 on Explorer and writes the new tables to `results/analysis/research/`. Expected: the morning of 12/23.
 
-Before the course storage is removed, request research HPC access (supervisor: Prof. Yoon) and back up the run outputs.
-
-### 4. HPC access after the course (to do)
-
-Our course access ends with CS7150, and all run data (`data`, `envs`, `runs` and the NutriScan run folders)
-sits under `/courses/CS7150.202710/students/yin.na1/`, which is deleted when the course ends.
-
-- Form: [Research Computing Access Request](https://service.northeastern.edu/tech?id=sc_cat_item&sys_id=0ae24596db535fc075892f17d496199c).
-  Choose "I already have access … I need to update my sponsor information"; sponsor: Prof. Ilmi Yoon.
-- The form requires the sponsor's storage space (`/projects/<name>`).
-  **Storage space name: to be confirmed with Prof. Yoon.** If a new space is needed, it can be requested from the link
-  in the form (free, up to 35 TB).
-- Xing submits her own request.
-- Since 2026-12-22, Explorer (login, Open OnDemand, xfer) is behind the NU VPN.
-
-![Access form: sponsor and storage space fields](docs/hpc/access-form-sponsor-storage.png)
-
-![Help text for the storage space field](docs/hpc/access-form-storage-help.png)
+Back up the run outputs before the course storage is removed.
 
 > **Research fork.** This repo continues the CS7150 project toward a paper. It was cloned from the
 > course repo at commit `fa091bb` into its own private repository, so nothing here changes the course
@@ -100,7 +83,7 @@ sits under `/courses/CS7150.202710/students/yin.na1/`, which is deleted when the
 
 ## Paper
 
-*Depth Tells How Much, Not What: RGB-D Nutrition Estimation on Unseen Foods* (draft)
+*Depth Tells How Much, Not What: RGB-D Nutrition Estimation on Unseen Foods* (draft of 2026-12-16, **to be updated** with the new results and revisions)
 
 - Paper (LaTeX): https://github.com/ynbonvayage/NutriScan-Research/blob/main/paper/main.tex
 - Figures: https://github.com/ynbonvayage/NutriScan-Research/tree/main/paper/figs
